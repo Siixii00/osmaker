@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PWA Editor - Extension &amp; Logic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#eeedf3",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f4f3f8",
+                    "tertiary": "#006b27",
+                    "primary-container": "#0070eb",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3034",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "on-tertiary-fixed": "#002107",
+                    "on-background": "#1a1b1f",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface-variant": "#414755",
+                    "surface-container-highest": "#e3e2e7",
+                    "tertiary-fixed": "#72fe88",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1a1b1f",
+                    "outline": "#717786",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-secondary-fixed-variant": "#454749",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dad9df",
+                    "on-secondary-fixed": "#1a1c1d",
+                    "tertiary-container": "#008733",
+                    "background": "#faf9fe",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "secondary": "#5d5e60",
+                    "surface-tint": "#005bc1",
+                    "primary-fixed": "#d8e2ff",
+                    "secondary-container": "#dfdfe1",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-secondary-container": "#616365",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "surface-variant": "#e3e2e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fefcff",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "surface": "#faf9fe",
+                    "surface-container-high": "#e9e7ed",
+                    "inverse-primary": "#adc6ff",
+                    "surface-bright": "#faf9fe",
+                    "primary": "#0058bc",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001a41",
+                    "inverse-on-surface": "#f1f0f5",
+                    "secondary-fixed": "#e2e2e4",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "nav-bar-height": "83px",
+                    "stack-md": "12px",
+                    "margin-page": "16px",
+                    "stack-sm": "4px",
+                    "gutter-bubble": "8px",
+                    "stack-lg": "20px",
+                    "header-height": "44px"
+            },
+            "fontFamily": {
+                    "caption-1": ["Inter"],
+                    "headline": ["Inter"],
+                    "title-3": ["Inter"],
+                    "subheadline": ["Inter"],
+                    "callout": ["Inter"],
+                    "large-title": ["Inter"],
+                    "body": ["Inter"],
+                    "title-2": ["Inter"],
+                    "footnote": ["Inter"],
+                    "title-1": ["Inter"]
+            },
+            "fontSize": {
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c6d7;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 glass-header border-b border-outline-variant/30 flex justify-between items-center h-[44px] px-4 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary active:scale-95 transition-transform cursor-pointer">menu</span>
+</div>
+<h1 class="font-headline text-headline font-bold text-primary">PWA Editor</h1>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center text-[10px] text-white font-bold overflow-hidden border border-white/20 active:scale-95 transition-transform cursor-pointer">
+<img alt="Profile Avatar" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a digital artist in a modern, brightly lit studio. The lighting is soft and high-key, reflecting a light-mode aesthetic with clean whites and soft grays. The background is slightly blurred, showing hints of high-tech design software on large monitors. The overall mood is focused, clean, and technologically sophisticated, aligning with a premium corporate visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrRUBGtg400on43epGr--KSqJZl9Jj9WSU7qyzUGyKrWEY_hOc5YW5LjzxMPbtEq7-aCYgkZTyWOUM20x6xwLu5L1n_JkDIzchrBBbIpARGshJtODvAfAtO4sJPrv_DNYOqosDRO0WWjPO53nZF6KarYo1thMJe9t1EmWYBMMjsgQzzoaZqHtIXgWlTlhInUxrFRDM4r2gcsk2-jqou4E-NWV68gsFph3w3bo6wWe2VRfH8lnypT2ZEAhE7sJLOonINxITXy5NLQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[44px] pb-[90px] px-4 max-w-2xl mx-auto custom-scrollbar overflow-y-auto min-h-screen">
+<!-- Welcome Section -->
+<section class="mt-6 mb-8">
+<h2 class="font-title-1 text-title-1 text-on-surface">Plugins &amp; Logic</h2>
+<p class="font-subheadline text-subheadline text-on-surface-variant mt-1">Manage your intelligent orchestration and extensions.</p>
+</section>
+<!-- API Connection Card (Bento Style) -->
+<div class="grid grid-cols-1 gap-4 mb-6">
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/20 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<h3 class="font-headline text-headline">OpenAI Compatible API</h3>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-caption-1 text-caption-1 text-tertiary">Connected</span>
+</div>
+</div>
+</div>
+<button class="text-primary font-subheadline font-semibold hover:opacity-70 transition-opacity">Configure</button>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-low p-3 rounded-lg flex justify-between items-center">
+<span class="font-footnote text-footnote text-on-surface-variant">Model Endpoint</span>
+<span class="font-footnote text-footnote font-mono">api.openai.com/v1</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex justify-between items-center">
+<span class="font-footnote text-footnote text-on-surface-variant">Active Model</span>
+<span class="font-footnote text-footnote text-primary font-semibold">gpt-4-turbo-preview</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Logic Modules (Toggles) -->
+<section class="mb-8">
+<h4 class="font-subheadline text-subheadline font-semibold text-on-surface-variant uppercase tracking-wider mb-3 px-1">Logic Modules</h4>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden">
+<!-- Lorebook Toggle -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">book_2</span>
+<div>
+<p class="font-callout text-callout font-semibold">Lorebook Engine</p>
+<p class="font-caption-1 text-caption-1 text-on-surface-variant">Inject world-building context into prompts</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-secondary-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+<!-- GitHub Sync -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">sync_alt</span>
+<div>
+<p class="font-callout text-callout font-semibold">GitHub Live Sync</p>
+<p class="font-caption-1 text-caption-1 text-on-surface-variant">Auto-commit changes to your repository</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-secondary-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+<!-- Logic Flow -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">account_tree</span>
+<div>
+<p class="font-callout text-callout font-semibold">Recursive Logic</p>
+<p class="font-caption-1 text-caption-1 text-on-surface-variant">Enable multi-step reasoning loops</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-secondary-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Import Plugin Section -->
+<section class="mb-8">
+<h4 class="font-subheadline text-subheadline font-semibold text-on-surface-variant uppercase tracking-wider mb-3 px-1">Import Extension</h4>
+<div class="bg-surface-container-highest/30 rounded-xl p-4 border border-dashed border-outline-variant">
+<p class="font-caption-1 text-caption-1 text-on-surface-variant mb-3">Paste a GitHub or Manifest URL to install a new plugin.</p>
+<div class="flex gap-2">
+<div class="relative flex-grow">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-3 py-2 text-callout font-callout placeholder:text-outline active:scale-[0.99] transition-transform" placeholder="https://github.com/..." type="text"/>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-headline text-headline active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Install</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Installed Plugins Grid -->
+<section class="mb-8">
+<h4 class="font-subheadline text-subheadline font-semibold text-on-surface-variant uppercase tracking-wider mb-3 px-1">Active Plugins</h4>
+<div class="grid grid-cols-2 gap-4">
+<!-- Plugin 1 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+</div>
+<p class="font-callout text-callout font-semibold truncate">Shell Runner</p>
+<p class="font-caption-1 text-caption-1 text-on-surface-variant">v1.2.0 • GitHub</p>
+<div class="mt-3 flex gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="w-2 h-2 rounded-full bg-tertiary/20"></span>
+</div>
+</div>
+<!-- Plugin 2 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[20px]">image</span>
+</div>
+<p class="font-callout text-callout font-semibold truncate">DALL-E Forge</p>
+<p class="font-caption-1 text-caption-1 text-on-surface-variant">v0.9.4 • Community</p>
+<div class="mt-3 flex gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="w-2 h-2 rounded-full bg-tertiary/20"></span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-[83px] bg-surface/80 glass-header border-t border-outline-variant/30 flex justify-around items-center px-4 pb-4 z-50">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-caption-1 text-caption-1">Components</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-caption-1 text-caption-1">Design</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-semibold hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">extension</span>
+<span class="font-caption-1 text-caption-1">Plugins</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-caption-1 text-caption-1">Preview</span>
+</button>
+</nav>
+<!-- FAB for Quick Actions -->
+<button class="fixed bottom-[100px] right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform hover:shadow-primary/20 z-40">
+<span class="material-symbols-outlined text-[28px]">smart_toy</span>
+</button>
+<script>
+        // Simple toggle interaction simulation
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parent = this.closest('.flex.items-center.justify-between');
+                if (this.checked) {
+                    parent.style.backgroundColor = 'rgba(0, 112, 235, 0.03)';
+                } else {
+                    parent.style.backgroundColor = 'transparent';
+                }
+            });
+        });
+
+        // Add visual feedback for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const ripple = document.createElement('div');
+                ripple.className = 'absolute inset-0 bg-current opacity-10 rounded-inherit animate-ping pointer-events-none';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 400);
+            });
+        });
+    </script>
+</body></html>

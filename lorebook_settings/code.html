@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Lorebook Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#e2e2e4",
+                    "secondary-container": "#dfdfe1",
+                    "primary-container": "#0070eb",
+                    "surface-bright": "#faf9fe",
+                    "on-secondary-container": "#616365",
+                    "surface": "#faf9fe",
+                    "on-tertiary-fixed": "#002107",
+                    "on-surface": "#1a1b1f",
+                    "on-background": "#1a1b1f",
+                    "surface-container-highest": "#e3e2e7",
+                    "inverse-on-surface": "#f1f0f5",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "tertiary-fixed": "#72fe88",
+                    "on-secondary-fixed-variant": "#454749",
+                    "inverse-surface": "#2f3034",
+                    "tertiary": "#006b27",
+                    "surface-variant": "#e3e2e7",
+                    "outline": "#717786",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#adc6ff",
+                    "outline-variant": "#c1c6d7",
+                    "primary-fixed": "#d8e2ff",
+                    "on-surface-variant": "#414755",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#008733",
+                    "surface-dim": "#dad9df",
+                    "error-container": "#ffdad6",
+                    "primary": "#0058bc",
+                    "on-primary-container": "#fefcff",
+                    "surface-container-low": "#f4f3f8",
+                    "surface-container": "#eeedf3",
+                    "on-primary-fixed": "#001a41",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#adc6ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e9e7ed",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#005bc1",
+                    "background": "#faf9fe",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "secondary": "#5d5e60",
+                    "on-secondary-fixed": "#1a1c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "12px",
+                    "gutter-bubble": "8px",
+                    "stack-sm": "4px",
+                    "stack-lg": "20px",
+                    "margin-page": "16px",
+                    "header-height": "44px",
+                    "nav-bar-height": "83px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "callout": ["Inter"],
+                    "subheadline": ["Inter"],
+                    "title-3": ["Inter"],
+                    "title-2": ["Inter"],
+                    "footnote": ["Inter"],
+                    "body": ["Inter"],
+                    "large-title": ["Inter"],
+                    "caption-1": ["Inter"],
+                    "title-1": ["Inter"]
+            },
+            "fontSize": {
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ios-list-item:last-child { border-bottom: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full glass-header bg-surface/80 border-b-[0.5px] border-outline-variant h-header-height flex items-center justify-between px-margin-page">
+<div class="flex items-center gap-1 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'wght' 600;">chevron_left</span>
+<span class="font-headline text-headline text-primary">Back</span>
+</div>
+<h1 class="font-headline text-headline text-on-surface absolute left-1/2 -translate-x-1/2">Messages</h1>
+<div class="flex items-center active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary" data-icon="edit_square">edit_square</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-header-height mb-nav-bar-height overflow-y-auto pt-stack-lg px-margin-page pb-10">
+<!-- Header Section -->
+<div class="mb-stack-lg">
+<h2 class="font-large-title text-large-title text-on-surface mb-stack-sm">Lorebook</h2>
+<p class="font-subheadline text-subheadline text-on-surface-variant">Configure automated entry injection for the current world-state.</p>
+</div>
+<!-- Add Button -->
+<button class="w-full bg-primary py-3 rounded-xl flex items-center justify-center gap-2 mb-stack-lg active:scale-95 transition-all shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'wght' 600;">add</span>
+<span class="font-headline text-headline text-on-primary">Add New Entry</span>
+</button>
+<!-- Bento Style Feature Card -->
+<div class="mb-stack-lg bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 overflow-hidden relative">
+<div class="relative z-10">
+<span class="font-caption-1 text-caption-1 text-primary-container font-semibold uppercase tracking-wider">Active World</span>
+<h3 class="font-title-2 text-title-2 mt-1">Elysium Nexus</h3>
+<p class="font-footnote text-footnote text-on-surface-variant mt-2 max-w-[200px]">Current active world for the lorebook engine. 24 active entries detected.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="auto_stories">auto_stories</span>
+</div>
+</div>
+<!-- iOS Style Settings List -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden mb-10">
+<!-- Entry 1 -->
+<div class="ios-list-item flex items-center justify-between p-4 border-b-[0.5px] border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline text-headline group-hover:text-primary transition-colors">Dragon-Kin</span>
+<span class="bg-secondary-container px-2 py-0.5 rounded-full font-caption-1 text-caption-1 text-on-secondary-container">#10</span>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-subheadline text-subheadline text-on-surface-variant line-clamp-1">The ancestral lineage of the fire-breathing sovereigns of the North...</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="font-body text-body text-outline-variant">Keyword</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="ios-list-item flex items-center justify-between p-4 border-b-[0.5px] border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline text-headline group-hover:text-primary transition-colors">Mana Forge</span>
+<span class="bg-secondary-container px-2 py-0.5 rounded-full font-caption-1 text-caption-1 text-on-secondary-container">#25</span>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-subheadline text-subheadline text-on-surface-variant line-clamp-1">Industrial scale magical power generation stations using crystalline...</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="font-body text-body text-outline-variant">Object</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="ios-list-item flex items-center justify-between p-4 border-b-[0.5px] border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline text-headline group-hover:text-primary transition-colors">Void Curse</span>
+<span class="bg-secondary-container px-2 py-0.5 rounded-full font-caption-1 text-caption-1 text-on-secondary-container">#5</span>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-subheadline text-subheadline text-on-surface-variant line-clamp-1">A degenerative spiritual condition caused by exposure to the outer rim...</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="font-body text-body text-outline-variant">Lore</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Entry 4 -->
+<div class="ios-list-item flex items-center justify-between p-4 border-b-[0.5px] border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline text-headline group-hover:text-primary transition-colors">The First Seal</span>
+<span class="bg-secondary-container px-2 py-0.5 rounded-full font-caption-1 text-caption-1 text-on-secondary-container">#1</span>
+</div>
+<div class="flex items-center gap-3">
+<p class="font-subheadline text-subheadline text-on-surface-variant line-clamp-1">The primordial barrier preventing the collapse of the material plane...</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="font-body text-body text-outline-variant">Plot</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Help Card -->
+<div class="bg-secondary-container rounded-2xl p-4 flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="help_outline">help_outline</span>
+</div>
+<div>
+<h4 class="font-headline text-headline mb-0.5">Need Help?</h4>
+<p class="font-footnote text-footnote text-on-secondary-container">Learn how Insertion Order affects the context generation of your stories.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full h-nav-bar-height glass-header bg-surface/80 border-t-[0.5px] border-outline-variant flex justify-around items-center px-4 pb-safe z-50">
+<!-- Messages Item -->
+<a class="flex flex-col items-center text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-xl active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="chat">chat</span>
+<span class="font-caption-1 text-caption-1">Messages</span>
+</a>
+<!-- Recents Item -->
+<a class="flex flex-col items-center text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-xl active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="schedule">schedule</span>
+<span class="font-caption-1 text-caption-1">Recents</span>
+</a>
+<!-- Settings Item (ACTIVE) -->
+<a class="flex flex-col items-center text-primary font-semibold active:scale-90 transition-transform duration-200 p-2 rounded-xl bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-caption-1 text-caption-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for list items
+        document.querySelectorAll('.ios-list-item').forEach(item => {
+            item.addEventListener('touchstart', function() {
+                this.classList.add('bg-surface-container-high');
+            });
+            item.addEventListener('touchend', function() {
+                setTimeout(() => {
+                    this.classList.remove('bg-surface-container-high');
+                }, 100);
+            });
+        });
+
+        // Simple bounce effect for the FAB-style button
+        const addBtn = document.querySelector('button');
+        addBtn.addEventListener('click', () => {
+            addBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                addBtn.style.transform = 'scale(1)';
+            }, 100);
+        });
+    </script>
+</body></html>

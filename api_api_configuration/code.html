@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e2e2e4",
+                        "secondary-container": "#dfdfe1",
+                        "primary-container": "#0070eb",
+                        "surface-bright": "#faf9fe",
+                        "on-secondary-container": "#616365",
+                        "surface": "#faf9fe",
+                        "on-tertiary-fixed": "#002107",
+                        "on-surface": "#1a1b1f",
+                        "on-background": "#1a1b1f",
+                        "surface-container-highest": "#e3e2e7",
+                        "inverse-on-surface": "#f1f0f5",
+                        "on-tertiary-container": "#f7fff2",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "tertiary-fixed": "#72fe88",
+                        "on-secondary-fixed-variant": "#454749",
+                        "inverse-surface": "#2f3034",
+                        "tertiary": "#006b27",
+                        "surface-variant": "#e3e2e7",
+                        "outline": "#717786",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline-variant": "#c1c6d7",
+                        "primary-fixed": "#d8e2ff",
+                        "on-surface-variant": "#414755",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#008733",
+                        "surface-dim": "#dad9df",
+                        "error-container": "#ffdad6",
+                        "primary": "#0058bc",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-container": "#eeedf3",
+                        "on-primary-fixed": "#001a41",
+                        "secondary-fixed-dim": "#c6c6c8",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#adc6ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e9e7ed",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#005bc1",
+                        "background": "#faf9fe",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "secondary": "#5d5e60",
+                        "on-secondary-fixed": "#1a1c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "gutter-bubble": "8px",
+                        "stack-sm": "4px",
+                        "stack-lg": "20px",
+                        "margin-page": "16px",
+                        "header-height": "44px",
+                        "nav-bar-height": "83px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "callout": ["Inter"],
+                        "subheadline": ["Inter"],
+                        "title-3": ["Inter"],
+                        "title-2": ["Inter"],
+                        "footnote": ["Inter"],
+                        "body": ["Inter"],
+                        "large-title": ["Inter"],
+                        "caption-1": ["Inter"],
+                        "title-1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                        "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                        "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                        "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                        "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                        "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                        "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                        "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                        "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                        "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .ios-divider {
+            border-bottom: 0.5px solid #c1c6d7;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom range slider appearance for iOS feel */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #dfdfe1;
+            border-radius: 2px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15), 0 1px 1px rgba(0,0,0,0.05);
+            border: 0.5px solid rgba(0,0,0,0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full h-header-height bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md flex items-center justify-between px-margin-page border-b-[0.5px] border-outline-variant dark:border-outline">
+<button class="text-primary hover:opacity-70 transition-opacity active:scale-95 flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+<span class="font-body text-body">Settings</span>
+</button>
+<h1 class="font-headline text-headline text-on-surface">Settings</h1>
+<button class="text-primary hover:opacity-70 transition-opacity active:scale-95 font-headline text-headline">
+            Save
+        </button>
+</header>
+<main class="flex-1 mt-header-height mb-nav-bar-height px-margin-page py-stack-lg max-w-lg mx-auto w-full">
+<!-- Header Hero Style Card -->
+<div class="mb-stack-lg flex flex-col items-center justify-center text-center py-6">
+<div class="w-20 h-20 bg-primary-container rounded-2xl flex items-center justify-center mb-stack-md shadow-sm">
+<span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings: 'FILL' 1;">api</span>
+</div>
+<h2 class="font-title-2 text-title-2 text-on-surface mb-stack-sm">API Configuration</h2>
+<p class="font-subheadline text-subheadline text-on-surface-variant max-w-[280px]">Configure your OpenAI compatible endpoints to power the intelligence.</p>
+</div>
+<!-- Connection Form Group -->
+<section class="mb-stack-lg">
+<h3 class="font-caption-1 text-caption-1 text-on-surface-variant uppercase px-4 mb-stack-sm tracking-wider">ENDPOINT SETTINGS</h3>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border-[0.5px] border-outline-variant">
+<!-- Base URL -->
+<div class="flex items-center px-4 py-3 ios-divider">
+<label class="font-body text-body text-on-surface w-32 shrink-0" for="base-url">Base URL</label>
+<input class="flex-1 bg-transparent border-none p-0 text-right text-primary placeholder:text-outline-variant font-body text-body" id="base-url" placeholder="https://api.openai.com/v1" type="url"/>
+</div>
+<!-- API Key -->
+<div class="flex items-center px-4 py-3 ios-divider">
+<label class="font-body text-body text-on-surface w-32 shrink-0" for="api-key">API Key</label>
+<div class="flex-1 flex items-center justify-end">
+<input class="bg-transparent border-none p-0 text-right text-primary placeholder:text-outline-variant font-body text-body w-full" id="api-key" placeholder="sk-••••••••" type="password"/>
+</div>
+</div>
+<!-- Model Name -->
+<div class="flex items-center px-4 py-3">
+<label class="font-body text-body text-on-surface w-32 shrink-0" for="model-name">Model Name</label>
+<input class="flex-1 bg-transparent border-none p-0 text-right text-primary placeholder:text-outline-variant font-body text-body" id="model-name" placeholder="gpt-4o" type="text"/>
+</div>
+</div>
+<p class="font-footnote text-footnote text-on-surface-variant px-4 mt-stack-sm">Support for any OpenAI-compatible provider (Mistral, Anthropic via bridge, etc.)</p>
+</section>
+<!-- Model Parameters Group -->
+<section class="mb-stack-lg">
+<h3 class="font-caption-1 text-caption-1 text-on-surface-variant uppercase px-4 mb-stack-sm tracking-wider">PARAMETERS</h3>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border-[0.5px] border-outline-variant">
+<!-- Temperature -->
+<div class="flex flex-col px-4 py-3">
+<div class="flex justify-between mb-stack-sm">
+<label class="font-body text-body text-on-surface">Temperature</label>
+<span class="font-body text-body text-primary font-semibold" id="temp-value">0.7</span>
+</div>
+<div class="flex items-center gap-4 py-2">
+<span class="material-symbols-outlined text-outline-variant text-[18px]">ac_unit</span>
+<input class="accent-primary" id="temp-slider" max="2" min="0" step="0.1" type="range" value="0.7"/>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">local_fire_department</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Button -->
+<div class="px-4 mt-stack-lg">
+<button class="w-full h-12 bg-primary text-on-primary font-headline text-headline rounded-xl shadow-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="test-connection">
+<span class="material-symbols-outlined text-[20px]" id="btn-icon">bolt</span>
+<span id="btn-text">Test Connection</span>
+</button>
+<div class="hidden mt-stack-md flex items-center justify-center gap-2 text-center" id="status-msg">
+<span class="material-symbols-outlined text-[18px]" id="status-icon"></span>
+<span class="font-subheadline text-subheadline" id="status-text"></span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full h-nav-bar-height bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md flex justify-around items-center px-4 pb-safe border-t-[0.5px] border-outline-variant dark:border-outline z-50">
+<a class="flex flex-col items-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-4 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-caption-1 text-caption-1">Messages</span>
+</a>
+<a class="flex flex-col items-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-4 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-caption-1 text-caption-1">Recents</span>
+</a>
+<a class="flex flex-col items-center text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-4 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-caption-1 text-caption-1 font-semibold">Settings</span>
+</a>
+</nav>
+<script>
+        // Temperature Slider Update
+        const slider = document.getElementById('temp-slider');
+        const valText = document.getElementById('temp-value');
+        slider.addEventListener('input', (e) => {
+            valText.textContent = e.target.value;
+        });
+
+        // Test Connection Interaction
+        const testBtn = document.getElementById('test-connection');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        const statusMsg = document.getElementById('status-msg');
+        const statusIcon = document.getElementById('status-icon');
+        const statusText = document.getElementById('status-text');
+
+        testBtn.addEventListener('click', () => {
+            // Loading State
+            testBtn.disabled = true;
+            testBtn.classList.add('opacity-80');
+            btnText.textContent = 'Connecting...';
+            btnIcon.textContent = 'sync';
+            btnIcon.classList.add('animate-spin');
+            statusMsg.classList.add('hidden');
+
+            // Simulate Network Request
+            setTimeout(() => {
+                const success = Math.random() > 0.3; // 70% success rate for demo
+                
+                testBtn.disabled = false;
+                testBtn.classList.remove('opacity-80');
+                btnText.textContent = 'Test Connection';
+                btnIcon.textContent = 'bolt';
+                btnIcon.classList.remove('animate-spin');
+
+                statusMsg.classList.remove('hidden');
+                if(success) {
+                    statusText.textContent = 'Connected successfully';
+                    statusText.className = 'font-subheadline text-subheadline text-tertiary';
+                    statusIcon.textContent = 'check_circle';
+                    statusIcon.className = 'material-symbols-outlined text-[18px] text-tertiary';
+                } else {
+                    statusText.textContent = 'Connection failed. Check credentials.';
+                    statusText.className = 'font-subheadline text-subheadline text-error';
+                    statusIcon.textContent = 'error';
+                    statusIcon.className = 'material-symbols-outlined text-[18px] text-error';
+                }
+            }, 1800);
+        });
+
+        // Input Focus Effect
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('bg-primary/5');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('bg-primary/5');
+            });
+        });
+    </script>
+</body></html>

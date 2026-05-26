@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#eeedf3",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f4f3f8",
+                    "tertiary": "#006b27",
+                    "primary-container": "#0070eb",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3034",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "on-tertiary-fixed": "#002107",
+                    "on-background": "#1a1b1f",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface-variant": "#414755",
+                    "surface-container-highest": "#e3e2e7",
+                    "tertiary-fixed": "#72fe88",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1a1b1f",
+                    "outline": "#717786",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-secondary-fixed-variant": "#454749",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dad9df",
+                    "on-secondary-fixed": "#1a1c1d",
+                    "tertiary-container": "#008733",
+                    "background": "#faf9fe",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "secondary": "#5d5e60",
+                    "surface-tint": "#005bc1",
+                    "primary-fixed": "#d8e2ff",
+                    "secondary-container": "#dfdfe1",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-secondary-container": "#616365",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "surface-variant": "#e3e2e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fefcff",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "surface": "#faf9fe",
+                    "surface-container-high": "#e9e7ed",
+                    "inverse-primary": "#adc6ff",
+                    "surface-bright": "#faf9fe",
+                    "primary": "#0058bc",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001a41",
+                    "inverse-on-surface": "#f1f0f5",
+                    "secondary-fixed": "#e2e2e4",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "nav-bar-height": "83px",
+                    "stack-md": "12px",
+                    "margin-page": "16px",
+                    "stack-sm": "4px",
+                    "gutter-bubble": "8px",
+                    "stack-lg": "20px",
+                    "header-height": "44px"
+            },
+            "fontFamily": {
+                    "caption-1": ["Inter"],
+                    "headline": ["Inter"],
+                    "title-3": ["Inter"],
+                    "subheadline": ["Inter"],
+                    "callout": ["Inter"],
+                    "large-title": ["Inter"],
+                    "body": ["Inter"],
+                    "title-2": ["Inter"],
+                    "footnote": ["Inter"],
+                    "title-1": ["Inter"]
+            },
+            "fontSize": {
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .macaron-shadow { box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .color-dot { width: 32px; height: 32px; border-radius: 9999px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .color-dot:active { transform: scale(0.85); }
+        .color-dot.selected { border: 3px solid white; box-shadow: 0 0 0 2px #0058bc; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-[100px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center h-[44px] px-4 w-full">
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-70 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline text-headline font-bold text-primary dark:text-primary-fixed-dim">PWA Editor</h1>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Profile Avatar" data-alt="A professional studio portrait of a modern software designer with soft cinematic lighting. The image has a clean, high-key background matching a modern light-mode interface. The subject is a friendly man with a slight smile, reflecting a corporate yet creative persona with a minimalist aesthetic and soft color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdiernYyc0rck4umnaTQZEgoHZzDGfhZv7z7gqT9KjiHIXMM6vw4TunBc_Cu2WgrPaO4-wKeT2OOXvVHakJtotrITzCaKwy0NQsMrZveXd9c5ZcQE2eq9brrxqIPYs60zHbQPHW3-ZAqgZXfKCo-jiWIlWAIMG8jKJroXhc1ixGfbtFaWvM2TZOnvGwDDx3Rcev7c2mwt3_EQs0-7EqIuogUaF5OUSfz6Tsf9wZurqYxAlIKp5NfMeauiZeBYEV39RugEEym3Syw"/>
+</div>
+</header>
+<main class="mt-[60px] px-margin-page space-y-stack-lg">
+<!-- Hero Preview Section (Bento Style) -->
+<section class="grid grid-cols-2 gap-stack-md">
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/20 macaron-shadow relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+<div class="relative z-10 flex flex-col items-center justify-center text-center">
+<div class="bg-primary text-on-primary px-4 py-2 rounded-2xl rounded-br-sm font-body text-body mb-stack-md transition-colors duration-300" id="preview-bubble">
+                        Visual Identity Preview
+                    </div>
+<p class="font-footnote text-footnote text-on-surface-variant max-w-[240px]">This is how your theme will look across the system.</p>
+</div>
+</div>
+</section>
+<!-- Color Palette Picker -->
+<section class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 macaron-shadow">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline text-headline text-on-surface">Macaron Themes</h2>
+<span class="font-footnote text-footnote text-primary">Predefined</span>
+</div>
+<div class="flex justify-between items-center px-2">
+<!-- Red -->
+<div class="color-dot selected" data-theme="Red" onclick="selectTheme(this, '#FF6B6B')" style="background-color: #FF6B6B;"></div>
+<!-- Yellow -->
+<div class="color-dot" data-theme="Yellow" onclick="selectTheme(this, '#FFD93D')" style="background-color: #FFD93D;"></div>
+<!-- Green -->
+<div class="color-dot" data-theme="Green" onclick="selectTheme(this, '#6BCB77')" style="background-color: #6BCB77;"></div>
+<!-- Blue -->
+<div class="color-dot" data-theme="Blue" onclick="selectTheme(this, '#4D96FF')" style="background-color: #4D96FF;"></div>
+<!-- Purple -->
+<div class="color-dot" data-theme="Purple" onclick="selectTheme(this, '#9B72FF')" style="background-color: #9B72FF;"></div>
+<!-- Monochrome -->
+<div class="color-dot" data-theme="Monochrome" onclick="selectTheme(this, '#1a1b1f')" style="background: linear-gradient(135deg, #333 50%, #eee 50%);"></div>
+</div>
+</section>
+<!-- Custom Hex Input -->
+<section class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 macaron-shadow">
+<h2 class="font-headline text-headline text-on-surface mb-stack-md">Custom Accent</h2>
+<div class="flex items-center space-x-3">
+<div class="relative flex-grow">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-body">#</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-8 pr-4 py-3 font-body text-body focus:ring-2 focus:ring-primary/20 transition-all outline-none" maxlength="6" oninput="updateCustomColor(this.value)" placeholder="0058BC" type="text"/>
+</div>
+<div class="w-12 h-12 rounded-lg border border-outline-variant/30 transition-colors" id="custom-indicator" style="background-color: #0058bc;"></div>
+</div>
+</section>
+<!-- Styling Categories (Asymmetric Cards) -->
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/20 macaron-shadow">
+<span class="material-symbols-outlined text-primary mb-2">dark_mode</span>
+<h3 class="font-subheadline text-subheadline font-semibold">Dark Mode</h3>
+<p class="font-footnote text-footnote text-on-surface-variant mb-4">Adaptive surfacing</p>
+<div class="flex justify-end">
+<button class="w-10 h-6 bg-surface-container-highest rounded-full relative transition-colors" onclick="toggleSwitch(this)">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm transition-transform translate-x-4 bg-green-500" style="background-color: #34C759;"></div>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/20 macaron-shadow">
+<span class="material-symbols-outlined text-primary mb-2">blur_on</span>
+<h3 class="font-subheadline text-subheadline font-semibold">Glassmorphism</h3>
+<p class="font-footnote text-footnote text-on-surface-variant mb-4">Background blurs</p>
+<div class="flex justify-end">
+<button class="w-10 h-6 bg-surface-container-highest rounded-full relative transition-colors" onclick="toggleSwitch(this)">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm transition-transform"></div>
+</button>
+</div>
+</div>
+</div>
+<!-- Rich Content Example -->
+<div class="w-full h-32 rounded-xl border border-outline-variant/30 relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An abstract 3D digital art landscape with smooth flowing ribbons of color in shades of soft blue, mint, and lavender. The lighting is ethereal and diffused, creating a serene and sophisticated atmosphere. The composition is clean and modern, perfectly complementing a high-end corporate PWA interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6k9tkADNyrACsRGsxZKysd2UhYxNX0hHLalxLj8VDDb9jq1bEDvoNM_346StZTddOtkNwS_jFk0yHf8mx8S95NVaBTpfI7H6Xxr0D6j0cEdO1KAUAFKHWOT2ng3rFATewhDMeP8HwaxYdor7_ZyuoBC-zyeom3Jr9ZNse1eSqc41Pw-4cjAnjGRShm-l1r8LCZqbjeqslm4mKCDPdj8J2GaZHU6eUmjHrIvKcpcQxdOok6VpRg2EnyjyFc4kRq-v5L1qpusD8zw"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="font-headline text-headline text-white drop-shadow-md">Layout Balance</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-[83px] bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-t border-outline-variant/30 flex justify-around items-center px-4 pb-4 z-50">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-caption-1 text-caption-1">Components</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-semibold hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">palette</span>
+<span class="font-caption-1 text-caption-1">Design</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-caption-1 text-caption-1">Plugins</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-caption-1 text-caption-1">Preview</span>
+</a>
+</nav>
+<script>
+        function selectTheme(element, color) {
+            // Update selection dots
+            document.querySelectorAll('.color-dot').forEach(dot => dot.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            // Update preview elements
+            document.getElementById('preview-bubble').style.backgroundColor = color;
+            document.getElementById('custom-indicator').style.backgroundColor = color;
+
+            // Simple active state feedback
+            console.log('Theme changed to:', element.getAttribute('data-theme'));
+        }
+
+        function updateCustomColor(value) {
+            if (value.length === 6) {
+                const color = '#' + value;
+                document.getElementById('preview-bubble').style.backgroundColor = color;
+                document.getElementById('custom-indicator').style.backgroundColor = color;
+                
+                // Unselect dots
+                document.querySelectorAll('.color-dot').forEach(dot => dot.classList.remove('selected'));
+            }
+        }
+
+        function toggleSwitch(element) {
+            const thumb = element.querySelector('div');
+            const isActive = thumb.classList.contains('translate-x-4');
+            
+            if (isActive) {
+                thumb.classList.remove('translate-x-4');
+                element.classList.remove('bg-green-100');
+                thumb.style.backgroundColor = '#fff';
+            } else {
+                thumb.classList.add('translate-x-4');
+                element.classList.add('bg-green-100');
+                thumb.style.backgroundColor = '#34C759';
+            }
+        }
+
+        // Initialize with default primary from config
+        document.addEventListener('DOMContentLoaded', () => {
+            const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0058bc';
+            // Defaulting preview bubble color
+        });
+    </script>
+</body></html>

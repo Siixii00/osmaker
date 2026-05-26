@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .app-icon-shadow {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .springboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px 16px;
+            padding: 20px 16px;
+        }
+        @keyframes icon-wobble {
+            0% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+            100% { transform: rotate(-1deg); }
+        }
+        .editing .app-icon-wrapper {
+            animation: icon-wobble 0.25s infinite ease-in-out;
+        }
+        .ios-wallpaper {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004493",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f0f5",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary-fixed": "#002107",
+                        "surface-dim": "#dad9df",
+                        "on-background": "#1a1b1f",
+                        "surface-variant": "#e3e2e7",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "background": "#faf9fe",
+                        "outline": "#717786",
+                        "on-surface": "#1a1b1f",
+                        "inverse-surface": "#2f3034",
+                        "tertiary": "#006b27",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c8",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-low": "#f4f3f8",
+                        "surface": "#faf9fe",
+                        "primary": "#0058bc",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeedf3",
+                        "secondary": "#5d5e60",
+                        "on-secondary-fixed-variant": "#454749",
+                        "inverse-primary": "#adc6ff",
+                        "tertiary-container": "#008733",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dfdfe1",
+                        "tertiary-fixed": "#72fe88",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e2e2e4",
+                        "on-secondary-container": "#616365",
+                        "outline-variant": "#c1c6d7",
+                        "on-tertiary-container": "#f7fff2",
+                        "on-secondary-fixed": "#1a1c1d",
+                        "primary-container": "#0070eb",
+                        "surface-tint": "#005bc1",
+                        "on-primary-fixed": "#001a41",
+                        "on-surface-variant": "#414755",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf9fe",
+                        "surface-container-highest": "#e3e2e7",
+                        "surface-container-high": "#e9e7ed",
+                        "on-tertiary-fixed-variant": "#00531c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "20px",
+                        "header-height": "44px",
+                        "stack-sm": "4px",
+                        "nav-bar-height": "83px",
+                        "gutter-bubble": "8px",
+                        "margin-page": "16px",
+                        "stack-md": "12px"
+                    },
+                    "fontFamily": {
+                        "large-title": ["Inter"],
+                        "title-3": ["Inter"],
+                        "callout": ["Inter"],
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "title-2": ["Inter"],
+                        "title-1": ["Inter"],
+                        "subheadline": ["Inter"],
+                        "footnote": ["Inter"],
+                        "caption-1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                        "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                        "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                        "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                        "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                        "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                        "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}],
+                        "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                        "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                        "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black h-screen flex flex-col items-center justify-center overflow-hidden">
+<!-- iOS Device Frame Simulator (Outer Shell) -->
+<main class="relative w-full h-full max-w-[430px] max-h-[932px] bg-white overflow-hidden shadow-2xl md:rounded-[55px] md:border-[8px] md:border-slate-900 ios-wallpaper">
+<!-- Status Bar -->
+<header class="fixed top-0 w-full h-[44px] flex justify-between items-center px-8 z-50 text-slate-900 pointer-events-none">
+<div class="font-headline text-[15px] font-bold">9:41</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">wifi</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">battery_full</span>
+</div>
+</header>
+<!-- SpringBoard Content Area -->
+<section class="mt-[50px] mb-[120px] overflow-y-auto h-full pb-32">
+<div class="springboard-grid" id="appGrid">
+<!-- App: Messages -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Messages')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-white flex items-center justify-center app-icon-shadow relative overflow-hidden group">
+<div class="absolute inset-0 bg-green-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[40px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-900 font-medium">Messages</span>
+</div>
+<!-- App: Notes -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Notes')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-white flex flex-col app-icon-shadow overflow-hidden">
+<div class="h-1/4 bg-[#f8e068]"></div>
+<div class="h-3/4 p-1 space-y-1">
+<div class="h-[2px] w-full bg-slate-200"></div>
+<div class="h-[2px] w-4/5 bg-slate-200"></div>
+<div class="h-[2px] w-full bg-slate-200"></div>
+</div>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-900 font-medium">Notes</span>
+</div>
+<!-- App: Weather -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Weather')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-gradient-to-b from-[#55a7e6] to-[#2b75b9] flex items-center justify-center app-icon-shadow relative">
+<span class="material-symbols-outlined text-white text-[32px] translate-x-[-2px] translate-y-[2px]" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<div class="absolute bottom-2 right-2 flex flex-col items-end">
+<span class="text-[10px] text-white font-bold leading-none">72°</span>
+</div>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-900 font-medium">Weather</span>
+</div>
+<!-- App: Settings -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Settings')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-gradient-to-b from-[#8e8e93] to-[#4c4c4e] flex items-center justify-center app-icon-shadow">
+<span class="material-symbols-outlined text-white text-[40px]">settings</span>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-900 font-medium">Settings</span>
+</div>
+<!-- App: Photos -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Photos')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-white flex items-center justify-center app-icon-shadow overflow-hidden p-2">
+<div class="w-full h-full relative">
+<div class="absolute inset-0 flex flex-wrap opacity-80">
+<div class="w-1/2 h-1/2 bg-yellow-400 rounded-full blur-[2px] translate-x-[-2px]"></div>
+<div class="w-1/2 h-1/2 bg-red-400 rounded-full blur-[2px] translate-x-[2px]"></div>
+<div class="w-1/2 h-1/2 bg-blue-400 rounded-full blur-[2px] translate-y-[2px] translate-x-[-2px]"></div>
+<div class="w-1/2 h-1/2 bg-green-400 rounded-full blur-[2px] translate-y-[2px] translate-x-[2px]"></div>
+</div>
+</div>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-900 font-medium">Photos</span>
+</div>
+<!-- App: Music -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Music')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-gradient-to-tr from-[#fe3c5a] to-[#ff5c77] flex items-center justify-center app-icon-shadow">
+<span class="material-symbols-outlined text-white text-[32px]" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-900 font-medium">Music</span>
+</div>
+<!-- Add App (Dashed Border) -->
+<div class="app-icon-wrapper flex flex-col items-center gap-1 transition-transform active:scale-90 cursor-pointer" onclick="showAddAppModal()">
+<div class="w-[60px] h-[60px] rounded-[14px] border-2 border-dashed border-slate-400/50 flex items-center justify-center bg-white/20 ios-blur">
+<span class="material-symbols-outlined text-slate-500 text-[24px]">add</span>
+</div>
+<span class="font-caption-1 text-[11px] text-slate-700 font-medium">Add App</span>
+</div>
+</div>
+</section>
+<!-- Dock Area -->
+<footer class="fixed bottom-6 left-4 right-4 h-[94px] bg-white/30 ios-blur rounded-[32px] flex items-center justify-around px-4 shadow-xl z-50">
+<!-- Phone -->
+<div class="flex flex-col items-center transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Phone')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-gradient-to-b from-[#60d66a] to-[#28cd3e] flex items-center justify-center app-icon-shadow">
+<span class="material-symbols-outlined text-white text-[32px]" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+</div>
+<!-- Safari -->
+<div class="flex flex-col items-center transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Safari')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-white flex items-center justify-center app-icon-shadow relative overflow-hidden">
+<div class="w-full h-full bg-slate-50 flex items-center justify-center rounded-full border-[3px] border-slate-200">
+<span class="material-symbols-outlined text-blue-500 text-[32px] rotate-45">explore</span>
+</div>
+</div>
+</div>
+<!-- Mail -->
+<div class="flex flex-col items-center transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Mail')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-gradient-to-b from-[#55a7e6] to-[#2b75b9] flex items-center justify-center app-icon-shadow">
+<span class="material-symbols-outlined text-white text-[32px]" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+</div>
+<!-- Workspace / Editor -->
+<div class="flex flex-col items-center transition-transform active:scale-90 cursor-pointer" onclick="navigateToEditor('Workspace')">
+<div class="w-[60px] h-[60px] rounded-[14px] bg-slate-900 flex items-center justify-center app-icon-shadow">
+<span class="material-symbols-outlined text-primary-fixed text-[32px]">architecture</span>
+</div>
+</div>
+</footer>
+<!-- Page Indicator Dots -->
+<div class="fixed bottom-[130px] w-full flex justify-center gap-1.5 pointer-events-none">
+<div class="w-2 h-2 rounded-full bg-slate-900"></div>
+<div class="w-2 h-2 rounded-full bg-slate-900/20"></div>
+</div>
+<!-- Fake Navigation Loading Overlay (Transitions to Editor) -->
+<div class="fixed inset-0 bg-white z-[100] hidden flex flex-col items-center justify-center transition-opacity duration-300" id="loadingOverlay">
+<div class="w-20 h-20 rounded-[18px] mb-4 shadow-lg flex items-center justify-center overflow-hidden" id="loaderIcon">
+<!-- Icon will be injected here via JS -->
+</div>
+<div class="font-headline text-slate-900 text-[17px] font-semibold" id="loaderText">Opening Workspace...</div>
+</div>
+<!-- Add App Modal (Task-Focused Sub-page) -->
+<div class="fixed inset-0 bg-black/40 z-[110] hidden opacity-0 transition-opacity duration-300 flex items-end" id="addAppModal">
+<div class="w-full bg-white rounded-t-[20px] ios-blur p-margin-page pb-12 translate-y-full transition-transform duration-300" id="modalContent">
+<div class="flex justify-between items-center mb-6">
+<button class="text-primary font-headline" onclick="closeAddAppModal()">Cancel</button>
+<h2 class="font-headline text-slate-900 text-[17px] font-bold">New Shortcut</h2>
+<button class="text-primary font-headline font-bold" onclick="closeAddAppModal()">Add</button>
+</div>
+<div class="space-y-4">
+<div class="bg-slate-100 rounded-xl p-4 flex items-center gap-4">
+<div class="w-16 h-16 rounded-[14px] bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+<div class="flex-1">
+<label class="block text-[12px] uppercase text-slate-500 font-bold mb-1">App Name</label>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-[17px]" placeholder="Enter name..." type="text"/>
+</div>
+</div>
+<div class="bg-slate-100 rounded-xl divide-y divide-slate-200">
+<div class="p-4 flex justify-between items-center">
+<span class="font-body text-[17px]">Open on tap</span>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+<div class="p-4 flex justify-between items-center">
+<span class="font-body text-[17px]">Visual Style</span>
+<span class="text-slate-500">Default iOS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Decor (Bento-like lighting) -->
+<div class="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-primary-container/20 blur-[100px] rounded-full"></div>
+<div class="absolute bottom-[-50px] right-[-50px] w-[250px] h-[250px] bg-tertiary-fixed-dim/20 blur-[80px] rounded-full"></div>
+</main>
+<script>
+        function navigateToEditor(appName) {
+            const overlay = document.getElementById('loadingOverlay');
+            const loaderIcon = document.getElementById('loaderIcon');
+            const loaderText = document.getElementById('loaderText');
+            
+            // Set styles based on app
+            let bgColor = 'bg-primary-container';
+            let iconText = 'architecture';
+            
+            if (appName === 'Messages') { bgColor = 'bg-green-500'; iconText = 'chat'; }
+            if (appName === 'Weather') { bgColor = 'bg-blue-500'; iconText = 'wb_sunny'; }
+            if (appName === 'Settings') { bgColor = 'bg-slate-500'; iconText = 'settings'; }
+            if (appName === 'Workspace') { bgColor = 'bg-slate-900'; iconText = 'architecture'; }
+
+            loaderIcon.className = `w-20 h-20 rounded-[18px] mb-4 shadow-lg flex items-center justify-center text-white ${bgColor}`;
+            loaderIcon.innerHTML = `<span class="material-symbols-outlined text-[40px]">${iconText}</span>`;
+            loaderText.innerText = `Launching ${appName}...`;
+
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.style.opacity = '1';
+                setTimeout(() => {
+                    alert(`${appName} editor context would load here.`);
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.classList.add('hidden'), 300);
+                }, 1500);
+            }, 10);
+        }
+
+        function showAddAppModal() {
+            const modal = document.getElementById('addAppModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 10);
+        }
+
+        function closeAddAppModal() {
+            const modal = document.getElementById('addAppModal');
+            const content = document.getElementById('modalContent');
+            content.style.transform = 'translateY(100%)';
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Add subtle parallax effect on mouse move for desktop preview
+        document.querySelector('main').addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            const bg = document.querySelector('.ios-wallpaper');
+            if (window.innerWidth > 768) {
+                bg.style.backgroundPosition = `${50 + x}% ${50 + y}%`;
+            }
+        });
+    </script>
+</body></html>

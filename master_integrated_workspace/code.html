@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PWA Editor Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "surface-bright": "#faf9fe",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001a41",
+                    "inverse-on-surface": "#f1f0f5",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeedf3",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "inverse-primary": "#adc6ff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-background": "#1a1b1f",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2f3034",
+                    "tertiary-fixed": "#72fe88",
+                    "on-primary": "#ffffff",
+                    "outline": "#717786",
+                    "surface-container-low": "#f4f3f8",
+                    "surface": "#faf9fe",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#1a1c1d",
+                    "secondary": "#5d5e60",
+                    "primary": "#0058bc",
+                    "on-primary-container": "#fefcff",
+                    "tertiary-container": "#008733",
+                    "surface-tint": "#005bc1",
+                    "surface-container-high": "#e9e7ed",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-tertiary-fixed": "#002107",
+                    "surface-variant": "#e3e2e7",
+                    "primary-fixed": "#d8e2ff",
+                    "surface-container-highest": "#e3e2e7",
+                    "secondary-container": "#dfdfe1",
+                    "on-surface-variant": "#414755",
+                    "primary-container": "#0070eb",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "surface-dim": "#dad9df",
+                    "outline-variant": "#c1c6d7",
+                    "on-surface": "#1a1b1f",
+                    "on-secondary-container": "#616365",
+                    "secondary-fixed": "#e2e2e4",
+                    "tertiary": "#006b27",
+                    "primary-fixed-dim": "#adc6ff",
+                    "background": "#faf9fe"
+            },
+            "fontFamily": {
+                    "title-1": ["Inter"],
+                    "large-title": ["Inter"],
+                    "body": ["Inter"],
+                    "callout": ["Inter"],
+                    "subheadline": ["Inter"],
+                    "title-2": ["Inter"],
+                    "headline": ["Inter"],
+                    "footnote": ["Inter"],
+                    "title-3": ["Inter"],
+                    "caption-1": ["Inter"]
+            },
+            "fontSize": {
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .dark .glass-panel {
+            background: rgba(47, 48, 52, 0.8);
+        }
+        .ios-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .mobile-preview-frame {
+            width: 375px;
+            height: 780px;
+            border: 12px solid #1a1b1f;
+            border-radius: 44px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 glass-panel border-b border-outline-variant/30 flex justify-between items-center h-[44px] px-4">
+<div class="flex items-center gap-2">
+<span class="font-headline text-headline font-bold text-primary">PWA Editor</span>
+<span class="text-caption-1 bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full">v2.4.0</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:opacity-70 transition-opacity" onclick="toggleDarkMode()">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="bg-primary text-white font-headline text-footnote px-4 py-1.5 rounded-full flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined !text-[16px]">cloud_upload</span>
+                Deploy to GitHub
+            </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" data-alt="A professional headshot of a software developer with a friendly expression, set against a clean, soft-lit studio background. The lighting is high-key and modern, following a corporate light-mode aesthetic. The color palette is composed of soft blues and neutral whites, creating a trustworthy and high-tech professional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv-vxPwS1P7y95TZSbcjFy6oscHbBgrxl46GCbczjLO8lbqjoYNuviZocc4X5TIlXp3SQV8O_HDd4N0hMVFsBBSur-0FAqR2-0zM_ocy09xZorrzM8ewH2IAI8rKs6T6eMT4IVDE-FpHPBMOhQ3Ja1jbeQLFSCuZseBKSzYf651BxFHTLGKbqPM8fs09vKSJHp7bXeCsMD5mxnA6VJEfcinuN_SyvgiiawTQbf85nCvsmI0E_Eq7adxAgn8yK57gmMvoNLQLe04w"/>
+</div>
+</div>
+</header>
+<div class="flex h-screen pt-[44px]">
+<!-- Left Sidebar: Navigation -->
+<aside class="w-[280px] h-full border-r border-outline-variant/30 bg-surface-container-low flex flex-col p-4 space-y-6 overflow-y-auto">
+<div>
+<h3 class="text-caption-1 font-semibold text-on-surface-variant px-4 mb-2 uppercase tracking-wider">App Library</h3>
+<nav class="space-y-1">
+<button class="w-full flex items-center gap-3 bg-primary-container text-on-primary-container rounded-lg px-4 py-2 font-headline text-subheadline" onclick="switchPreview('home')">
+<span class="material-symbols-outlined">home</span> Home Screen
+                    </button>
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline" onclick="switchPreview('messages')">
+<span class="material-symbols-outlined">chat_bubble</span> Messages
+                    </button>
+</nav>
+</div>
+<div>
+<h3 class="text-caption-1 font-semibold text-on-surface-variant px-4 mb-2 uppercase tracking-wider">UI Components</h3>
+<nav class="space-y-1">
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline">
+<span class="material-symbols-outlined">grid_view</span> Component Manager
+                    </button>
+</nav>
+</div>
+<div>
+<h3 class="text-caption-1 font-semibold text-on-surface-variant px-4 mb-2 uppercase tracking-wider">Styling</h3>
+<nav class="space-y-1">
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline">
+<span class="material-symbols-outlined">palette</span> Appearance
+                    </button>
+</nav>
+</div>
+<div>
+<h3 class="text-caption-1 font-semibold text-on-surface-variant px-4 mb-2 uppercase tracking-wider">Logic &amp; Plugins</h3>
+<nav class="space-y-1">
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline">
+<span class="material-symbols-outlined">extension</span> Plugins
+                    </button>
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline" onclick="showSettings('api')">
+<span class="material-symbols-outlined">api</span> API Config
+                    </button>
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline">
+<span class="material-symbols-outlined">shopping_bag</span> Marketplace
+                    </button>
+</nav>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<button class="w-full flex items-center gap-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-2 font-headline text-subheadline">
+<span class="material-symbols-outlined">description</span> Documentation
+                </button>
+</div>
+</aside>
+<!-- Main Canvas: Mobile Preview -->
+<main class="flex-1 bg-surface-container flex items-center justify-center relative p-12">
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="text-caption-1 text-on-surface-variant bg-surface px-3 py-1 rounded-full border border-outline-variant/30 ios-shadow">iPhone 15 Pro Preview</span>
+<span class="text-caption-1 text-on-surface-variant bg-surface px-3 py-1 rounded-full border border-outline-variant/30 ios-shadow">Scale: 100%</span>
+</div>
+<div class="mobile-preview-frame ios-shadow">
+<!-- Inner Mobile UI -->
+<div class="h-full flex flex-col bg-white overflow-hidden" id="preview-content">
+<!-- Dynamic Preview Content Injected Here -->
+<div class="h-full w-full flex flex-col">
+<header class="h-[44px] flex items-center justify-between px-4 border-b border-gray-100">
+<span class="material-symbols-outlined text-primary">menu</span>
+<span class="font-bold text-[17px]">Home Screen</span>
+<div class="w-7 h-7 rounded-full bg-gray-200"></div>
+</header>
+<div class="p-4 space-y-4">
+<div class="h-40 rounded-2xl bg-primary-container/10 border border-primary/10 flex items-center justify-center">
+<img alt="Preview Image" class="w-full h-full object-cover rounded-2xl opacity-80" data-alt="A futuristic abstract digital landscape with soft glowing gradients in shades of lavender and cyan. The lighting is diffused and atmospheric, reflecting a high-end glassmorphism style. The composition is minimal and serene, intended for a mobile application background, maintaining a professional and clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1LKvJEmWWmG9WAgo7ff08F7x7fdPjnRSzGOTQr9KXfUv77TVROsgxk-JvuNfFloIqI6ZFy0EcLGlnKFmzQcRHJ8p60Wksd4gIbY20RXnj-dZVH_9qlTEH1TNt2MBFpbpEOKHWf9R1t4W3FCDNOaFbVkAs3Oa0OlGWNH6TZpr3xHpkCSmiPli5hpJcewtOBfEWxr4CRBQDVBH2ywJyEEpceUCtu2HXsMgNvEj2csxuAthUKuvUW5jCFB8TtfB-wRt1ZzDt927zbg"/>
+</div>
+<div class="space-y-2">
+<div class="h-4 w-3/4 bg-gray-100 rounded"></div>
+<div class="h-4 w-full bg-gray-100 rounded"></div>
+<div class="h-4 w-1/2 bg-gray-100 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- iOS Home Indicator -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-[120px] h-[5px] bg-black rounded-full"></div>
+</div>
+</main>
+<!-- Right Sidebar: Properties Panel -->
+<aside class="w-[320px] h-full border-l border-outline-variant/30 bg-surface flex flex-col overflow-y-auto">
+<div class="p-6 space-y-8">
+<!-- Theme Selector Section -->
+<div>
+<h3 class="font-headline text-headline mb-4">Macaron Theme</h3>
+<div class="grid grid-cols-4 gap-3">
+<button class="w-12 h-12 rounded-full border-2 border-primary bg-[#FF9B9B] active:scale-90 transition-transform" title="Strawberry"></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant bg-[#FFE59E] active:scale-90 transition-transform" title="Lemon"></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant bg-[#98EECC] active:scale-90 transition-transform" title="Pistachio"></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant bg-[#A0C4FF] active:scale-90 transition-transform" title="Blueberry"></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant bg-[#BDB2FF] active:scale-90 transition-transform" title="Lavender"></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant bg-white active:scale-90 transition-transform" title="Coconut"></button>
+<button class="w-12 h-12 rounded-full border border-outline-variant bg-black active:scale-90 transition-transform" title="Liquorice"></button>
+</div>
+<div class="mt-4">
+<label class="text-caption-1 text-on-surface-variant block mb-2">Custom Hex Code</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">#</span>
+<input class="w-full pl-7 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="text" value="0058BC"/>
+</div>
+</div>
+</div>
+<!-- Module Settings Section -->
+<div class="space-y-4">
+<h3 class="font-headline text-headline">Module Settings</h3>
+<div id="settings-accordion">
+<!-- API Settings -->
+<div class="border border-outline-variant rounded-xl overflow-hidden mb-3">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-variant/30 transition-colors" onclick="toggleAccordion('api-content')">
+<span class="font-headline text-subheadline flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">api</span> API Endpoints
+                                </span>
+<span class="material-symbols-outlined transition-transform" id="api-icon">expand_more</span>
+</button>
+<div class="p-4 space-y-3 hidden bg-surface" id="api-content">
+<div>
+<label class="text-caption-1 block mb-1">Base URL</label>
+<input class="w-full px-3 py-2 text-footnote bg-surface-container-lowest border border-outline-variant rounded-lg" type="text" value="https://api.studio.com/v1"/>
+</div>
+<button class="text-primary font-headline text-footnote">Add Endpoint +</button>
+</div>
+</div>
+<!-- GitHub Settings -->
+<div class="border border-outline-variant rounded-xl overflow-hidden mb-3">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-variant/30 transition-colors" onclick="toggleAccordion('gh-content')">
+<span class="font-headline text-subheadline flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">terminal</span> Repository
+                                </span>
+<span class="material-symbols-outlined transition-transform" id="gh-icon">expand_more</span>
+</button>
+<div class="p-4 space-y-3 bg-surface" id="gh-content">
+<div>
+<label class="text-caption-1 block mb-1">GitHub Repo</label>
+<input class="w-full px-3 py-2 text-footnote bg-surface-container-lowest border border-outline-variant rounded-lg" type="text" value="pwa-studio/editor-pro"/>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-footnote text-on-surface-variant">Connected to Main Branch</span>
+</div>
+</div>
+</div>
+<!-- Component Properties -->
+<div class="border border-outline-variant rounded-xl overflow-hidden">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-variant/30 transition-colors" onclick="toggleAccordion('comp-content')">
+<span class="font-headline text-subheadline flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span> Properties
+                                </span>
+<span class="material-symbols-outlined transition-transform" id="comp-icon">expand_more</span>
+</button>
+<div class="p-4 space-y-3 hidden bg-surface" id="comp-content">
+<div class="flex items-center justify-between">
+<span class="text-footnote">Glassmorphism</span>
+<button class="w-10 h-6 bg-tertiary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-footnote">Native iOS Feel</span>
+<button class="w-10 h-6 bg-tertiary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Export Options -->
+<div class="pt-4">
+<button class="w-full py-3 bg-on-surface text-surface rounded-xl font-headline text-subheadline hover:opacity-90 active:scale-[0.98] transition-all">
+                        Export as PWA
+                    </button>
+</div>
+</div>
+</aside>
+</div>
+<!-- Floating Actions (Bottom Navigation Context) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-surface/90 backdrop-blur-xl border border-outline-variant/30 px-6 py-3 rounded-full shadow-2xl z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold uppercase">Design</span>
+</button>
+<div class="w-[1px] h-6 bg-outline-variant/30"></div>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">code</span>
+<span class="text-[10px] font-bold uppercase">Code</span>
+</button>
+<div class="w-[1px] h-6 bg-outline-variant/30"></div>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold uppercase">Data</span>
+</button>
+</div>
+<script>
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(id.replace('content', 'icon'));
+            const isHidden = content.classList.contains('hidden');
+            
+            // Close all first for true accordion behavior
+            ['api-content', 'gh-content', 'comp-content'].forEach(cid => {
+                document.getElementById(cid).classList.add('hidden');
+                document.getElementById(cid.replace('content', 'icon')).style.transform = 'rotate(0deg)';
+            });
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function switchPreview(screen) {
+            const container = document.getElementById('preview-content');
+            
+            // Highlight active nav item
+            const navButtons = document.querySelectorAll('aside nav button');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                btn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant/50');
+            });
+            
+            if (screen === 'messages') {
+                event.currentTarget.classList.add('bg-primary-container', 'text-on-primary-container');
+                container.innerHTML = `
+                    <div class="h-full w-full flex flex-col bg-[#F2F2F7]">
+                        <header class="h-[44px] flex items-center justify-between px-4 bg-white/80 backdrop-blur-md border-b border-gray-200">
+                            <span class="text-primary font-body text-body">Edit</span>
+                            <span class="font-bold text-[17px]">Messages</span>
+                            <span class="material-symbols-outlined text-primary">edit_square</span>
+                        </header>
+                        <div class="p-4 space-y-4 overflow-y-auto">
+                            <div class="flex gap-3">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex-shrink-0"></div>
+                                <div class="flex-1 border-b border-gray-200 pb-4">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-bold text-[16px]">John Appleseed</span>
+                                        <span class="text-[13px] text-gray-500">9:41 AM</span>
+                                    </div>
+                                    <p class="text-[14px] text-gray-600 line-clamp-2">Hey! Check out the new Editor UI we just deployed. It looks amazing on iOS devices!</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 opacity-50">
+                                <div class="w-12 h-12 rounded-full bg-purple-100 flex-shrink-0"></div>
+                                <div class="flex-1 border-b border-gray-200 pb-4">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-bold text-[16px]">Jane Studio</span>
+                                        <span class="text-[13px] text-gray-500">Yesterday</span>
+                                    </div>
+                                    <p class="text-[14px] text-gray-600 line-clamp-2">The API integration is complete. Please review the documentation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                event.currentTarget.classList.add('bg-primary-container', 'text-on-primary-container');
+                container.innerHTML = `
+                    <div class="h-full w-full flex flex-col">
+                        <header class="h-[44px] flex items-center justify-between px-4 border-b border-gray-100">
+                            <span class="material-symbols-outlined text-primary">menu</span>
+                            <span class="font-bold text-[17px]">Home Screen</span>
+                            <div class="w-7 h-7 rounded-full bg-gray-200"></div>
+                        </header>
+                        <div class="p-4 space-y-4">
+                            <div class="h-40 rounded-2xl bg-primary-container/10 border border-primary/10 flex items-center justify-center overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=400" 
+                                     data-alt="A futuristic abstract digital landscape with soft glowing gradients in shades of lavender and cyan. The lighting is diffused and atmospheric, reflecting a high-end glassmorphism style. The composition is minimal and serene, intended for a mobile application background, maintaining a professional and clean aesthetic." 
+                                     class="w-full h-full object-cover" alt="Preview Image">
+                            </div>
+                            <div class="space-y-4">
+                                <div class="h-[80px] bg-white border border-gray-100 rounded-2xl shadow-sm p-3 flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-orange-100"></div>
+                                    <div class="flex-1">
+                                        <div class="h-3 w-20 bg-gray-200 rounded mb-2"></div>
+                                        <div class="h-2 w-32 bg-gray-100 rounded"></div>
+                                    </div>
+                                </div>
+                                <div class="h-[80px] bg-white border border-gray-100 rounded-2xl shadow-sm p-3 flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-100"></div>
+                                    <div class="flex-1">
+                                        <div class="h-3 w-20 bg-gray-200 rounded mb-2"></div>
+                                        <div class="h-2 w-32 bg-gray-100 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body></html>

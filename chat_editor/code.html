@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#717786",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-bright": "#faf9fe",
+                    "primary": "#0058bc",
+                    "on-background": "#1a1b1f",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#008733",
+                    "on-secondary-fixed": "#1a1c1d",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "background": "#faf9fe",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "on-surface-variant": "#414755",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#005bc1",
+                    "inverse-surface": "#2f3034",
+                    "tertiary-fixed": "#72fe88",
+                    "on-tertiary-fixed": "#002107",
+                    "on-surface": "#1a1b1f",
+                    "on-secondary-container": "#616365",
+                    "surface-container-low": "#f4f3f8",
+                    "secondary": "#5d5e60",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-primary-fixed-variant": "#004493",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#006b27",
+                    "secondary-fixed": "#e2e2e4",
+                    "secondary-container": "#dfdfe1",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#adc6ff",
+                    "surface": "#faf9fe",
+                    "surface-variant": "#e3e2e7",
+                    "on-primary-container": "#fefcff",
+                    "surface-dim": "#dad9df",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "inverse-on-surface": "#f1f0f5",
+                    "primary-container": "#0070eb",
+                    "surface-container": "#eeedf3",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-primary-fixed": "#001a41",
+                    "surface-container-high": "#e9e7ed",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "primary-fixed": "#d8e2ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "20px",
+                    "header-height": "44px",
+                    "stack-sm": "4px",
+                    "nav-bar-height": "83px",
+                    "stack-md": "12px",
+                    "margin-page": "16px",
+                    "gutter-bubble": "8px"
+            },
+            "fontFamily": {
+                    "subheadline": ["Inter"],
+                    "title-1": ["Inter"],
+                    "footnote": ["Inter"],
+                    "title-2": ["Inter"],
+                    "large-title": ["Inter"],
+                    "caption-1": ["Inter"],
+                    "title-3": ["Inter"],
+                    "body": ["Inter"],
+                    "headline": ["Inter"],
+                    "callout": ["Inter"]
+            },
+            "fontSize": {
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .ios-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .outgoing-tail::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: -6px;
+            width: 12px;
+            height: 12px;
+            background-color: inherit;
+            border-bottom-left-radius: 12px;
+        }
+        .outgoing-tail::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: -12px;
+            width: 12px;
+            height: 12px;
+            background-color: #faf9fe; /* surface color */
+            border-bottom-left-radius: 6px;
+        }
+        .incoming-tail::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -6px;
+            width: 12px;
+            height: 12px;
+            background-color: inherit;
+            border-bottom-right-radius: 12px;
+        }
+        .incoming-tail::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -12px;
+            width: 12px;
+            height: 12px;
+            background-color: #faf9fe; /* surface color */
+            border-bottom-right-radius: 6px;
+        }
+        .message-editor-active { outline: 2px solid #0058bc; outline-offset: 4px; border-radius: 12px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-surface/80 ios-blur border-b-[0.5px] border-outline-variant h-header-height flex items-center justify-between px-margin-page">
+<div class="flex items-center space-x-1 cursor-pointer active:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-primary text-[28px]">chevron_left</span>
+<span class="font-body text-body text-primary -ml-1">Messages</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-6 h-6 rounded-full overflow-hidden bg-secondary-container">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a friendly individual with soft studio lighting. The person has a warm expression, captured against a neutral, high-key background that fits a modern, corporate light-mode aesthetic. The image is crisp, with a focus on a high-end, approachable visual style that feels integrated into a high-performance communication app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbFSrpXUodbGAb1O9Zf8uvmHi81hL9cdpc-bDQEZNLJeHQx4vHGNB8YlOYHNZ7VlU-xRcGCkiCYnNsmTCbUW8LW9ovg7SdJ3obyBQKpPtQ2NZXB0KJtkAGLcOWXgLEhRy7aKLZlXx-W8rSHW4apNCs_KfLc242F0_43h-q7IAjSXDgXEezwTPtiSqs75yAVkJXH4h8JgzXB0HQfx-WucEUCfrY88J4HQuvtMCUan6CZVJ7N58rh3eQzyJCCRqRpw4-paxiUiH8kg"/>
+</div>
+<span class="font-caption-1 text-caption-1 text-on-surface-variant leading-tight">Alex Rivera</span>
+</div>
+<div class="flex items-center">
+<button class="material-symbols-outlined text-primary text-[22px] active:scale-90 transition-transform">info</button>
+</div>
+</header>
+<!-- Chat Thread Area -->
+<main class="flex-1 px-margin-page py-stack-md flex flex-col space-y-gutter-bubble">
+<!-- Date Separator -->
+<div class="flex justify-center py-4">
+<span class="font-footnote text-footnote text-outline uppercase tracking-wider">Yesterday 9:41 AM</span>
+</div>
+<!-- Incoming Message -->
+<div class="flex flex-col items-start max-w-[75%] space-y-[2px]">
+<div class="relative bg-secondary-container text-on-background px-4 py-2 rounded-[20px] rounded-bl-[4px] incoming-tail cursor-pointer hover:brightness-95 transition-all">
+<p class="font-body text-body contenteditable" contenteditable="true">Hey! Are you free to look over the final UI designs for the messaging module this afternoon?</p>
+</div>
+</div>
+<!-- Outgoing Message Cluster -->
+<div class="flex flex-col items-end space-y-[2px] ml-auto max-w-[75%]">
+<div class="relative bg-primary text-on-primary px-4 py-2 rounded-[20px] rounded-br-[20px] cursor-pointer hover:brightness-110 transition-all">
+<p class="font-body text-body contenteditable" contenteditable="true">I just finished the Bento Grid layout for the dashboard. It looks really sharp.</p>
+</div>
+<div class="relative bg-primary text-on-primary px-4 py-2 rounded-[20px] rounded-br-[4px] outgoing-tail cursor-pointer hover:brightness-110 transition-all">
+<p class="font-body text-body contenteditable" contenteditable="true">I'll send over the prototype link in 5 minutes! 🚀</p>
+</div>
+<span class="font-footnote text-footnote text-outline px-2 pt-1">Delivered</span>
+</div>
+<!-- Incoming Message -->
+<div class="flex flex-col items-start max-w-[75%] space-y-[2px] pt-4">
+<div class="relative bg-secondary-container text-on-background px-4 py-2 rounded-[20px] rounded-bl-[4px] incoming-tail cursor-pointer hover:brightness-95 transition-all">
+<p class="font-body text-body contenteditable" contenteditable="true">Perfect. I love the progress you're making on the glassmorphism effects.</p>
+</div>
+</div>
+<!-- Time Separator -->
+<div class="flex justify-center py-4">
+<span class="font-footnote text-footnote text-outline uppercase tracking-wider">Today 10:30 AM</span>
+</div>
+<!-- Outgoing Message -->
+<div class="flex flex-col items-end space-y-[2px] ml-auto max-w-[75%]">
+<div class="relative bg-primary text-on-primary px-4 py-2 rounded-[20px] rounded-br-[4px] outgoing-tail cursor-pointer hover:brightness-110 transition-all">
+<p class="font-body text-body contenteditable" contenteditable="true">Link sent! Check your inbox. Let me know if the contrast on the active navigation items works for you.</p>
+</div>
+<span class="font-footnote text-footnote text-outline px-2 pt-1">Read 10:32 AM</span>
+</div>
+</main>
+<!-- Message Input Bar -->
+<footer class="sticky bottom-0 bg-surface/80 ios-blur border-t-[0.5px] border-outline-variant pb-safe px-margin-page py-2 flex items-center space-x-3">
+<div class="flex items-center space-x-4">
+<button class="material-symbols-outlined text-outline text-[28px] active:scale-90 transition-transform">photo_camera</button>
+<button class="material-symbols-outlined text-outline text-[28px] active:scale-90 transition-transform">apps</button>
+</div>
+<div class="relative flex-1 group">
+<div class="w-full bg-surface-container-highest border-[0.5px] border-outline-variant rounded-full py-2 px-4 flex items-center min-h-[38px]">
+<div class="font-body text-body text-on-surface-variant flex-1 focus:outline-none" contenteditable="true" data-placeholder="iMessage"></div>
+<div class="material-symbols-outlined text-secondary text-[20px]">mic</div>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white active:scale-90 transition-transform" id="send-button">
+<span class="material-symbols-outlined text-[20px] font-bold">arrow_upward</span>
+</button>
+</footer>
+<script>
+        // Micro-interactions for the "Editor" feel
+        document.querySelectorAll('.contenteditable').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.classList.add('ring-2', 'ring-primary/20');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.classList.remove('ring-2', 'ring-primary/20');
+            });
+        });
+
+        // Simple placeholder logic for custom contenteditable
+        const inputField = document.querySelector('[data-placeholder]');
+        inputField.addEventListener('input', (e) => {
+            const sendBtn = document.getElementById('send-button');
+            if (e.target.innerText.trim().length > 0) {
+                sendBtn.classList.remove('opacity-50');
+            } else {
+                sendBtn.classList.add('opacity-50');
+            }
+        });
+
+        // Toggle focus on send button based on input
+        window.addEventListener('load', () => {
+            document.getElementById('send-button').classList.add('opacity-50');
+        });
+    </script>
+</body></html>

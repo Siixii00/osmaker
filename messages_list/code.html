@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#717786",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-bright": "#faf9fe",
+                    "primary": "#0058bc",
+                    "on-background": "#1a1b1f",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#008733",
+                    "on-secondary-fixed": "#1a1c1d",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "background": "#faf9fe",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "on-surface-variant": "#414755",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#005bc1",
+                    "inverse-surface": "#2f3034",
+                    "tertiary-fixed": "#72fe88",
+                    "on-tertiary-fixed": "#002107",
+                    "on-surface": "#1a1b1f",
+                    "on-secondary-container": "#616365",
+                    "surface-container-low": "#f4f3f8",
+                    "secondary": "#5d5e60",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-primary-fixed-variant": "#004493",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#006b27",
+                    "secondary-fixed": "#e2e2e4",
+                    "secondary-container": "#dfdfe1",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#adc6ff",
+                    "surface": "#faf9fe",
+                    "surface-variant": "#e3e2e7",
+                    "on-primary-container": "#fefcff",
+                    "surface-dim": "#dad9df",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "inverse-on-surface": "#f1f0f5",
+                    "primary-container": "#0070eb",
+                    "surface-container": "#eeedf3",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-primary-fixed": "#001a41",
+                    "surface-container-high": "#e9e7ed",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "primary-fixed": "#d8e2ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "20px",
+                    "header-height": "44px",
+                    "stack-sm": "4px",
+                    "nav-bar-height": "83px",
+                    "stack-md": "12px",
+                    "margin-page": "16px",
+                    "gutter-bubble": "8px"
+            },
+            "fontFamily": {
+                    "subheadline": ["Inter"],
+                    "title-1": ["Inter"],
+                    "footnote": ["Inter"],
+                    "title-2": ["Inter"],
+                    "large-title": ["Inter"],
+                    "caption-1": ["Inter"],
+                    "title-3": ["Inter"],
+                    "body": ["Inter"],
+                    "headline": ["Inter"],
+                    "callout": ["Inter"]
+            },
+            "fontSize": {
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .ios-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container/30">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b-[0.5px] border-outline-variant dark:border-outline" id="top-nav">
+<div class="flex items-center justify-between px-margin-page h-header-height w-full">
+<button class="text-primary font-body hover:opacity-70 transition-opacity active:scale-95 duration-150">Edit</button>
+<h1 class="font-headline text-headline text-on-surface">Messages</h1>
+<button class="text-primary hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined align-middle">edit_square</span>
+</button>
+</div>
+</nav>
+<main class="pt-header-height pb-nav-bar-height min-h-screen">
+<!-- Large Title & Search -->
+<header class="px-margin-page pt-6 pb-4">
+<h2 class="font-large-title text-large-title mb-4">Messages</h2>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container border-none rounded-lg py-2 pl-10 pr-4 font-body placeholder:text-outline focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search" type="text"/>
+</div>
+</header>
+<!-- Chat Threads List -->
+<section class="mt-2 divide-y-[0.5px] divide-outline-variant px-margin-page bg-surface-container-lowest rounded-2xl mx-margin-page overflow-hidden">
+<!-- Unread Conversation -->
+<div class="flex items-start py-4 gap-3 active:bg-surface-container transition-colors cursor-pointer group relative">
+<div class="absolute left-[-8px] top-1/2 -translate-y-1/2 w-2 h-2 bg-primary rounded-full"></div>
+<div class="relative flex-shrink-0">
+<img class="w-14 h-14 rounded-full object-cover" data-alt="A professional close-up portrait of a friendly man in his 30s with a clean-shaven face and modern haircut. The lighting is soft and natural, coming from the side to create depth. The background is a blurred high-end office setting with soft blue and grey tones, maintaining a clean light-mode aesthetic consistent with a modern messaging application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnt4vKLMPUDCCMxe5GdzbGAcXYwrHa5VGKCGt33rLJmYw9nJmh57LCW1z3lRma_08DAVicpeuKWifJYzVLLvNGFDt_0F4bRzyv5En6xYUgJPXZ7vMm5Ow3mERE-1P6C9-mfInleHFk9eRcyIse1y0oERLtsZmdEKtYcpIDOVBrzD7J7zR_hYgbzNvwFrgsaFZI9w3isTOmSF9RrxVABrIPZ02szREi1drkQFbEjInLtSVzcq-8Dxd6POEVSW7FPqcIG8gwbpz-gQ"/>
+</div>
+<div class="flex-grow min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="font-headline text-headline truncate">Marcus Chen</h3>
+<span class="font-footnote text-footnote text-primary">10:42 AM</span>
+</div>
+<p class="font-subheadline text-subheadline text-on-surface-variant line-clamp-2 leading-snug">
+                        Let's finalize the design strategy for the new PWA project. Are you available for a quick sync at noon?
+                    </p>
+</div>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline-variant">chevron_right</span>
+</div>
+<!-- Read Conversation -->
+<div class="flex items-start py-4 gap-3 active:bg-surface-container transition-colors cursor-pointer group relative">
+<div class="relative flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center font-title-3 text-on-secondary-container">
+                        SJ
+                    </div>
+</div>
+<div class="flex-grow min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="font-headline text-headline truncate text-on-surface">Sarah Jenkins</h3>
+<span class="font-footnote text-footnote text-outline">Yesterday</span>
+</div>
+<p class="font-subheadline text-subheadline text-outline line-clamp-2 leading-snug">
+                        The assets are uploaded to the shared drive. Let me know if you need any adjustments to the iconography.
+                    </p>
+</div>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline-variant">chevron_right</span>
+</div>
+<!-- Unread Conversation -->
+<div class="flex items-start py-4 gap-3 active:bg-surface-container transition-colors cursor-pointer group relative">
+<div class="absolute left-[-8px] top-1/2 -translate-y-1/2 w-2 h-2 bg-primary rounded-full"></div>
+<div class="relative flex-shrink-0">
+<img class="w-14 h-14 rounded-full object-cover" data-alt="A high-quality studio portrait of a young woman with a warm and approachable expression. She has long dark hair and is wearing a professional cream-colored blazer. The background is a soft, solid pastel blue, illuminated with high-key lighting to emphasize clarity and professional polish. The overall mood is bright, welcoming, and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc9zcy4mHMvEy311VT0C6v7BCcuTVXOO1-IzAc9Py43xU9WhGjLBbbbru-lnrXDfNNF4_GtdH9AX5mLuypWJ23HI3KVf0YZPeXhRX8qXhl8QK_c4peE7BaiwFcSMH1ZeimETw4WYTtxgZRyR9HVeI9CtB3qiu3cH0l5GNRSNrIfj7agni_kJee-axHA1_VCMoHErBx3DQdR6q8xHKfdDt0qTZIA8mdxbjeM8w-Rvhlm5bLQ3yhTBhIJAgdoXBtBT_Bzhlw3mqGzA"/>
+</div>
+<div class="flex-grow min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="font-headline text-headline truncate">Elena Rodriguez</h3>
+<span class="font-footnote text-footnote text-primary">Tuesday</span>
+</div>
+<p class="font-subheadline text-subheadline text-on-surface-variant line-clamp-2 leading-snug">
+                        Did you see the latest feedback from the stakeholders? They loved the glassmorphism effects on the dashboard!
+                    </p>
+</div>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline-variant">chevron_right</span>
+</div>
+<!-- Read Conversation -->
+<div class="flex items-start py-4 gap-3 active:bg-surface-container transition-colors cursor-pointer group relative">
+<div class="relative flex-shrink-0">
+<img class="w-14 h-14 rounded-full object-cover" data-alt="A portrait of a male professional in a creative workspace, captured with a shallow depth of field. He is wearing a dark navy sweater and has a thoughtful expression. Behind him are soft-focus office elements like plants and warm lighting. The image captures a corporate yet approachable aesthetic with clean lines and balanced tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4inoAx9Z7It-rPb12HekoJsVv1bTDo7ah63BjNqN79vGIv3y8suUOT3UYsV63Bl7w-BhqcUz-6A12JL6EatxnwNfqeN7a4PdsCaRKw5EA6YGF66L9Kftbrg_QBUtdP-JFvEBQifSov-dVlgy0R3WcAc-RZUezyPnw4lPLeLuAfE-MAH92ntEyRAWn3fOzYtOSy-VvKSKtE7G9SMvf6XZqCmekDPj5v4Y9UMSjSUqNcfqtVDjte3vLC6bzlOySx1RH7UH-yVmGWA"/>
+</div>
+<div class="flex-grow min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="font-headline text-headline truncate text-on-surface">David Miller</h3>
+<span class="font-footnote text-footnote text-outline">Monday</span>
+</div>
+<p class="font-subheadline text-subheadline text-outline line-clamp-2 leading-snug">
+                        Sounds good. I'll send over the updated contract by the end of the day. Have a great weekend.
+                    </p>
+</div>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline-variant">chevron_right</span>
+</div>
+<!-- Read Conversation -->
+<div class="flex items-start py-4 gap-3 active:bg-surface-container transition-colors cursor-pointer group relative">
+<div class="relative flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest flex items-center justify-center font-title-3 text-on-surface-variant">
+                        BT
+                    </div>
+</div>
+<div class="flex-grow min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="font-headline text-headline truncate text-on-surface">Backend Team</h3>
+<span class="font-footnote text-footnote text-outline">Saturday</span>
+</div>
+<p class="font-subheadline text-subheadline text-outline line-clamp-2 leading-snug">
+                        Alex: The new API endpoints are live in the staging environment. Ready for testing whenever you are.
+                    </p>
+</div>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline-variant">chevron_right</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full h-nav-bar-height flex justify-around items-center px-4 pb-safe bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-t-[0.5px] border-outline-variant dark:border-outline z-50" id="bottom-nav">
+<!-- Messages (Active) -->
+<a class="flex flex-col items-center text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-caption-1 text-caption-1">Messages</span>
+</a>
+<!-- Recents (Inactive) -->
+<a class="flex flex-col items-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-caption-1 text-caption-1">Recents</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex flex-col items-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-caption-1 text-caption-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Scroll-based header opacity
+        const nav = document.getElementById('top-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+
+        // Micro-interaction: List item tap effect
+        const listItems = document.querySelectorAll('section > div');
+        listItems.forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.style.backgroundColor = 'var(--surface-container)';
+            });
+            item.addEventListener('touchend', () => {
+                setTimeout(() => {
+                    item.style.backgroundColor = '';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

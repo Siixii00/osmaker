@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Plugin Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1f0f5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#002107",
+                    "inverse-surface": "#2f3034",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1a1c1d",
+                    "surface-container": "#eeedf3",
+                    "primary-container": "#0070eb",
+                    "background": "#faf9fe",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c8",
+                    "on-primary-container": "#fefcff",
+                    "on-error": "#ffffff",
+                    "on-background": "#1a1b1f",
+                    "inverse-primary": "#adc6ff",
+                    "on-secondary-container": "#616365",
+                    "tertiary-fixed": "#72fe88",
+                    "secondary-fixed": "#e2e2e4",
+                    "outline": "#717786",
+                    "on-surface-variant": "#414755",
+                    "tertiary": "#006b27",
+                    "surface-dim": "#dad9df",
+                    "error": "#ba1a1a",
+                    "secondary": "#5d5e60",
+                    "surface-container-high": "#e9e7ed",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "on-surface": "#1a1b1f",
+                    "surface-bright": "#faf9fe",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e3e2e7",
+                    "primary": "#0058bc",
+                    "surface-tint": "#005bc1",
+                    "secondary-container": "#dfdfe1",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary-fixed": "#001a41",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "tertiary-container": "#008733",
+                    "surface-container-highest": "#e3e2e7",
+                    "surface": "#faf9fe",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "on-tertiary-container": "#f7fff2",
+                    "surface-container-low": "#f4f3f8",
+                    "on-primary-fixed-variant": "#004493"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "nav-bar-height": "83px",
+                    "gutter-bubble": "8px",
+                    "stack-lg": "20px",
+                    "stack-md": "12px",
+                    "stack-sm": "4px",
+                    "header-height": "44px",
+                    "margin-page": "16px"
+            },
+            "fontFamily": {
+                    "title-3": ["Inter"],
+                    "title-2": ["Inter"],
+                    "subheadline": ["Inter"],
+                    "caption-1": ["Inter"],
+                    "callout": ["Inter"],
+                    "body": ["Inter"],
+                    "headline": ["Inter"],
+                    "large-title": ["Inter"],
+                    "footnote": ["Inter"],
+                    "title-1": ["Inter"]
+            },
+            "fontSize": {
+                    "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                    "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                    "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                    "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                    "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                    "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                    "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                    "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+                    "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                    "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F2F2F7; /* iOS System Gray 6 */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-toggle:checked + .ios-toggle-label {
+            background-color: #34C759;
+        }
+        .ios-toggle:checked + .ios-toggle-label::after {
+            transform: translateX(20px);
+        }
+        .glass-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full h-[44px] z-50 bg-surface/80 glass-blur border-b-[0.5px] border-outline-variant flex justify-between items-center px-4">
+<div class="w-10"></div> <!-- Placeholder for centering -->
+<h1 class="font-title-3 text-title-3 font-semibold text-on-surface">Plugins</h1>
+<button class="w-10 flex justify-end active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="add">add</span>
+</button>
+</header>
+<main class="pt-[44px] pb-[100px] px-margin-page space-y-stack-lg">
+<!-- Search Bar -->
+<div class="mt-4">
+<div class="relative flex items-center bg-secondary-container rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-secondary mr-2 text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none w-full font-body text-body placeholder-secondary focus:ring-0 p-0" placeholder="Search Plugins" type="text"/>
+</div>
+</div>
+<!-- Featured Plugins Section -->
+<section>
+<h2 class="font-headline text-headline mb-stack-md px-1">Featured Plugins</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- GitHub Memory Extension Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border-[0.5px] border-outline-variant active:scale-95 transition-transform duration-150">
+<div class="h-32 rounded-lg mb-stack-md overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A futuristic digital interface showing connected nodes and data streams in deep blue and glowing white. The aesthetic is clean and corporate, featuring soft focus backgrounds with sharp high-tech data visualization elements. Lighting is bright yet atmospheric, suggesting high-performance cloud computing and memory management in a modern software ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgYgauKI4l1fPaIJ_xSaaUqFuO_rihc7y2M8GJDarrgjK_fZI5RCHJuXiLZZcnqYmsJmAOBbp1wMFL78rCbig8dm0cM4RL3FqBGVKVYryEwXgCiGClMYWUTh4JIWAgA6Ed12g7wyjle9NaMdGTzOAfqThl_wRIZ2p_k-H2cLVqvVpzP2qF3tUboq7mdP_pgTgRsXNANXT5VsfxYXCc4hnNsHGtH4QcIkzif45oHBWrHOx2FuzOK0AWKbNQlBwDhc5j24U6j5H3Gg"/>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-headline text-headline">GitHub Memory Extension</h3>
+<p class="font-footnote text-footnote text-secondary mt-1">Sync cross-session state effortlessly.</p>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full font-headline text-caption-1 active:opacity-70 transition-opacity">GET</button>
+</div>
+</div>
+<!-- Advanced Scripting Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border-[0.5px] border-outline-variant active:scale-95 transition-transform duration-150">
+<div class="h-32 rounded-lg mb-stack-md overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Close-up of a high-resolution screen displaying elegant syntax-highlighted code with vibrant colors against a dark, minimalist IDE background. The lighting is focused and warm, creating a professional development environment feel. The image embodies sophisticated software engineering and advanced scripting capabilities within a premium, modern design framework." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwJDWs2f4vN8B2QthZJ7I80w2XjsBaMAUMkrsqRtIuJZQlErPAuvS2z5P_CwMohQx5cgJtWvQA2-swoDtKxXNBR92dfcrQV50EGv2MgC6z2uVn4nQrxqILXXIyTQtwSk3rE673e-LjLcnva-ESaxhsgyFHkOzsgvTzsAI-49Uq7UtYDZ3yeTCqPflyUGtNyyn24TRugHOoSMTS1BnS60o30RiqRH5Ra0KKn2RNIRNBLw2y2S6pafQTtHUgfFa9YXy_twkT6aptiA"/>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-headline text-headline">Advanced Scripting</h3>
+<p class="font-footnote text-footnote text-secondary mt-1">Unlock pro automation features.</p>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full font-headline text-caption-1 active:opacity-70 transition-opacity">GET</button>
+</div>
+</div>
+</div>
+</section>
+<!-- GitHub Import Section -->
+<section>
+<h2 class="font-headline text-headline mb-stack-md px-1">GitHub Import</h2>
+<div class="bg-surface-container-lowest rounded-xl p-4 border-[0.5px] border-outline-variant">
+<p class="font-footnote text-footnote text-secondary mb-3">Install custom plugins directly from any public GitHub repository.</p>
+<div class="space-y-stack-md">
+<input class="w-full bg-secondary-container border-none rounded-lg px-4 py-3 font-body text-body focus:ring-2 focus:ring-primary" placeholder="Repository URL" type="text"/>
+<button class="w-full bg-primary text-on-primary font-headline text-headline py-3 rounded-lg active:scale-95 transition-transform duration-150">
+                        Import Plugin
+                    </button>
+</div>
+</div>
+</section>
+<!-- Installed Plugins Section -->
+<section>
+<h2 class="font-headline text-headline mb-stack-md px-1">Installed Plugins</h2>
+<div class="bg-surface-container-lowest rounded-xl border-[0.5px] border-outline-variant divide-y-[0.5px] divide-outline-variant">
+<!-- Plugin Item 1 -->
+<div class="flex items-center p-4">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="auto_fix">auto_fix</span>
+</div>
+<div class="flex-1 min-w-0 pr-4">
+<h4 class="font-headline text-headline truncate">Auto-Formatter</h4>
+<p class="font-footnote text-footnote text-secondary truncate">Keep your code clean and consistent.</p>
+</div>
+<div class="relative inline-block w-12 h-7 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="ios-toggle absolute block w-0 h-0 opacity-0 pointer-events-none" id="toggle1" name="toggle" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-7 rounded-full bg-secondary-fixed-dim cursor-pointer transition-colors duration-200 ease-in-out relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:w-[22px] after:h-[22px] after:rounded-full after:shadow-sm after:transition-transform after:duration-200 after:ease-in-out" for="toggle1"></label>
+</div>
+</div>
+<!-- Plugin Item 2 -->
+<div class="flex items-center p-4">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-tertiary text-[28px]" data-icon="database">database</span>
+</div>
+<div class="flex-1 min-w-0 pr-4">
+<h4 class="font-headline text-headline truncate">Local Storage Explorer</h4>
+<p class="font-footnote text-footnote text-secondary truncate">Inspect and modify app variables.</p>
+</div>
+<div class="relative inline-block w-12 h-7 align-middle select-none transition duration-200 ease-in">
+<input class="ios-toggle absolute block w-0 h-0 opacity-0 pointer-events-none" id="toggle2" name="toggle" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-7 rounded-full bg-secondary-fixed-dim cursor-pointer transition-colors duration-200 ease-in-out relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:w-[22px] after:h-[22px] after:rounded-full after:shadow-sm after:transition-transform after:duration-200 after:ease-in-out" for="toggle2"></label>
+</div>
+</div>
+<!-- Plugin Item 3 -->
+<div class="flex items-center p-4">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="dark_mode">dark_mode</span>
+</div>
+<div class="flex-1 min-w-0 pr-4">
+<h4 class="font-headline text-headline truncate">Theme Customizer</h4>
+<p class="font-footnote text-footnote text-secondary truncate">Create your own visual styles.</p>
+</div>
+<div class="relative inline-block w-12 h-7 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="ios-toggle absolute block w-0 h-0 opacity-0 pointer-events-none" id="toggle3" name="toggle" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-7 rounded-full bg-secondary-fixed-dim cursor-pointer transition-colors duration-200 ease-in-out relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:w-[22px] after:h-[22px] after:rounded-full after:shadow-sm after:transition-transform after:duration-200 after:ease-in-out" for="toggle3"></label>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full h-[83px] z-50 bg-surface/80 glass-blur border-t-[0.5px] border-outline-variant safe-area-bottom">
+<div class="flex justify-around items-start pt-2 px-margin-page w-full h-full">
+<a class="flex flex-col items-center justify-center text-primary active:bg-surface-variant/20 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-caption-1 text-caption-1 mt-1">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary active:bg-surface-variant/20 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span class="font-caption-1 text-caption-1 mt-1">Installed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary active:bg-surface-variant/20 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-caption-1 text-caption-1 mt-1">Settings</span>
+</a>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the search bar
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+
+        // Toggle state simulation
+        document.querySelectorAll('.ios-toggle').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const label = this.nextElementSibling;
+                // Interaction handled by CSS, logic can be added here for backend calls
+                console.log(`Plugin ${this.id} enabled: ${this.checked}`);
+            });
+        });
+    </script>
+</body></html>

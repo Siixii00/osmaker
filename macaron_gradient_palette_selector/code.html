@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PWA Editor - Color Palette</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dad9df",
+                        "tertiary-container": "#008733",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#adc6ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeedf3",
+                        "surface-container-low": "#f4f3f8",
+                        "on-primary-fixed": "#001a41",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "on-tertiary-fixed": "#002107",
+                        "surface-container-high": "#e9e7ed",
+                        "background": "#faf9fe",
+                        "surface-container-highest": "#e3e2e7",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed": "#1a1c1d",
+                        "surface-tint": "#005bc1",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#f7fff2",
+                        "on-primary-fixed-variant": "#004493",
+                        "tertiary": "#006b27",
+                        "primary-fixed": "#d8e2ff",
+                        "on-primary-container": "#fefcff",
+                        "on-background": "#1a1b1f",
+                        "inverse-surface": "#2f3034",
+                        "on-secondary-fixed-variant": "#454749",
+                        "primary": "#0058bc",
+                        "outline-variant": "#c1c6d7",
+                        "on-secondary-container": "#616365",
+                        "on-error-container": "#93000a",
+                        "outline": "#717786",
+                        "surface-variant": "#e3e2e7",
+                        "secondary": "#5d5e60",
+                        "primary-container": "#0070eb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#dfdfe1",
+                        "inverse-on-surface": "#f1f0f5",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#e2e2e4",
+                        "surface": "#faf9fe",
+                        "tertiary-fixed": "#72fe88",
+                        "secondary-fixed-dim": "#c6c6c8",
+                        "on-surface-variant": "#414755",
+                        "on-surface": "#1a1b1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "20px",
+                        "header-height": "44px",
+                        "stack-md": "12px",
+                        "stack-sm": "4px",
+                        "margin-page": "16px",
+                        "nav-bar-height": "83px",
+                        "gutter-bubble": "8px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "callout": ["Inter"],
+                        "caption-1": ["Inter"],
+                        "subheadline": ["Inter"],
+                        "title-1": ["Inter"],
+                        "footnote": ["Inter"],
+                        "title-3": ["Inter"],
+                        "title-2": ["Inter"],
+                        "large-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "600"}],
+                        "body": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.41px", "fontWeight": "400"}],
+                        "callout": ["16px", {"lineHeight": "21px", "letterSpacing": "-0.32px", "fontWeight": "400"}],
+                        "caption-1": ["12px", {"lineHeight": "16px", "letterSpacing": "0px", "fontWeight": "400"}],
+                        "subheadline": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+                        "title-1": ["28px", {"lineHeight": "34px", "letterSpacing": "0.36px", "fontWeight": "700"}],
+                        "footnote": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+                        "title-3": ["20px", {"lineHeight": "25px", "letterSpacing": "0.38px", "fontWeight": "400"}],
+                        "title-2": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+                        "large-title": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .macaron-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body text-body min-h-screen pb-32">
+<!-- Top AppBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center h-[44px] px-4 w-full">
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">menu</span>
+</div>
+<h1 class="font-headline text-headline font-bold text-primary dark:text-primary-fixed-dim">PWA Editor</h1>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30 active:scale-95 transition-transform duration-200 cursor-pointer">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a creative designer in a minimalist studio environment. The lighting is soft and natural, emphasizing a clean and high-end aesthetic. The background is a soft neutral gray, complementing a modern light-mode interface. The person has a friendly, expert expression, perfect for a high-performance editor profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA9VJYIk54jHTwyoMFBtoTdba0nl5Th6HTK5L5-xQo4OycBg26KZnt-Z8PnVbZjmz8kjsY0uldXHx8l8VZK7iWI48JcJVNHX-wqyULnHmbAkuPUjSc_f7FDgJR5cQ0iBuk1epSce2aBgKP4JJCdcHxKGmtvLJVJWX9qPYeZNWiVj9Btbqe-74XglhmkJT4QUlcTZtF14TkIbcBrbXbiwLa-FX3cAU972JM0K8Ko5BXArV-7XE8VR8J7ADb-gJGhQzoC7UE1j8XUg"/>
+</div>
+</header>
+<main class="pt-[60px] px-margin-page">
+<!-- Introduction -->
+<section class="mb-stack-lg">
+<h2 class="font-large-title text-large-title text-on-surface mb-2">Macaron Theme</h2>
+<p class="font-subheadline text-subheadline text-on-surface-variant">Choose a soft pastel palette to transform your workspace. Each color is inspired by classic Parisian patisseries.</p>
+</section>
+<!-- Palette Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-stack-lg">
+<!-- Red / Raspberry Card -->
+<button class="palette-card group relative overflow-hidden bg-gradient-to-br from-[#FF8B94] via-[#FFD1D1] to-[#FF8B94] bg-white/40 backdrop-blur-md border border-white/50 rounded-xl p-4 text-left macaron-shadow transition-all duration-300 hover:border-primary" onclick="selectColor('red')"><div class="flex justify-between items-start mb-4"><div><span class="block font-headline text-headline mb-1">Raspberry Red</span><span class="text-footnote text-secondary">#FF8B94</span></div><div class="w-10 h-10 rounded-full bg-[#FF8B94] border-2 border-white shadow-sm"></div></div><div class="space-y-3 pointer-events-none"><div class="h-6 w-full rounded bg-white/30 border border-white/40 flex items-center px-2"><div class="h-2 w-1/2 bg-gradient-to-r from-[#FF8B94] to-[#FFD1D1] rounded-full"></div></div><div class="flex gap-2"><div class="h-8 flex-1 rounded-lg bg-gradient-to-r from-[#FF8B94] to-[#FFD1D1] text-white flex items-center justify-center font-headline text-[13px] shadow-sm">Apply</div><div class="h-8 w-8 rounded-lg border border-white/40 bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[#FF8B94] text-[18px]">favorite</span></div></div></div></button>
+<!-- Yellow / Lemon Card -->
+<button class="palette-card group relative overflow-hidden bg-gradient-to-br from-[#FFF5BA] via-[#FFEBB0] to-[#FFF5BA] bg-white/40 backdrop-blur-md border border-white/50 rounded-xl p-4 text-left macaron-shadow transition-all duration-300 hover:border-primary" onclick="selectColor('yellow')"><div class="flex justify-between items-start mb-4"><div><span class="block font-headline text-headline mb-1">Citron Yellow</span><span class="text-footnote text-secondary">#FFF5BA</span></div><div class="w-10 h-10 rounded-full bg-[#FFF5BA] border-2 border-white shadow-sm"></div></div><div class="space-y-3 pointer-events-none"><div class="h-6 w-full rounded bg-white/30 border border-white/40 flex items-center px-2"><div class="h-2 w-2/3 bg-gradient-to-r from-[#FFD700]/40 to-[#FFF5BA] rounded-full"></div></div><div class="flex gap-2"><div class="h-8 flex-1 rounded-lg bg-gradient-to-r from-[#FFF5BA] to-[#FFEBB0] text-on-surface flex items-center justify-center font-headline text-[13px] shadow-sm">Apply</div><div class="h-8 w-8 rounded-lg border border-white/40 bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant text-[18px]">bolt</span></div></div></div></button>
+<!-- Green / Pistachio Card -->
+<button class="palette-card group relative overflow-hidden bg-gradient-to-br from-[#B5EAD7] via-[#D8FFD8] to-[#B5EAD7] bg-white/40 backdrop-blur-md border border-white/50 rounded-xl p-4 text-left macaron-shadow transition-all duration-300 hover:border-primary" onclick="selectColor('green')"><div class="flex justify-between items-start mb-4"><div><span class="block font-headline text-headline mb-1">Pistachio Green</span><span class="text-footnote text-secondary">#B5EAD7</span></div><div class="w-10 h-10 rounded-full bg-[#B5EAD7] border-2 border-white shadow-sm"></div></div><div class="space-y-3 pointer-events-none"><div class="h-6 w-full rounded bg-white/30 border border-white/40 flex items-center px-2"><div class="h-2 w-1/3 bg-gradient-to-r from-[#006b27]/30 to-[#B5EAD7] rounded-full"></div></div><div class="flex gap-2"><div class="h-8 flex-1 rounded-lg bg-gradient-to-r from-[#B5EAD7] to-[#D8FFD8] text-on-surface flex items-center justify-center font-headline text-[13px] shadow-sm">Apply</div><div class="h-8 w-8 rounded-lg border border-white/40 bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[#006b27] text-[18px]">check</span></div></div></div></button>
+<!-- Blue / Blueberry Card -->
+<button class="palette-card group relative overflow-hidden bg-gradient-to-br from-[#A2E1DB] via-[#C9F2EF] to-[#A2E1DB] bg-white/40 backdrop-blur-md border border-white/50 rounded-xl p-4 text-left macaron-shadow transition-all duration-300 hover:border-primary" onclick="selectColor('blue')"><div class="flex justify-between items-start mb-4"><div><span class="block font-headline text-headline mb-1">Blueberry Blue</span><span class="text-footnote text-secondary">#A2E1DB</span></div><div class="w-10 h-10 rounded-full bg-[#A2E1DB] border-2 border-white shadow-sm"></div></div><div class="space-y-3 pointer-events-none"><div class="h-6 w-full rounded bg-white/30 border border-white/40 flex items-center px-2"><div class="h-2 w-3/4 bg-gradient-to-r from-[#0058bc]/30 to-[#A2E1DB] rounded-full"></div></div><div class="flex gap-2"><div class="h-8 flex-1 rounded-lg bg-gradient-to-r from-[#A2E1DB] to-[#C9F2EF] text-on-surface flex items-center justify-center font-headline text-[13px] shadow-sm">Apply</div><div class="h-8 w-8 rounded-lg border border-white/40 bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[#0058bc] text-[18px]">cloud</span></div></div></div></button>
+<!-- Purple / Lavender Card -->
+<button class="palette-card group relative overflow-hidden bg-gradient-to-br from-[#E2BCFF] via-[#F3E5FF] to-[#E2BCFF] bg-white/40 backdrop-blur-md border border-white/50 rounded-xl p-4 text-left macaron-shadow transition-all duration-300 hover:border-primary" onclick="selectColor('purple')"><div class="flex justify-between items-start mb-4"><div><span class="block font-headline text-headline mb-1">Lavender Purple</span><span class="text-footnote text-secondary">#E2BCFF</span></div><div class="w-10 h-10 rounded-full bg-[#E2BCFF] border-2 border-white shadow-sm"></div></div><div class="space-y-3 pointer-events-none"><div class="h-6 w-full rounded bg-white/30 border border-white/40 flex items-center px-2"><div class="h-2 w-1/4 bg-gradient-to-r from-purple-600/30 to-[#E2BCFF] rounded-full"></div></div><div class="flex gap-2"><div class="h-8 flex-1 rounded-lg bg-gradient-to-r from-[#E2BCFF] to-[#F3E5FF] text-on-primary flex items-center justify-center font-headline text-[13px] shadow-sm">Apply</div><div class="h-8 w-8 rounded-lg border border-white/40 bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-purple-600 text-[18px]">auto_awesome</span></div></div></div></button>
+</div>
+<!-- Custom Hex Input -->
+<section class="mb-stack-lg p-4 bg-white rounded-xl border border-outline-variant/30 macaron-shadow">
+<label class="block font-headline text-headline mb-3">Custom Hex</label>
+<div class="flex gap-3">
+<div class="relative flex-1">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-secondary">#</span>
+<input class="w-full pl-7 pr-3 py-2.5 bg-surface-container-low border border-outline-variant/30 rounded-lg font-body text-body focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" id="hexInput" maxlength="6" placeholder="FFFFFF" type="text"/>
+</div>
+<button class="px-6 py-2.5 bg-secondary text-white rounded-lg font-headline text-headline active:scale-95 transition-all" onclick="applyCustomHex()">Preview</button>
+</div>
+</section>
+<!-- Illustration Area (Bento filler) -->
+<div class="relative h-48 rounded-xl overflow-hidden mb-stack-lg macaron-shadow group">
+<img alt="Macarons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A beautiful, artistic display of colorful French macarons arranged in an aesthetic bento-style pattern. The lighting is high-key and soft, creating a dreamy, pastel-toned atmosphere. The colors include soft pink, pale yellow, mint green, and lavender. The composition is clean and minimalist, perfectly reflecting a high-end UI design system with a focus on color and texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuJt7zvmSMgD6v9XB_RfoG7s6hZgjQXqJKYt-wQdTKler37FSvTsoW7kimWKNpvc6tt7KSpJ85OIHA2FOTzcsTIjgcgJAg8oNDGj_gpmzxY0qPgM5APjt5sbjmjpIoHzc3OWJmzXksScAYtlmG9q8Bas2rSW6MqATjB-X0Mk140o8FOOAX04e2BNTrZHKvRd7bv1mvOrYX8OrTkVOM8LYl8ioL0GdylC9PmriX0sDPRGGR-bMapVuOR5XDQj48qgFKBNC1pf2r4g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-4">
+<span class="text-white font-headline text-headline">Inspired by sweetness.</span>
+</div>
+</div>
+</main>
+<!-- Bottom Actions & Navigation (Shared Component Integration) -->
+<div class="fixed bottom-0 left-0 w-full z-50">
+<!-- Floating Apply Button -->
+<div class="px-4 pb-4">
+<button class="w-full h-[56px] bg-primary text-on-primary rounded-xl font-headline text-headline shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                Apply to Workspace
+                <span class="material-symbols-outlined">brush</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-t border-outline-variant/30 h-[83px] flex justify-around items-center px-4 pb-4 w-full">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-caption-1 text-caption-1">Components</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-semibold hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">palette</span>
+<span class="font-caption-1 text-caption-1">Design</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-caption-1 text-caption-1">Plugins</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-caption-1 text-caption-1">Preview</span>
+</button>
+</nav>
+</div>
+<script>
+        function selectColor(colorId) {
+            // Remove previous selections
+            document.querySelectorAll('.palette-card').forEach(card => {
+                card.classList.remove('border-primary', 'ring-2', 'ring-primary/20');
+            });
+            
+            // Highlight selected
+            const selectedCard = event.currentTarget;
+            selectedCard.classList.add('border-primary', 'ring-2', 'ring-primary/20');
+            
+            // Haptic-like feedback
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+
+        function applyCustomHex() {
+            const hex = document.getElementById('hexInput').value;
+            if (hex.length === 6) {
+                console.log('Applying custom hex: #' + hex);
+                // In a real app, this would update CSS variables
+                alert('Previewing Custom Color: #' + hex);
+            } else {
+                alert('Please enter a valid 6-digit hex code.');
+            }
+        }
+
+        // Add micro-interaction to cards
+        document.querySelectorAll('.palette-card').forEach(card => {
+            card.addEventListener('mousedown', () => card.style.transform = 'scale(0.98)');
+            card.addEventListener('mouseup', () => card.style.transform = 'scale(1)');
+            card.addEventListener('mouseleave', () => card.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>
