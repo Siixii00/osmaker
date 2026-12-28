@@ -6,7 +6,7 @@ import { getNavItems } from '../js/apps/registry.js';
 import { ICON_KEY } from '../js/core/app-icons.js';
 import { loadAppearance, saveAppearance, currentAppearance } from '../js/core/appearance-dom.js';
 import { saveUserFont } from '../js/core/user-font.js';
-import { designCss, phoneSettings, parseDesignFile, normalizeDesign, appearancePatch, pickFiles, googleFontHref, FILE_KEYS } from './design.js';
+import { shellModel, homeButton, designCss, phoneSettings, parseDesignFile, normalizeDesign, appearancePatch, pickFiles, googleFontHref, FILE_KEYS } from './design.js';
 import { openStore } from './store.js';
 
 const phone = openStore();                                             // 訂製版手機自己的
@@ -69,6 +69,8 @@ function paint(design) {
     }
     document.head.appendChild(Object.assign(document.createElement('style'), { id: 'maker-css', textContent: designCss(design) }));
     window.SIIOS_UNLOCK = design.unlock;
+    const home = document.querySelector('.phone-home-indicator'); // 電腦／平板才有
+    if (home && shellModel(design) === 'button') homeButton(home, () => { if (!window.App?.isLocked) location.hash = '#/home'; });
 }
 
 export async function applyMakerDesign() {

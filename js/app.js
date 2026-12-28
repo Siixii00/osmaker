@@ -86,7 +86,9 @@ const App = {
             this.isMobile = isMobileDevice();
             console.log('[App] 設備類型:', this.isMobile ? '移動設備' : '桌面設備');
 
-            if (!this.isMobile) {
+            // 訂製版：平板也畫外框（型號在訂製機裡挑；短邊 600 以上算平板，手機照樣滿版）
+            const tabletFrame = window.SIIOS_BUILD === 'my' && Math.min(window.innerWidth, window.innerHeight) >= 600;
+            if (!this.isMobile || tabletFrame) {
                 this.createPhoneFrame();
             }
 

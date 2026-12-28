@@ -1,6 +1,6 @@
 // 訂製機的畫面：手機預覽、左邊的選單（風格、字型、開機、排版、功能）、屬性面板（色輪、填色、外型、邊框、陰影）。
 import {
-    LOOKS, FILLS, SHAPES, BORDERS, SHADOWS, GOOGLE_FONTS, BOOTS, UNLOCKS, UI_STYLES, COLUMNS, ICON_SIZES, DOCKS, FILE_KEYS,
+    LOOKS, FILLS, SHAPES, BORDERS, SHADOWS, GOOGLE_FONTS, BOOTS, UNLOCKS, UI_STYLES, COLUMNS, ICON_SIZES, DOCKS, FILE_KEYS, SHELLS, SHELL_COLOR, shellModel,
     normalizeDesign, applyLook, iconStyle, boxCss, fillCss, hsvToHex, hexToHsv, pickFiles, googleFontHref
 } from './design.js';
 import { APPS, BASE_APPS } from './apps.js';
@@ -9,7 +9,7 @@ import { openStore } from './store.js';
 import { playBoot } from './boot.js';
 import { fontFileError } from '../js/core/user-font.js';
 
-const TITLE = { wall: '桌布', icon: '圖示', button: '按鈕', dock: '下方的 Dock', label: '文字', page: 'App 裡面' };
+const TITLE = { wall: '桌布', icon: '圖示', button: '按鈕', dock: '下方的 Dock', label: '文字', page: 'App 裡面', shell: '外框（電腦／平板）' };
 const $ = id => document.getElementById(id);
 
 const store = openStore();
@@ -20,7 +20,7 @@ try {
     for (const key of FILE_KEYS) files[key] = await store.get(key);
 } catch { design = normalizeDesign(null); }
 
-let sel = null; // { kind: 'wall'|'icon'|'button'|'dock'|'label'|'page', path, only }
+let sel = null; // { kind: 'wall'|'icon'|'button'|'dock'|'label'|'page'|'shell', path, only }
 let chip = 'c1'; // 色輪正在改哪一個顏色
 const past = [];
 
@@ -158,7 +158,7 @@ function drawBoot() {
 
 // ───── 排版 ─────
 function drawLayout() {
-    const set = key => id => { snapshot(); design.layout = { ...design.layout, [key]: id }; save(); drawPhone(); drawLayout(); };
+    const set = key => id => { snapshot(); design.layout = { ...design.layout, [key]: id }; save(); drawPhone(); drawLayout(); drawFrame(); };
     const { layout } = design;
     $('layout').replaceChildren(
         row('桌面風格', seg(UI_STYLES, layout.ui, set('ui'))),
@@ -168,6 +168,46 @@ function drawLayout() {
         row('下方的 Dock', seg(DOCKS, layout.dock, set('dock'))),
         h('p', { className: 'mk-hint', textContent: '要換功能的順序：點手機上的圖示，按「往前」「往後」。' })
     );
+}
+
+// ───── 外框（電腦／平板） ─────
+function setShell(model) {
+    design.shell = { ...design.shell, model };
+    save();
+    drawPhone();
+    drawFrame();
+}
+
+function drawFrame() {
+    $('frame').replaceChildren(
+        row('型號', seg(SHELLS, shellModel(design), id => { snapshot(); setShell(id); if (sel?.kind === 'shell') drawPanel(); })),
+        btn({ className: 'mk-go', textContent: '改外殼顏色', onclick: e => { sel = { kind: 'shell' }; mark(); drawPanel(e.clientY); } }),
+        h('p', { className: 'mk-hint', textContent: '外框只在電腦和平板上看得到，手機上打開是滿版。' })
+    );
+}
+
+// 預覽大約是實際大小的八成：邊寬、外框圓角、螢幕圓角
+const SHELL_VIEW = {
+    notch: ['8px', 42, 34], pill: ['7px', 46, 39], hole: ['7px', 30, 23], drop: ['7px', 34, 27], full: ['6px', 38, 32],
+    button: ['50px 11px 70px', 42, 3], tablet: ['18px', 34, 16], none: ['0', 6, 6]
+};
+
+function drawShell() {
+    const shell = $('shell'), phone = $('phone');
+    const model = shellModel(design), { color } = design.shell;
+    const [padding, outer, inner] = SHELL_VIEW[model];
+    Object.assign(shell.style, { padding, borderRadius: `${outer}px`, background: model === 'none' ? 'transparent' : color });
+    phone.style.borderRadius = `${inner}px`;
+    phone.style.width = model === 'tablet' ? '440px' : '';
+    shell.querySelectorAll('.mk-deco').forEach(e => e.remove());
+    const deco = (className, background) => {
+        const el = h('i', { className: `mk-deco ${className}` });
+        el.dataset.kind = 'shell';
+        if (background) el.style.background = background;
+        return el;
+    };
+    if (model !== 'full' && model !== 'none') shell.append(deco(`mk-cut-${model}`, { notch: color, drop: color, button: '#3a3a3c' }[model] || '#000'));
+    if (model === 'button') shell.append(deco('mk-home'));
 }
 
 // ───── 手機預覽 ─────
@@ -203,11 +243,13 @@ function drawPhone() {
         ), `background: ${bg}; color: ${ink}`, 'page'),
         layout.dock > 0 && paint(h('div', { className: 'mk-dock' }, design.apps.slice(0, layout.dock).map(icon)), boxCss(design.dock, { pill: true }), 'dock')
     ].filter(Boolean));
+    drawShell();
     mark();
 }
 
 function mark() {
     const phone = $('phone');
+    $('shell').classList.toggle('mk-sel', sel?.kind === 'shell');
     phone.classList.toggle('mk-sel', sel?.kind === 'wall');
     phone.querySelectorAll('[data-kind]').forEach(e => e.classList.toggle('mk-sel', !!sel && e.dataset.kind === sel.kind && (sel.kind !== 'icon' || !sel.only || e.dataset.path === sel.path)));
 }
@@ -216,12 +258,14 @@ function mark() {
 function current() {
     if (sel.kind === 'label') return { c1: design.label };
     if (sel.kind === 'page') return pageColors();
+    if (sel.kind === 'shell') return design.shell;
     if (sel.kind === 'icon' && sel.only) return iconStyle(design, sel.path);
     return design[sel.kind];
 }
 function patch(p) {
     if (sel.kind === 'label') design.label = p.c1;
     else if (sel.kind === 'page') design.page = { ...design.page, ...p };
+    else if (sel.kind === 'shell') design.shell = { ...design.shell, ...p };
     else if (sel.kind === 'icon' && sel.only) design.overrides[sel.path] = { ...iconStyle(design, sel.path), ...p };
     else design[sel.kind] = { ...design[sel.kind], ...p };
     save();
@@ -230,6 +274,7 @@ function patch(p) {
 function resetSelected() {
     const base = LOOKS.find(l => l.id === design.look);
     if (sel.kind === 'page') { design.page = { bg: '', ink: '' }; design.dark = false; }
+    else if (sel.kind === 'shell') design.shell = { model: '', color: SHELL_COLOR };
     else if (sel.kind === 'icon' && sel.only) { delete design.overrides[sel.path]; sel.only = false; }
     else design[sel.kind] = typeof base[sel.kind] === 'string' ? base[sel.kind] : { ...base[sel.kind] };
 }
@@ -354,6 +399,7 @@ function drawPanel(clickY) {
     const chips = [];
     if (sel.kind === 'label') chips.push({ id: 'c1', name: '文字顏色' });
     else if (sel.kind === 'page') chips.push({ id: 'bg', name: '背景' }, { id: 'ink', name: '文字' });
+    else if (sel.kind === 'shell') { if (shellModel(design) !== 'none') chips.push({ id: 'color', name: '外殼顏色' }); }
     else {
         if (v.fill !== 'none') chips.push({ id: 'c1', name: v.fill === 'gradient' ? '顏色一' : '底色' });
         if (v.fill === 'gradient') chips.push({ id: 'c2', name: '顏色二' });
@@ -375,6 +421,7 @@ function drawPanel(clickY) {
         sel.kind === 'icon' && row(`「${info(sel.path).name}」的順序`, h('div', { className: 'mk-seg' },
             btn({ textContent: '← 往前', onclick: () => move(sel.path, -1) }),
             btn({ textContent: '往後 →', onclick: () => move(sel.path, 1) }))),
+        sel.kind === 'shell' && choice('型號', SHELLS, shellModel(design), setShell),
         sel.kind === 'page' && choice('深淺', [{ id: false, name: '淺色' }, { id: true, name: '深色' }], design.dark, id => { design.dark = id; save(); drawPhone(); }),
         hasFill && choice('填色', isBox ? FILLS : FILLS.slice(0, 2), v.fill, id => patch({ fill: id })),
         chips.length > 0 && choice('要改哪個顏色', chips, chip, id => { chip = id; }, c => { const dot = h('i'); dot.style.background = v[c.id]; return [h('span', { className: 'mk-chip' + (c.id === chip ? ' on' : '') }, dot, c.name)]; }),
@@ -383,7 +430,7 @@ function drawPanel(clickY) {
         isBox && choice('外型', SHAPES, v.shape, id => patch({ shape: id }), o => { const i = h('i'); i.style.borderRadius = o.id === 'circle' ? o.r : `${parseInt(o.r, 10) * 0.56}px`; return [i, o.name]; }), // 示意圖比真的圖示小，圓角跟著縮
         isBox && choice('邊框', BORDERS, v.border, id => patch({ border: id })),
         isBox && choice('陰影', SHADOWS, v.shadow, id => patch({ shadow: id })),
-        btn({ className: 'mk-reset', textContent: '這一項還原成原本的樣子', onclick: () => { snapshot(); resetSelected(); save(); drawPhone(); drawPanel(); } })
+        btn({ className: 'mk-reset', textContent: '這一項還原成原本的樣子', onclick: () => { snapshot(); resetSelected(); save(); drawPhone(); drawFrame(); drawPanel(); } })
     ].filter(Boolean));
 }
 
@@ -406,9 +453,9 @@ function drawApps() {
     }));
 }
 
-function drawAll() { drawPhone(); drawLooks(); drawFont(); drawBoot(); drawLayout(); drawApps(); drawPanel(); }
+function drawAll() { drawPhone(); drawLooks(); drawFont(); drawBoot(); drawLayout(); drawFrame(); drawApps(); drawPanel(); }
 
-$('phone').addEventListener('click', e => {
+$('shell').addEventListener('click', e => {
     const t = e.target.closest('[data-kind]');
     if (!t) return;
     const kind = t.dataset.kind;

@@ -16,6 +16,16 @@ export const UI_STYLES = [{ id: 'ios', name: 'iPhone 風' }, { id: 'android', na
 export const COLUMNS = [{ id: 3, name: '3 個' }, { id: 4, name: '4 個' }, { id: 5, name: '5 個' }];
 export const ICON_SIZES = [{ id: 'small', name: '小', px: 50 }, { id: 'medium', name: '中', px: 60 }, { id: 'large', name: '大', px: 70 }];
 export const DOCKS = [{ id: 0, name: '不要' }, { id: 3, name: '3 個' }, { id: 4, name: '4 個' }];
+// 電腦和平板上的手機外框（型號）。沒挑＝跟著桌面風格；手機上是滿版，沒有外框
+export const SHELLS = [{ id: 'notch', name: '瀏海' }, { id: 'pill', name: '膠囊孔' }, { id: 'hole', name: '挖孔' }, { id: 'drop', name: '水滴' }, { id: 'full', name: '全螢幕' }, { id: 'button', name: '實體按鍵' }, { id: 'tablet', name: '平板' }, { id: 'none', name: '不要外框' }];
+export const SHELL_COLOR = '#1c1c1e';
+export const shellModel = d => d.shell.model || (d.layout.ui === 'android' ? 'hole' : 'notch');
+// 「實體按鍵」型號的 Home 鍵：點一下回桌面。按住超過 0.4 秒是 App 切換器（js/core/app-switcher.js），不動作
+export function homeButton(el, go, now = () => performance.now()) {
+    let at = 0;
+    el.addEventListener('pointerdown', () => { at = now(); });
+    el.addEventListener('click', () => { if (now() - at < 400) go(); });
+}
 export const FILE_KEYS = ['font-file', 'boot-file']; // 匯入的字型、開機圖（檔案大，和設定分開存）
 
 const FILE_RULES = {
@@ -73,9 +83,10 @@ function normalizeFont(raw) {
 }
 
 function normalizeExtras(r) {
-    const page = obj(r.page), boot = obj(r.boot), layout = obj(r.layout);
+    const page = obj(r.page), boot = obj(r.boot), layout = obj(r.layout), shell = obj(r.shell);
     return {
         font: normalizeFont(r.font),
+        shell: { model: oneOf(SHELLS, shell.model, ''), color: color(shell.color, SHELL_COLOR) },
         page: { bg: color(page.bg, ''), ink: color(page.ink, '') }, // App 裡面的背景和字色，空的＝原本
         dark: r.dark === true,
         boot: { style: oneOf(BOOTS, boot.style, 'none'), text: typeof boot.text === 'string' ? boot.text.slice(0, 30) : '' },
@@ -185,6 +196,46 @@ export function hexToHsv(hex) {
 }
 
 // ───── 套到訂製版手機 ─────
+// 手機外框（js/app.js 畫的 .phone-frame）。只寫在寬螢幕：420px 以下 shared.css 本來就滿版。
+// 選擇器寫兩次 .phone-frame，是為了蓋過 css/android.css 的外框樣式
+function shellCss(d) {
+    if (!d.shell.model && d.shell.color === SHELL_COLOR) return ''; // 沒改過：照小手機原本的
+    const model = shellModel(d);
+    const F = 'html body .phone-frame.phone-frame';
+    const wide = rules => `@media (min-width: 421px) {\n${rules.join('\n')}\n}`;
+    if (model === 'none') return wide([
+        'html body.desktop-mode.desktop-mode { padding: 0; }',
+        `${F} { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; padding: 0; box-shadow: none; background: var(--ios-bg); }`,
+        `${F} .phone-screen { border-radius: 0; }`,
+        `${F} > .sx-navbar { border-radius: 0; }`,
+        `${F} :is(.phone-notch, .phone-home-indicator) { display: none; }`
+    ]);
+    const { color } = d.shell;
+    // 外框圓角、邊寬、螢幕圓角、瀏海（鏡頭）的樣子
+    const [radius, padding, inner, notch] = {
+        notch: [50, '12px', 36, `top: 12px; width: 150px; height: 30px; gap: 12px; border-radius: 0 0 20px 20px; background: ${color};`],
+        pill: [54, '10px', 44, 'top: 20px; width: 96px; height: 28px; gap: 0; border-radius: 999px; background: #000;'],
+        hole: [34, '10px', 24, 'top: 20px; width: 14px; height: 14px; gap: 0; border-radius: 50%; background: #000;'],
+        drop: [40, '10px', 30, `top: 10px; width: 34px; height: 26px; gap: 0; border-radius: 0 0 18px 18px; background: ${color};`],
+        full: [44, '8px', 36, ''],
+        button: [48, '62px 14px 86px', 4, 'top: 22px; width: 120px; height: 20px; gap: 12px; border-radius: 0; background: transparent;'],
+        tablet: [40, '22px', 18, 'top: 7px; width: 10px; height: 10px; gap: 0; border-radius: 50%; background: #000;']
+    }[model];
+    const size = { button: ' height: 900px;', tablet: ' width: min(700px, calc(100vw - 40px)); height: 940px;' }[model] || '';
+    const speaker = model === 'notch' || model === 'button';
+    const camera = { hole: 8, tablet: 6 }[model] || 10;
+    return wide([
+        `${F} { border-radius: ${radius}px; padding: ${padding}; background: ${color};${size} }`,
+        `${F} .phone-screen { border-radius: ${inner}px; }`,
+        `html body.sx-android .phone-frame.phone-frame .phone-screen { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }`,
+        `${F} > .sx-navbar { border-radius: 0 0 ${inner}px ${inner}px; }`,
+        `${F} .phone-notch { ${model === 'full' ? 'display: none;' : `display: flex; padding: 0; ${notch}`} }`,
+        `${F} .phone-notch-speaker { display: ${speaker ? 'block' : 'none'}; }`,
+        `${F} .phone-notch-camera { width: ${camera}px; height: ${camera}px; }`,
+        model === 'button' && `${F} .phone-home-indicator { display: block; width: 56px; height: 56px; bottom: 15px; border: 3px solid rgba(128, 128, 128, 0.7); border-radius: 50%; background: transparent; box-shadow: none; }`
+    ].filter(Boolean));
+}
+
 // 不用 !important：使用者之後在手機裡選的桌布、按鈕樣式、圖示顏色照樣優先
 export function designCss(d) {
     const HOME = '.home-screen.home-screen';
@@ -207,7 +258,8 @@ export function designCss(d) {
         `${HOME} .home-content .home-dock { ${boxCss(d.dock, { pill: true })} }`,
         `${HOME} .home-content :is(.home-app-label, .home-glance-date) { color: ${d.label}; text-shadow: none; }`,
         `html body .ios-btn-primary.ios-btn-primary { ${boxCss(d.button, { pill: true })} }`,
-        ...extra
+        ...extra,
+        shellCss(d) // 放最後：裡面是 @media
     ].join('\n');
 }
 

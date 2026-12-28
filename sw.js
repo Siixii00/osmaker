@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my:sxios-v202612281622';
+const CACHE_NAME = 'my:sxios-v202612281657';
 
 // 啟動所需的東西（Tailwind 建置好的 CSS、idb、圖示與字型、three.js、JSZip）都已自架，安裝時就一起快取，第一次安裝完就能離線；不再連任何外部程式庫網站。
 
@@ -56,6 +56,7 @@ const APP_ASSETS = [
   '/osmaker/js/apps/chats/index.js',
   '/osmaker/js/apps/chats/media-size.js',
   '/osmaker/js/apps/chats/phone-check.js',
+  '/osmaker/js/apps/chats/rooms.js',
   '/osmaker/js/apps/chats/shop.js',
   '/osmaker/js/apps/chats/studio.js',
   '/osmaker/js/apps/chats/style.css',
@@ -340,6 +341,7 @@ const APP_ASSETS = [
   '/osmaker/js/core/char-wiki.js',
   '/osmaker/js/core/character-sheet.js',
   '/osmaker/js/core/chat-mcp-handler.js',
+  '/osmaker/js/core/chat-rooms.js',
   '/osmaker/js/core/chat-skin-store.js',
   '/osmaker/js/core/chat-skin.js',
   '/osmaker/js/core/co-read.js',
@@ -651,6 +653,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames
+          // my: 開頭的是訂製版（同一個網址、共用快取），清掉它就離線打不開了
           .filter((name) => (name.startsWith('my:') && name !== CACHE_NAME) || name === 'pwa-editor-v1')
           .map((name) => {
             console.log('[SW] Deleting old cache:', name);
