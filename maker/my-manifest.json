@@ -1,0 +1,15 @@
+{
+  "id": "/osmaker/my",
+  "name": "我的訂製機",
+  "short_name": "訂製機",
+  "start_url": "/osmaker/my.html",
+  "scope": "/osmaker/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141413",
+  "theme_color": "#141413",
+  "icons": [
+    { "src": "/osmaker/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/osmaker/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

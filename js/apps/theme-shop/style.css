@@ -1,0 +1,27 @@
+.theme-shop-app { --shop-bg: #1a1a2e; --shop-card: #16213e; --shop-text: #e5e5e5; --shop-muted: #888; --shop-accent: #e94560; }
+:where(body[data-app="theme-shop"]) .theme-shop-app .page { background: var(--shop-bg); min-height: calc(var(--app-h, 100vh) - 96px); padding: 16px; }
+:where(body[data-app="theme-shop"]) .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.theme-item { background: var(--shop-card); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; }
+.theme-icon { font-size: 48px; margin-bottom: 8px; }
+:where(body[data-app="theme-shop"]) .theme-name { font-size: 14px; font-weight: 600; color: var(--shop-text); margin-bottom: 8px; }
+:where(body[data-app="theme-shop"]) .price { font-size: 12px; color: var(--shop-accent); }
+.owned-badge { font-size: 12px; color: #4caf50; }
+.theme-item.owned { opacity: 0.6; cursor: default; }
+:where(body[data-app="theme-shop"]) .shop-balance { font-size: 12px; color: var(--shop-muted); margin: 0 0 12px; }
+.reset-wallpaper-btn { width: 100%; margin-top: 16px; padding: 12px; background: transparent; color: var(--shop-text); border: 1px solid var(--shop-muted); border-radius: 10px; cursor: pointer; }
+.theme-item.owned .owned-badge { color: #4caf50; font-weight: 600; }
+
+/* 標題列：共用的 .ios-header 是淺色底，這裡是深色介面，標題列也要深色底與淺色文字 */
+.theme-shop-app {
+    background: var(--shop-bg);
+}
+
+.theme-shop-app .ios-header {
+    background: var(--shop-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.theme-shop-app .ios-header .menu-title,
+.theme-shop-app .ios-header .ios-back-btn {
+    color: var(--shop-text) !important;
+}

@@ -1,0 +1,400 @@
+:where(body[data-app="instagram"]) {
+    color-scheme: dark;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --accent: #f56040;
+    --bg: #0b0d11;
+    --card: #12151c;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f4f7ff;
+    --ig-border: rgba(255, 255, 255, 0.1);
+    --ig-bg: #0b0d11;
+    --ig-text: #f4f7ff;
+    --ig-primary: #f56040;
+    --ig-surface: #12151c;
+    --ig-text-secondary: rgba(255, 255, 255, 0.7);
+    --ig-heart: #ff3040;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* 深色設計（白字）：根元素要有深色底 */
+.ig-app {
+    background: #0b0d11;
+    color: #f7f9ff;
+    max-width: 480px;
+    margin: 0 auto;
+    height: var(--app-h, 100vh);
+    padding-bottom: 70px;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+}
+
+.ig-app::-webkit-scrollbar {
+    display: none;
+}
+
+:where(body[data-app="instagram"]) .ig-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sx-top) 16px 10px;
+    background: linear-gradient(to bottom, rgba(11, 13, 17, 0.96), rgba(11, 13, 17, 0.7));
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:where(body[data-app="instagram"]) .ig-header .logo {
+    font-family: 'Great Vibes', 'Inter', cursive;
+    margin: 0;
+    letter-spacing: 0.03em;
+    color: #f7f9ff;
+    /* 不再用絕對定位置中：手機寬度時會被右邊的角色選單壓住 */
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 8px;
+    font-size: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+:where(body[data-app="instagram"]) .ig-header .character-select {
+    max-width: 96px;
+    text-overflow: ellipsis;
+    /* Tailwind 表單預設是白底；這裡是深色介面，文字要看得到 */
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--ig-text);
+    border: 1px solid var(--ig-border);
+    border-radius: 8px;
+    padding: 6px 28px 6px 10px;
+    font-size: 13px;
+    background-position: right 6px center;
+    background-size: 14px;
+}
+
+:where(body[data-app="instagram"]) .ig-header .character-select option {
+    background: var(--ig-surface);
+    color: var(--ig-text);
+}
+
+:where(body[data-app="instagram"]) .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    color: #f0f3ff;
+    font-size: 18px;
+    position: relative;
+}
+
+:where(body[data-app="instagram"]) .icon-btn:active {
+    transform: scale(0.96);
+}
+
+:where(body[data-app="instagram"]) .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+:where(body[data-app="instagram"]) .stories {
+    padding: 10px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+:where(body[data-app="instagram"]) .stories::-webkit-scrollbar {
+    display: none;
+}
+
+:where(body[data-app="instagram"]) .stories-track {
+    display: flex;
+    gap: 12px;
+    padding-right: 16px;
+}
+
+:where(body[data-app="instagram"]) .story {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 72px;
+    cursor: pointer;
+}
+
+:where(body[data-app="instagram"]) .story .avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:where(body[data-app="instagram"]) .story .avatar img,
+:where(body[data-app="instagram"]) .story .avatar div {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #161a23;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--accent);
+}
+
+:where(body[data-app="instagram"]) .story span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+:where(body[data-app="instagram"]) .story.camera .avatar {
+    background: rgba(0, 0, 0, 0.08);
+    padding: 0;
+}
+
+:where(body[data-app="instagram"]) .feed {
+    padding: 10px 0 80px;
+}
+
+:where(body[data-app="instagram"]) .post {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin: 0 16px 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+:where(body[data-app="instagram"]) .post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+}
+
+:where(body[data-app="instagram"]) .post-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+:where(body[data-app="instagram"]) .post-user .avatar-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+:where(body[data-app="instagram"]) .post-user img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+}
+
+:where(body[data-app="instagram"]) .post-user strong {
+    font-size: 14px;
+}
+
+:where(body[data-app="instagram"]) .post-meta {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+:where(body[data-app="instagram"]) .post-image {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+:where(body[data-app="instagram"]) .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+:where(body[data-app="instagram"]) .like-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    color: #fff;
+    font-size: 90px;
+    pointer-events: none;
+    text-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+
+:where(body[data-app="instagram"]) .like-heart.active {
+    animation: heart-pop 0.8s ease;
+}
+
+@keyframes heart-pop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+:where(body[data-app="instagram"]) .post-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 6px;
+    font-size: 20px;
+}
+
+:where(body[data-app="instagram"]) .post-actions button {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    /* 觸控範圍至少 44px */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+:where(body[data-app="instagram"]) .post-stats {
+    padding: 0 16px 12px;
+    font-size: 14px;
+}
+
+:where(body[data-app="instagram"]) .caption {
+    padding: 0 16px 12px;
+    font-size: 14px;
+}
+
+:where(body[data-app="instagram"]) .caption strong {
+    margin-right: 6px;
+}
+
+:where(body[data-app="instagram"]) .view-comments {
+    padding: 0 16px 14px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+:where(body[data-app="instagram"]) .bottom-nav {
+    border-top: 1px solid var(--ig-border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    background: var(--ig-bg);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+:where(body[data-app="instagram"]) .nav-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 0;
+    font-size: 20px;
+    color: rgba(240, 244, 255, 0.9);
+    position: relative;
+}
+
+:where(body[data-app="instagram"]) .nav-btn.active {
+    color: var(--ig-primary);
+}
+
+:where(body[data-app="instagram"]) .nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+:where(body[data-app="instagram"]) .nav-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #1d2430;
+    background: url('https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=60') center/cover;
+    display: inline-block;
+}
+
+:where(body[data-app="instagram"]) .story.seen .avatar {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+:where(body[data-app="instagram"]) .story.seen span {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 380px) {
+    :where(body[data-app="instagram"]) .stories-track {
+        gap: 8px;
+    }
+
+    :where(body[data-app="instagram"]) .post {
+        margin: 0 10px 16px;
+    }
+}
+/* Reels */
+:where(body[data-app="instagram"]) .reels-wrap { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+:where(body[data-app="instagram"]) .reels-bar { display: flex; justify-content: flex-end; }
+:where(body[data-app="instagram"]) .reels-generate { padding: 8px 14px; border-radius: 18px; border: 1px solid var(--ig-border); background: var(--ig-surface); color: var(--ig-text); font-size: 13px; cursor: pointer; }
+:where(body[data-app="instagram"]) .reels-generate:disabled { opacity: 0.6; cursor: wait; }
+:where(body[data-app="instagram"]) .reels-empty { text-align: center; color: var(--ig-text-secondary); padding: 40px 0; font-size: 14px; }
+:where(body[data-app="instagram"]) .reels-list { display: flex; flex-direction: column; gap: 12px; }
+:where(body[data-app="instagram"]) .reel { position: relative; min-height: 340px; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: flex-end; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+:where(body[data-app="instagram"]) .reel-info { flex: 1; padding-right: 12px; }
+:where(body[data-app="instagram"]) .reel-caption { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+:where(body[data-app="instagram"]) .reel-music { font-size: 12px; opacity: 0.9; }
+:where(body[data-app="instagram"]) .reel-side { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 13px; }
+:where(body[data-app="instagram"]) .reel-like { background: none; border: none; color: #fff; font-size: 14px; cursor: pointer; }
+:where(body[data-app="instagram"]) .reel-like.liked { color: #ff4d6d; }
+:where(body[data-app="instagram"]) .reel-del { background: rgba(0, 0, 0, 0.3); border: none; color: #fff; border-radius: 10px; font-size: 11px; padding: 4px 8px; cursor: pointer; }
+
+/* 商店 */
+:where(body[data-app="instagram"]) .shop-wrap { padding: 12px; }
+:where(body[data-app="instagram"]) .shop-balance { text-align: right; font-size: 12px; color: var(--ig-text-secondary); margin-bottom: 10px; }
+:where(body[data-app="instagram"]) .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+:where(body[data-app="instagram"]) .shop-item { background: var(--ig-surface); border: 1px solid var(--ig-border); border-radius: 14px; padding: 14px; text-align: center; }
+:where(body[data-app="instagram"]) .shop-image { font-size: 48px; margin-bottom: 8px; }
+:where(body[data-app="instagram"]) .shop-name { font-size: 14px; font-weight: 600; color: var(--ig-text); }
+:where(body[data-app="instagram"]) .shop-seller { font-size: 11px; color: var(--ig-text-secondary); margin: 2px 0 6px; }
+:where(body[data-app="instagram"]) .shop-price { font-size: 15px; font-weight: 700; color: var(--ig-primary); margin-bottom: 8px; }
+:where(body[data-app="instagram"]) .shop-buy { width: 100%; padding: 8px; background: var(--ig-primary); color: #fff; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; }
+:where(body[data-app="instagram"]) .shop-buy:disabled { opacity: 0.6; }
+
+/* 桌面外框 */
+/* 桌面的手機外框裡視窗很寬，上面的 max-width 手機版面不會套用，這裡用 body.desktop-mode 再套一次 */
+body.desktop-mode .stories-track {
+        gap: 8px;
+    }
+body.desktop-mode[data-app="instagram"] .post {
+        margin: 0 10px 16px;
+    }

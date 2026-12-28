@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <script>(function isolate(win, prefix) {
+    const idb = win.indexedDB;
+    const { open, deleteDatabase, databases } = idb;
+    win.SIIOS_RAW_OPEN = (...args) => open.apply(idb, args); // 讀訂製機網頁的存檔
+    idb.open = (name, ...version) => open.call(idb, prefix + name, ...version);
+    idb.deleteDatabase = name => deleteDatabase.call(idb, prefix + name);
+    if (databases) idb.databases = async () => (await databases.call(idb))
+        .filter(d => d.name.startsWith(prefix)).map(d => ({ name: d.name.slice(prefix.length), version: d.version }));
+    const caches = win.caches;
+    if (caches) {
+        const { keys, open: openCache, delete: drop } = caches;
+        caches.keys = async () => (await keys.call(caches)).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length));
+        caches.open = name => openCache.call(caches, prefix + name);
+        caches.delete = name => drop.call(caches, prefix + name);
+    }
+    const define = (name, value) => Object.defineProperty(win, name, { configurable: true, value });
+    const session = win.sessionStorage;
+    const own = () => Array.from({ length: session.length }, (_, i) => session.key(i)).filter(k => k.startsWith(prefix));
+    define('sessionStorage', {
+        getItem: k => session.getItem(prefix + k),
+        setItem: (k, v) => session.setItem(prefix + k, v),
+        removeItem: k => session.removeItem(prefix + k),
+        clear: () => own().forEach(k => session.removeItem(k)),
+        key: i => own()[i]?.slice(prefix.length) ?? null,
+        get length() { return own().length; }
+    });
+
+    // 小手機的程式有幾個小設定要「馬上讀得到」（localStorage）。訂製版不用 localStorage：
+    // 開機前先從 IndexedDB 讀進記憶體，之後每次改都寫回 IndexedDB。
+    const memory = new Map();
+    const db = new Promise((resolve, reject) => {
+        const req = open.call(idb, prefix + 'local', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('kv');
+        req.onsuccess = () => { req.result.onversionchange = () => req.result.close(); resolve(req.result); };
+        req.onerror = () => reject(req.error);
+    });
+    const write = change => db.then(d => {
+        const t = d.transaction('kv', 'readwrite');
+        change(t.objectStore('kv'));
+        t.commit?.();
+    }).catch(() => {});
+    // 重新整理的瞬間 IndexedDB 可能還沒寫完：離開頁面時放一份在 sessionStorage，下一頁先讀它
+    const mirror = 'mirror-' + prefix;
+    win.addEventListener('pagehide', () => { try { session.setItem(mirror, JSON.stringify([...memory])); } catch (e) { /* 太大就算了 */ } });
+    win.SIIOS_STORAGE_READY = db.then(d => {
+        const kept = session.getItem(mirror);
+        if (kept) {
+            session.removeItem(mirror);
+            for (const [k, v] of JSON.parse(kept)) memory.set(k, v);
+            return write(store => { store.clear(); for (const [k, v] of memory) store.put(v, k); });
+        }
+        return new Promise(resolve => {
+            const req = d.transaction('kv').objectStore('kv').openCursor();
+            req.onsuccess = () => {
+                const row = req.result;
+                if (!row) return resolve();
+                memory.set(row.key, row.value);
+                row.continue();
+            };
+            req.onerror = () => resolve();
+        });
+    }).catch(() => {}); // 資料庫打不開（私密模式等）：照樣開機，只是不會記住
+    define('localStorage', {
+        getItem: k => memory.get(String(k)) ?? null,
+        setItem: (k, v) => { memory.set(String(k), String(v)); write(store => store.put(String(v), String(k))); },
+        removeItem: k => { memory.delete(String(k)); write(store => store.delete(String(k))); },
+        clear: () => { memory.clear(); write(store => store.clear()); },
+        key: i => [...memory.keys()][i] ?? null,
+        get length() { return memory.size; }
+    });
+})(window, 'my:'); window.SIIOS_BUILD = 'my';</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#519D9E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="訂製機">
+    <title>我的訂製機</title>
+    <meta name="description" content="和 AI 角色聊天、一起玩遊戲、逛虛擬 App 的手機風格 PWA。資料都存在你自己的裝置上，免費、可離線使用。">
+
+    <script>
+        // 打不開時（12 秒後畫面上還是沒有任何字）顯示原因，讓使用者截圖回報。
+        // 放在最前面、不靠其他檔案、只用舊瀏覽器也看得懂的寫法；App 之後開起來會自己消失。
+        (function () {
+            var errors = [], steps = [], version = '', box = null, waited = 0, originals = {}, wrappers = {};
+            function add(list, text) { list.push(String(text).slice(0, 200)); if (list.length > 8) list.shift(); }
+            window.addEventListener('error', function (e) {
+                if (e.message) add(errors, e.message + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno);
+                else if (e.target && (e.target.src || e.target.href)) add(errors, '載入失敗 ' + (e.target.src || e.target.href));
+            }, true);
+            window.addEventListener('unhandledrejection', function (e) { add(errors, (e.reason && e.reason.message) || e.reason); });
+            // 只記「[App]…」「[DB]…」這類開頭文字，不記後面帶的資料，看卡在哪一步
+            ['log', 'warn', 'error'].forEach(function (k) {
+                originals[k] = console[k];
+                console[k] = wrappers[k] = function (first) {
+                    if (typeof first === 'string' && first.charAt(0) === '[') add(steps, first);
+                    return originals[k].apply(console, arguments);
+                };
+            });
+            if (window.caches) caches.keys().then(function (keys) { version = keys.join(','); });
+
+            function blank() {
+                var ignore = /^(debug-logger-btn|debug-logger-container|toast-container|boot-fail)$/;
+                return !Array.prototype.some.call(document.body.children, function (el) {
+                    return el.tagName !== 'SCRIPT' && !ignore.test(el.id) && (el.innerText || '').trim();
+                });
+            }
+            function render() {
+                box.textContent = 'SIIOS 還沒打開\n網路慢的話再等一下。一直停在這裡，請截圖這一頁傳給開發者。\n'
+                    + 'SIIOS did not open. If this stays, please send a screenshot to the developer.\n\n'
+                    + '版本：' + (version || '?') + (navigator.onLine ? '' : '（離線）') + '\n瀏覽器：' + navigator.userAgent
+                    + '\n\n錯誤：\n' + (errors.join('\n') || '（沒有）') + '\n\n最後步驟：\n' + (steps.join('\n') || '（沒有）');
+            }
+            var timer = setInterval(function () {
+                waited++;
+                if (!document.body) return;
+                if (!blank()) {
+                    clearInterval(timer);
+                    if (box) box.parentNode.removeChild(box);
+                    // debug-logger 有再包一層的話就留著，拿掉會連它的一起拿掉
+                    Object.keys(wrappers).forEach(function (k) { if (console[k] === wrappers[k]) console[k] = originals[k]; });
+                } else if (waited >= 12) {
+                    if (!box) {
+                        box = document.createElement('div');
+                        box.id = 'boot-fail';
+                        box.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;overflow:auto;background:#fff;color:#111;padding:40px 18px;font:14px/1.6 sans-serif;white-space:pre-wrap;word-break:break-all;-webkit-user-select:text;user-select:text';
+                        document.body.appendChild(box);
+                    }
+                    render();
+                }
+            }, 1000);
+        })();
+    </script>
+
+    <link rel="manifest" href="/osmaker/maker/my-manifest.json">
+    <link rel="icon" type="image/x-icon" href="/osmaker/assets/icons/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/osmaker/assets/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/osmaker/assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/osmaker/assets/icons/icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/osmaker/assets/icons/apple-touch-icon-180.png">
+    
+    <!-- 字型與圖示都自架（assets/vendor、css/fonts.css），不連 Google Fonts／cdnjs；Material Symbols 用 display: block：字型還沒載入時不顯示文字（用 swap 會先閃出一串 keyboard_arrow_up 之類的英文字） -->
+    <link rel="stylesheet" href="/osmaker/css/fonts.css?v=202612121800">
+    <link rel="stylesheet" href="/osmaker/assets/vendor/fontawesome/css/all.min.css?v=6.5.1">
+    
+    <link rel="stylesheet" href="/osmaker/css/shared.css?v=202610191200">
+    <link rel="stylesheet" href="/osmaker/css/ios.css?v=202612111200">
+    <link rel="stylesheet" href="/osmaker/css/kakao.css?v=202610191200">
+    <link rel="stylesheet" href="/osmaker/css/android.css?v=202610221200">
+    <link rel="stylesheet" href="/osmaker/css/notion-tokens.css?v=202608111134">
+    <link rel="stylesheet" href="/osmaker/css/claude-tokens.css?v=202608111134">
+    <link rel="stylesheet" href="/osmaker/css/motion.css?v=202611281200">
+    <!-- 建置好的 Tailwind（npm run build:css）。放在最後面，和以前 Play CDN 產生的 <style> 的位置一樣，層疊順序才不會變 -->
+    <link rel="stylesheet" href="/osmaker/css/tailwind.css?v=202612131400">
+    
+</head>
+<body class="bg-ios-bg text-ios-text overflow-hidden" style="background:#FAF9F6;color:#111827;">
+    <div id="app"></div>
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2"></div>
+    
+    <script type="module">
+        let parsed = false;
+        document.addEventListener('DOMContentLoaded', () => { parsed = true; });
+        await window.SIIOS_STORAGE_READY;
+        import('/osmaker/maker/boot.js').then(m => m.startBoot()).catch(e => console.warn('[訂製機] 開機動畫略過：', e));
+        await import('/osmaker/js/app.js?v=202608111134');
+        if (parsed) window.App.init();
+    </script>
+    <script src="/osmaker/js/debug-logger.js?v=202608111134"></script>
+    <script src="/osmaker/js/scroll-handler.js?v=202608111134"></script>
+    <script>
+        // Force update Service Worker before app loads
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistration().then(registration => {
+                if (registration && registration.waiting) {
+                    console.log('[Index] New Service Worker detected, forcing update');
+                    registration.waiting.postMessage({ type: 'FORCE_UPDATE' });
+                }
+            }).catch(err => console.warn('[Index] SW check failed:', err));
+        }
+    </script>
+</body>
+</html>

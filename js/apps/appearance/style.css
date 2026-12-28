@@ -1,0 +1,67 @@
+.appearance-app { --app-bg: #f5f5f5; --app-card: #fff; --app-text: #333; --app-muted: #666; --app-accent: #16a34a; }
+:where(body[data-app="appearance"]) .appearance-app .page { background: var(--app-bg); min-height: calc(var(--app-h, 100vh) - 96px); padding: 16px; }
+:where(body[data-app="appearance"]) .section-title { font-size: 14px; font-weight: 600; color: var(--app-muted); margin: 16px 0 12px; }
+.ap-hint { font-size: 12px; color: var(--app-muted); margin: 8px 0 0; line-height: 1.5; }
+.ap-seg { display: flex; gap: 8px; }
+.ap-seg button, .ap-fonts button { flex: 1; padding: 12px 8px; background: var(--app-card); border: 2px solid transparent; border-radius: 10px; color: var(--app-text); cursor: pointer; font-size: 14px; }
+.ap-seg button.active, .ap-fonts button.active { border-color: var(--app-accent); color: var(--app-accent); font-weight: 600; }
+.ap-fonts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.ap-fonts button { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.ap-fonts small { font-size: 12px; color: var(--app-muted); }
+.ap-fonts button[hidden], .ap-fontfile [hidden] { display: none; }
+.ap-fontfile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ap-fontfile .ap-hint { flex-basis: 100%; margin: 0; }
+.ap-swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ap-swatch { width: 38px; height: 38px; border-radius: 50%; border: 3px solid transparent; box-shadow: 0 0 0 1px rgba(0,0,0,.15); cursor: pointer; padding: 0; position: relative; }
+.ap-swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--app-accent); }
+.ap-custom { display: inline-flex; align-items: center; justify-content: center; background: conic-gradient(#f44, #fd4, #4f4, #4df, #44f, #f4f, #f44); font-size: 0; }
+.ap-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ap-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; color: var(--app-text); }
+.ap-range { flex: 1; }
+.ap-val { min-width: 40px; color: var(--app-muted); }
+.ap-preview { background: var(--app-card); border-radius: 12px; padding: 16px; color: var(--app-text); }
+.ap-prev-head { font-weight: 700; margin-bottom: 8px; }
+.ap-preview p { margin-bottom: 10px; font-size: 14px; }
+.ap-prev-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.ap-chip { padding: 4px 12px; border-radius: 999px; background: #e5e7eb; font-size: 13px; }
+.ap-chip-on { background: #16a34a; color: #fff; }
+.ap-prev-img { height: 44px; border-radius: 8px; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.ap-reset { width: 100%; margin-top: 20px; padding: 12px; background: var(--app-card); border: 1px solid #ddd; border-radius: 10px; color: var(--app-text); cursor: pointer; }
+.ap-check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--app-text); }
+.ap-css { background: var(--app-card); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ap-scope { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: var(--app-text); }
+.ap-editor { width: 100%; min-height: 180px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.5; resize: vertical; background: #fafafa; color: #222; tab-size: 2; }
+.ap-css-err { font-size: 12px; color: #b45309; background: #fef3c7; border-radius: 8px; padding: 8px 10px; }
+.ap-snips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap-snips button { padding: 4px 10px; border: 1px solid #ddd; border-radius: 999px; background: #fff; font-size: 12px; color: var(--app-text); cursor: pointer; }
+.ap-css-actions { display: flex; gap: 8px; }
+.ap-css-actions button { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: var(--app-text); cursor: pointer; font-size: 13px; }
+.ap-css code { font-family: ui-monospace, Consolas, monospace; background: #f1f1f1; padding: 0 4px; border-radius: 4px; }
+.ap-visual { background: var(--app-card); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.ap-vscope { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: var(--app-text); }
+.ap-vstart { padding: 12px; border: none; border-radius: 10px; background: var(--app-accent); color: #fff; font-weight: 600; cursor: pointer; }
+.ap-lib-head { font-size: 13px; font-weight: 600; color: var(--app-muted); }
+.ap-lib { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-lib-item { width: 56px; height: 56px; border: 1px solid #ddd; border-radius: 10px; background: #f2f2f2 center/cover no-repeat; cursor: pointer; padding: 0; color: var(--app-text); font-size: 12px; }
+.ap-lib-add { background: #fff; }
+.ap-changed-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; color: var(--app-text); }
+.ap-mini { padding: 4px 10px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: var(--app-text); cursor: pointer; font-size: 12px; }
+.ap-wall { background: var(--app-card); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ap-wall-prev { display: flex; gap: 14px; justify-content: center; }
+.ap-wall-card { position: relative; width: 84px; aspect-ratio: 9 / 16; border-radius: 12px; border: 1px solid #ddd; overflow: hidden; background: linear-gradient(180deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); background-size: cover; }
+.ap-wall-card span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 11px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.ap-wall-pick { padding: 12px; border: none; border-radius: 10px; background: var(--app-accent); color: #fff; font-weight: 600; cursor: pointer; }
+.ap-wall-presets { display: flex; flex-wrap: wrap; gap: 10px; }
+.ap-wall-preset { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: none; background: transparent; cursor: pointer; color: var(--app-text); font-size: 12px; }
+.ap-wall-sw { width: 64px; height: 44px; border-radius: 10px; border: 2px solid transparent; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.ap-wall-preset.active .ap-wall-sw { border-color: #fff; box-shadow: 0 0 0 2px var(--app-accent); }
+.ap-wall-preset.active .ap-wall-name { color: var(--app-accent); font-weight: 600; }
+.ap-wall-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-wall-adjust:empty { display: none; }
+.ap-palettes { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-palettes button { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--app-card); border: 2px solid transparent; border-radius: 10px; color: var(--app-text); cursor: pointer; font-size: 13px; }
+.ap-palettes button.active { border-color: var(--app-accent); color: var(--app-accent); font-weight: 600; }
+.ap-pdots { display: inline-flex; } .ap-pdots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.2); margin-left: -4px; } .ap-pdots i:first-child { margin-left: 0; }
+.ap-palrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; color: var(--app-text); }
+.ap-palrow label { display: inline-flex; align-items: center; gap: 6px; } .ap-palrow label.unset input { opacity: .35; }
+.ap-palrow input[type="color"] { width: 38px; height: 28px; padding: 0; border: 1px solid #ddd; border-radius: 6px; background: #fff; cursor: pointer; }

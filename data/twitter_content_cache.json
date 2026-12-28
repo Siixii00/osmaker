@@ -1,0 +1,360 @@
+{
+  "metadata": {
+    "last_updated": "2026-12-28T07:48:12.488377",
+    "total_items": 62
+  },
+  "content": {
+    "tech": [
+      {
+        "title": "Writing Leads to Thinking",
+        "url": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
+        "source": "Hacker News",
+        "score": 257
+      },
+      {
+        "title": "M4 Max on Linux: up to 2.8× the battery life",
+        "url": "https://axxzywastaken.github.io/aurora-feed/",
+        "source": "Hacker News",
+        "score": 414
+      },
+      {
+        "title": "Pulling up the ladder, locking down the future",
+        "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+        "source": "Hacker News",
+        "score": 1379
+      },
+      {
+        "title": "University of Arizona Systems Down After Cybersecurity Incident",
+        "url": "https://it.arizona.edu/incident",
+        "source": "Hacker News",
+        "score": 70
+      },
+      {
+        "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+        "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+        "source": "Hacker News",
+        "score": 1053
+      },
+      {
+        "title": "FM Radio Cartridge for Game Boy",
+        "url": "https://epbarger.github.io/electronics/2026/08/25/game-boy-fm-radio-cartridge.html",
+        "source": "Hacker News",
+        "score": 58
+      },
+      {
+        "title": "Ansible Galaxy down over 24 hours, no ETA for recovery",
+        "url": "https://status.ansible.community",
+        "source": "Hacker News",
+        "score": 131
+      },
+      {
+        "title": "Ask HN: What are you building in your Christmas holidays?",
+        "url": "https://news.ycombinator.com/item?id=51080177",
+        "source": "Hacker News",
+        "score": 96
+      },
+      {
+        "title": "A 3.7B-year-old continental core in Botswana is rewriting plate tectonics",
+        "url": "https://www.theguardian.com/science/2026/dec/23/a-37bn-year-old-continental-core-in-botswana-is-rewriting-plate-tectonics",
+        "source": "Hacker News",
+        "score": 19
+      },
+      {
+        "title": "AI in 2050: Three obsessions and a utopia",
+        "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+        "source": "Hacker News",
+        "score": 113
+      },
+      {
+        "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+        "url": "http://chunkofcoal.com/posts/gpu-json/",
+        "source": "Hacker News",
+        "score": 549
+      },
+      {
+        "title": "Researchers use RH lean formalization to leap frog Qwens's math abilities",
+        "url": "https://arxiv.org/abs/2612.32252",
+        "source": "Hacker News",
+        "score": 84
+      },
+      {
+        "title": "My Little Software Factory",
+        "url": "https://obryant.dev/p/little-software-factory/",
+        "source": "Hacker News",
+        "score": 57
+      },
+      {
+        "title": "New Collision Attacks on SHA-512",
+        "url": "https://eprint.iacr.org/2026/3595",
+        "source": "Hacker News",
+        "score": 596
+      },
+      {
+        "title": "Why people don't use RSS readers",
+        "url": "https://dynomight.net/feed-readers/",
+        "source": "Hacker News",
+        "score": 121
+      }
+    ],
+    "ai": [
+      {
+        "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+        "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+        "source": "Hacker News AI",
+        "score": 1053
+      },
+      {
+        "title": "AI in 2050: Three obsessions and a utopia",
+        "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+        "source": "Hacker News AI",
+        "score": 113
+      },
+      {
+        "title": "Time for Anthropic to Build the Tower",
+        "url": "https://kevin.burke.dev/kevin/anthropic-should-build-the-tower/",
+        "source": "Hacker News AI",
+        "score": 25
+      },
+      {
+        "title": "Running neural nets in Super Mario Bros. via arbitrary code execution",
+        "url": "https://echo.ls/smb1-ace/",
+        "source": "Hacker News AI",
+        "score": 74
+      },
+      {
+        "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+        "source": "Hacker News AI",
+        "score": 400
+      },
+      {
+        "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+        "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+        "source": "Hacker News AI",
+        "score": 290
+      },
+      {
+        "title": "Ove-the-Air Computation Uses Interference to Crunch Data",
+        "url": "https://spectrum.ieee.org/wireless-network-over-air-computation",
+        "source": "Hacker News AI",
+        "score": 19
+      },
+      {
+        "title": "Tailremote, a WebRTC desktop streaming that fits on a floppy",
+        "url": "https://github.com/LewisOrton/tailremote",
+        "source": "Hacker News AI",
+        "score": 142
+      },
+      {
+        "title": "Ask HN: What does AI 2.0 look like?",
+        "url": "https://news.ycombinator.com/item?id=51082303",
+        "source": "Hacker News AI",
+        "score": 9
+      },
+      {
+        "title": "AI debt insurance cost surges to record level",
+        "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+        "source": "Hacker News AI",
+        "score": 217
+      },
+      {
+        "title": "Trump says US has launched 'precision strike' against Cuba",
+        "url": "https://www.bbc.co.uk/news/live/c3y0xv8jlpgwt",
+        "source": "Hacker News AI",
+        "score": 37
+      },
+      {
+        "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+        "source": "Hacker News AI",
+        "score": 1182
+      }
+    ],
+    "news": [
+      {
+        "title": "Trump says he will not sign bill that puts tight limits on AI chip exports ",
+        "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      },
+      {
+        "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+        "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      },
+      {
+        "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+        "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      },
+      {
+        "title": "Serbia's student-led movement declares victory in presidential election",
+        "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      },
+      {
+        "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+        "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      },
+      {
+        "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+        "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      },
+      {
+        "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
+        "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+        "source": "BBC World"
+      }
+    ],
+    "art": [
+      {
+        "title": " The best animated films of 2026, from Pixar's Hoppers to Laika's Wildwood ",
+        "url": "https://www.creativebloq.com/news/the-best-animated-films-of-2026-from-pixars-hoppers-to-laikas-wildwood",
+        "source": "Creative Bloq"
+      },
+      {
+        "title": " 2026 was the year AI finally became a PR disaster for brands ",
+        "url": "https://www.creativebloq.com/news/2026-was-the-year-ai-finally-became-a-pr-disaster-for-brands",
+        "source": "Creative Bloq"
+      },
+      {
+        "title": " Got a new laptop? These post-Christmas deals on accessories will help you get the most from it ",
+        "url": "https://www.creativebloq.com/deals/got-a-new-laptop-these-post-christmas-deals-on-accessories-will-help-you-get-the-most-from-it",
+        "source": "Creative Bloq"
+      },
+      {
+        "title": " Elon Musk is fighting over the Twitter logo again ",
+        "url": "https://www.creativebloq.com/news/elon-musk-is-fighting-over-the-twitter-logo-again",
+        "source": "Creative Bloq"
+      },
+      {
+        "title": " Got an iPad for Christmas? Make it complete with 38% off essential accessories ",
+        "url": "https://www.creativebloq.com/deals/got-an-ipad-for-christmas-make-it-complete-with-38-percent-off-essential-accessories",
+        "source": "Creative Bloq"
+      },
+      {
+        "title": " 7 times human creativity beat AI in 2026 ",
+        "url": "https://www.creativebloq.com/news/7-times-human-creativity-beat-ai-in-2026",
+        "source": "Creative Bloq"
+      },
+      {
+        "title": " Adobe spent the year upsetting creatives... but finally I think they've got it right ",
+        "url": "https://www.creativebloq.com/features/adobe-spent-the-year-upsetting-creatives-but-finally-i-think-theyve-got-it-right",
+        "source": "Creative Bloq"
+      }
+    ],
+    "science": [
+      {
+        "title": "Just 5 minutes with AI changed nearly 1 in 3 people’s minds",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261223070758.htm",
+        "source": "Science Daily"
+      },
+      {
+        "title": "Are we starting statins too late? A study of nearly 20,000 young adults offers clues",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261223070714.htm",
+        "source": "Science Daily"
+      },
+      {
+        "title": "Moon rocks sealed since 1972 reveal a chemical signature unlike anything on Earth",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222065140.htm",
+        "source": "Science Daily"
+      },
+      {
+        "title": "A bizarre contagious cancer is spreading from fish to fish",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222065129.htm",
+        "source": "Science Daily"
+      },
+      {
+        "title": "Scientists discover a surprisingly human trait in baboons",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm",
+        "source": "Science Daily"
+      },
+      {
+        "title": "This simple upgrade to the Mediterranean diet cuts diabetes risk by 31%",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222034052.htm",
+        "source": "Science Daily"
+      },
+      {
+        "title": "Blocking just one protein supercharges the immune system against cancer",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222011858.htm",
+        "source": "Science Daily"
+      }
+    ],
+    "gaming": [
+      {
+        "title": "32 Years Later, Star Trek's Most Important Movie Is Officially Free on Streaming",
+        "url": "https://www.polygon.com/star-trek-generations-streaming-free-december-2026/",
+        "source": "Polygon"
+      },
+      {
+        "title": "Steven Spielberg Officially Taking on New Genre for Next Movie",
+        "url": "https://www.polygon.com/steven-spielberg-new-movie-western-heart-in-winter/",
+        "source": "Polygon"
+      },
+      {
+        "title": "Robert Pattinson's James Bond Officially Has a New Role in Bond 26",
+        "url": "https://www.polygon.com/james-bond-26-robert-pattinson-007-changes/",
+        "source": "Polygon"
+      },
+      {
+        "title": "Samuel L. Jackson’s R-Rated 105-Minute Disaster Movie Is Officially Free to Stream",
+        "url": "https://www.polygon.com/snakes-on-a-plane-20th-anniversary-pluto-tv-free-streaming/",
+        "source": "Polygon"
+      },
+      {
+        "title": "Baldur's Gate 3 Prequel Officially Announced for June 2027 Release",
+        "url": "https://www.polygon.com/baldurs-gate-3-shadowheart-prequel-book-2027-release-date/",
+        "source": "Polygon"
+      },
+      {
+        "title": "Sylvester Stallone’s Rocky Biopic Just Vanished From Most Theaters — Here’s Where to Watch It At Home   ",
+        "url": "https://www.polygon.com/sylvester-stallones-rocky-biopic-just-vanished-from-most-theaters-heres-where-to-watch-it-at-home/",
+        "source": "Polygon"
+      },
+      {
+        "title": "A24’s R-Rated Florida Crime Thriller Is Basically GTA 6, and It’s Free to Stream",
+        "url": "https://www.polygon.com/spring-breakers-gta-6-a24-free-pluto-tv/",
+        "source": "Polygon"
+      }
+    ],
+    "steam": [],
+    "github": [
+      {
+        "title": "What if your data analytics agent can learn in between requests?",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "source": "GitHub Blog"
+      },
+      {
+        "title": "Highlights from Git 2.98",
+        "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+        "source": "GitHub Blog"
+      },
+      {
+        "title": "These are the Copilot skills GitHub employees use every day",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+        "source": "GitHub Blog"
+      },
+      {
+        "title": "Adding custom CodeQL queries to Code Scanning",
+        "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+        "source": "GitHub Blog"
+      },
+      {
+        "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+        "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+        "source": "GitHub Blog"
+      },
+      {
+        "title": "How to use evals to make GitHub Copilot more effective",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+        "source": "GitHub Blog"
+      },
+      {
+        "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "source": "GitHub Blog"
+      }
+    ]
+  }
+}

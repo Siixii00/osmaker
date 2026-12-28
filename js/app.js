@@ -1,2104 +1,489 @@
-const PWAManager = {
-  currentTheme: 'light',
-  currentPage: 'designer',
-  currentApp: null,
-  settings: {
-    apiEndpoint: 'https://api.openai.com/v1',
-    apiKey: '',
-    modelName: 'gpt-4o',
-    temperature: 0.7
-  },
-  lorebook: [],
-  plugins: [],
-  apps: [
-    { id: 'chat', name: 'Chat', icon: 'chat', color: 'blue-500', page: 'messages' },
-    { id: 'books', name: 'Books', icon: 'menu_book', color: 'amber-500', page: 'books' },
-    { id: 'settings', name: 'Settings', icon: 'settings', color: 'orange-500', page: 'settings' }
-  ],
-  widgets: [],
-  availableWidgets: [
-    { id: 'clock', name: '時鐘', icon: 'schedule', color: 'gray-700', size: 'small', description: '顯示當前時間' },
-    { id: 'weather', name: '天氣', icon: 'partly_cloudy_day', color: 'blue-400', size: 'medium', description: '天氣預報 widget' },
-    { id: 'music', name: '音樂', icon: 'music_note', color: 'pink-500', size: 'medium', description: '音樂播放控制' },
-    { id: 'calendar', name: '行事曆', icon: 'calendar_today', color: 'red-500', size: 'medium', description: '今日行程' },
-    { id: 'notes', name: '筆記', icon: 'note', color: 'amber-400', size: 'small', description: '快速筆記' },
-    { id: 'tasks', name: '待辦', icon: 'checklist', color: 'green-500', size: 'medium', description: '待辦事項' },
-    { id: 'photos', name: '照片', icon: 'photo', color: 'purple-500', size: 'large', description: '照片輪播' },
-    { id: 'quote', name: '語錄', icon: 'format_quote', color: 'indigo-500', size: 'small', description: '每日語錄' },
-    { id: 'battery', name: '電量', icon: 'battery_full', color: 'green-600', size: 'small', description: '電池狀態' },
-    { id: 'steps', name: '步數', icon: 'directions_walk', color: 'teal-500', size: 'small', description: '健康步數' },
-    { id: 'reminders', name: '提醒', icon: 'notifications', color: 'orange-400', size: 'medium', description: '提醒事项' },
-    { id: 'worldclock', name: '世界時鐘', icon: 'public', color: 'blue-600', size: 'medium', description: '多城市時間' }
-  ],
-  libraryItems: [],
-  availableFeatures: [
-    { 
-      id: 'openai-api', 
-      name: 'OpenAI API', 
-      icon: 'api', 
-      color: 'purple-500',
-      description: '連接到 OpenAI 兼容 API，支援 GPT-4、Claude 等模型',
-      category: 'Backend'
-    },
-    { 
-      id: 'github-backup', 
-      name: 'GitHub Backup', 
-      icon: 'cloud_upload', 
-      color: 'gray-700',
-      description: '自動將聊天紀錄推送到 GitHub 儲存庫備份',
-      category: 'Backend'
-    },
-    { 
-      id: 'local-storage', 
-      name: 'Local Storage', 
-      icon: 'storage', 
-      color: 'teal-500',
-      description: '本地儲存聊天紀錄和設定',
-      category: 'Frontend'
-    },
-    { 
-      id: 'push-notifications', 
-      name: 'Push Notifications', 
-      icon: 'notifications', 
-      color: 'red-500',
-      description: '接收即時通知提醒',
-      category: 'Frontend'
-    },
-    { 
-      id: 'dark-mode', 
-      name: 'Dark Mode', 
-      icon: 'dark_mode', 
-      color: 'indigo-500',
-      description: '深色模式主題切換',
-      category: 'Frontend'
-    },
-    { 
-      id: 'analytics', 
-      name: 'Analytics', 
-      icon: 'analytics', 
-      color: 'green-500',
-      description: '使用統計和分析報告',
-      category: 'Backend'
-    },
-    { 
-      id: 'export-pdf', 
-      name: 'Export PDF', 
-      icon: 'picture_as_pdf', 
-      color: 'orange-600',
-      description: '將聊天紀錄匯出為 PDF',
-      category: 'Frontend'
-    },
-    { 
-      id: 'voice-input', 
-      name: 'Voice Input', 
-      icon: 'mic', 
-      color: 'pink-500',
-      description: '語音輸入支援',
-      category: 'Frontend'
-    }
-  ],
-  
-  init() {
-    this.loadSettings();
-    this.loadLorebook();
-    this.loadPlugins();
-    this.loadLibraryItems();
-    this.loadWidgets();
-    this.setupEventListeners();
-    this.applyTheme(this.currentTheme);
-    this.updateCounts();
-    this.switchPage('designer');
-    this.renderHomePreview();
-    this.updateLibrarySidebar();
-    this.updateWidgetSidebar();
-  },
-  
-  renderHomePreview() {
-    const previewContent = document.getElementById('preview-content');
-    const previewDock = document.getElementById('preview-dock');
-    if (!previewContent) return;
-    
-    let html = `<div class="grid grid-cols-3 gap-x-4 gap-y-6">`;
-    
-    this.apps.forEach(app => {
-      html += `
-        <div class="flex flex-col items-center gap-2 group cursor-pointer" onclick="PWAManager.openApp('${app.id}')">
-          <div class="w-[60px] h-[60px] bg-${app.color} rounded-[14px] flex items-center justify-center text-white shadow-lg group-active:scale-95 transition-transform duration-200">
-            <span class="material-symbols-outlined text-[32px]">${app.icon}</span>
-          </div>
-          <span class="text-white text-[11px] font-medium">${app.name}</span>
-        </div>
-      `;
-    });
-    
-    html += '</div>';
-    previewContent.innerHTML = html;
-    
-    // Update Dock
-    if (previewDock) {
-      let dockHtml = '<div class="h-24 w-full bg-white/20 backdrop-blur-2xl rounded-[32px] border border-white/30 flex items-center justify-around px-4 shadow-xl">';
-      
-      this.apps.slice(0, 4).forEach(app => {
-        dockHtml += `
-          <div class="w-[56px] h-[56px] bg-white rounded-[13px] flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer" onclick="PWAManager.openApp('${app.id}')">
-            <span class="material-symbols-outlined text-${app.color === 'blue-500' ? 'blue-600' : app.color === 'amber-500' ? 'amber-600' : 'orange-600'} text-[28px]">${app.icon}</span>
-          </div>
-        `;
-      });
-      
-      dockHtml += '</div>';
-      previewDock.innerHTML = dockHtml;
-    }
-  },
-  
-  openApp(appId) {
-    const app = this.apps.find(a => a.id === appId);
-    if (!app) return;
-    
-    this.currentApp = appId;
-    this.renderAppContent(appId);
-  },
-  
-  renderAppContent(appId) {
-    const previewContent = document.getElementById('preview-content');
-    if (!previewContent) return;
-    
-    switch(appId) {
-      case 'chat':
-        previewContent.innerHTML = this.getChatPreview();
-        break;
-      case 'books':
-        previewContent.innerHTML = this.getBooksPreview();
-        break;
-      case 'settings':
-        previewContent.innerHTML = this.getSettingsPreview();
-        break;
-      default:
-        this.renderHomePreview();
-    }
-  },
-  
-  getChatPreview() {
-    return `
-      <div class="flex flex-col h-full">
-        <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
-          <button onclick="PWAManager.renderHomePreview()" class="text-white/80 hover:text-white">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-          </button>
-          <span class="text-white font-semibold">Chat</span>
-          <div class="w-5"></div>
-        </div>
-        <div class="flex-1 space-y-3 overflow-y-auto">
-          <div class="bg-white/20 backdrop-blur rounded-2xl rounded-bl-sm px-4 py-3 text-white max-w-[80%]">
-            <p class="text-sm">Hello! How can I help you today?</p>
-          </div>
-          <div class="bg-blue-500 rounded-2xl rounded-br-sm px-4 py-3 text-white max-w-[80%] ml-auto">
-            <p class="text-sm">I need help with my PWA design.</p>
-          </div>
-          <div class="bg-white/20 backdrop-blur rounded-2xl rounded-bl-sm px-4 py-3 text-white max-w-[80%]">
-            <p class="text-sm">Sure! What would you like to customize?</p>
-          </div>
-        </div>
-        <div class="mt-4 flex items-center gap-2">
-          <div class="flex-1 bg-white/20 rounded-full px-4 py-2">
-            <span class="text-white/60 text-sm">Type a message...</span>
-          </div>
-          <button class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white">
-            <span class="material-symbols-outlined text-[20px]">send</span>
-          </button>
-        </div>
-      </div>
-    `;
-  },
-  
-  getSettingsPreview() {
-    return `
-      <div class="flex flex-col h-full">
-        <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
-          <button onclick="PWAManager.renderHomePreview()" class="text-white/80 hover:text-white">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-          </button>
-          <span class="text-white font-semibold">Settings</span>
-          <div class="w-5"></div>
-        </div>
-        <div class="space-y-3 overflow-y-auto">
-          <div class="bg-white/20 backdrop-blur rounded-xl p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-white text-sm">Dark Mode</span>
-              <div class="w-10 h-6 bg-white/30 rounded-full relative">
-                <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
-              </div>
-            </div>
-          </div>
-          <div class="bg-white/20 backdrop-blur rounded-xl p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-white text-sm">Notifications</span>
-              <div class="w-10 h-6 bg-blue-500 rounded-full relative">
-                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
-              </div>
-            </div>
-          </div>
-          <div class="bg-white/20 backdrop-blur rounded-xl p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-white text-sm">Language</span>
-              <span class="text-white/60 text-sm">English</span>
-            </div>
-          </div>
-          <div class="bg-white/20 backdrop-blur rounded-xl p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-white text-sm">About</span>
-              <span class="material-symbols-outlined text-white/60 text-[18px]">chevron_right</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  },
-  
-  updateCounts() {
-    const lorebookCount = this.lorebook.filter(e => e.enabled !== false).length;
-    const pluginsCount = this.plugins.length;
-    
-    const sidebarLorebook = document.getElementById('sidebar-lorebook-count');
-    const sidebarPlugins = document.getElementById('sidebar-plugins-count');
-    const previewLorebook = document.getElementById('preview-lorebook-count');
-    const previewPlugins = document.getElementById('preview-plugins-count');
-    
-    if (sidebarLorebook) sidebarLorebook.textContent = lorebookCount;
-    if (sidebarPlugins) sidebarPlugins.textContent = pluginsCount;
-    if (previewLorebook) previewLorebook.textContent = lorebookCount;
-    if (previewPlugins) previewPlugins.textContent = pluginsCount;
-  },
-  
-  loadSettings() {
-    const saved = localStorage.getItem('pwa-settings');
-    if (saved) {
-      this.settings = { ...this.settings, ...JSON.parse(saved) };
-    }
-    const theme = localStorage.getItem('pwa-theme');
-    if (theme) {
-      this.currentTheme = theme;
-    }
-  },
-  
-  saveSettings() {
-    localStorage.setItem('pwa-settings', JSON.stringify(this.settings));
-    this.showToast('Settings saved');
-  },
-  
-  loadLorebook() {
-    const saved = localStorage.getItem('pwa-lorebook');
-    if (saved) {
-      this.lorebook = JSON.parse(saved);
-    }
-  },
-  
-  saveLorebook() {
-    localStorage.setItem('pwa-lorebook', JSON.stringify(this.lorebook));
-    this.updateCounts();
-    if (this.currentPage === 'designer') {
-      this.renderHomePreview();
-    }
-    this.showToast('Lorebook saved');
-  },
-  
-  loadPlugins() {
-    const saved = localStorage.getItem('pwa-plugins');
-    if (saved) {
-      this.plugins = JSON.parse(saved);
-    }
-  },
-  
-  savePlugins() {
-    localStorage.setItem('pwa-plugins', JSON.stringify(this.plugins));
-    this.updateCounts();
-  },
-  
-  loadLibraryItems() {
-    const saved = localStorage.getItem('pwa-library');
-    if (saved) {
-      this.libraryItems = JSON.parse(saved);
-    }
-  },
-  
-  saveLibraryItems() {
-    localStorage.setItem('pwa-library', JSON.stringify(this.libraryItems));
-    this.updateLibrarySidebar();
-  },
-  
-  setupEventListeners() {
-    document.querySelectorAll('.nav-page-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const page = btn.getAttribute('data-page');
-        this.switchPage(page);
-      });
-    });
-  },
-  
-switchPage(page) {
-    this.currentPage = page;
-    this.currentApp = null;
-    
-    document.querySelectorAll('.nav-page-btn').forEach(btn => {
-      btn.classList.remove('text-primary', 'bg-white', 'dark:bg-white/10', 'shadow-sm');
-      btn.classList.add('text-on-surface-variant', 'dark:text-white/60');
-      if (btn.getAttribute('data-page') === page) {
-        btn.classList.add('text-primary', 'bg-white', 'dark:bg-white/10', 'shadow-sm');
-        btn.classList.remove('text-on-surface-variant', 'dark:text-white/60');
-      }
-    });
-    
-    const rightSidebar = document.getElementById('right-sidebar');
-    const previewContainer = document.getElementById('preview-container');
-    const fullpageContent = document.getElementById('fullpage-content');
-    
-    if (page === 'lorebook' || page === 'plugins') {
-      if (previewContainer) previewContainer.classList.add('hidden');
-      if (fullpageContent) {
-        fullpageContent.classList.remove('hidden');
-        fullpageContent.innerHTML = page === 'lorebook' ? this.getLorebookFullPage() : this.getPluginsFullPage();
-      }
-      if (rightSidebar) rightSidebar.classList.add('hidden');
-    } else {
-      if (previewContainer) previewContainer.classList.remove('hidden');
-      if (fullpageContent) fullpageContent.classList.add('hidden');
-      if (rightSidebar) {
-        rightSidebar.classList.remove('hidden');
-        rightSidebar.innerHTML = this.getRightSidebarContent(page);
-      }
-      this.renderHomePreview();
-    }
-    
-    this.bindPageEvents(page);
-  },
-  
-  getRightSidebarContent(page) {
-    switch(page) {
-      case 'lorebook':
-        return this.getLorebookSidebar();
-      case 'plugins':
-        return this.getPluginsSidebar();
-      default:
-        return this.getDesignerSidebar();
-    }
-  },
-  
-  getBooksPreview() {
-    const enabledEntries = this.lorebook.filter(e => e.enabled !== false);
-    return `
-      <div class="flex flex-col h-full">
-        <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/20">
-          <button onclick="PWAManager.renderHomePreview()" class="text-white/80 hover:text-white">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-          </button>
-          <span class="text-white font-semibold">Books</span>
-          <div class="w-5"></div>
-        </div>
-        <p class="text-white/80 text-sm mb-4">世界書條目卡片展示</p>
-        <div class="flex-1 space-y-3 overflow-y-auto">
-          ${enabledEntries.map(entry => `
-            <div class="bg-white/90 rounded-xl p-3 shadow-lg">
-              <div class="flex items-start gap-2">
-                <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-white text-[16px]">bookmark</span>
-                </div>
-                <div class="flex-1 min-w-0">
-                  <p class="font-semibold text-gray-800 text-sm truncate">${entry.keyword || entry.key || '未命名'}</p>
-                  <p class="text-xs text-gray-600 line-clamp-2 mt-1">${entry.content || entry.text || ''}</p>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-          ${enabledEntries.length === 0 ? `
-            <div class="bg-white/20 rounded-xl p-4 text-center">
-              <p class="text-white/60 text-sm">尚無條目</p>
-            </div>
-          ` : ''}
-        </div>
-      </div>
-    `;
-  },
-  
-  getDesignerSidebar() {
-    return `
-      <div class="p-6 space-y-8">
-        <div class="p-4 bg-primary/5 dark:bg-primary/10 rounded-2xl border-[0.5px] border-primary/20">
-          <h3 class="font-semibold text-[15px] mb-3 flex items-center gap-2 dark:text-white">
-            <span class="material-symbols-outlined text-primary text-[20px]">dashboard</span>
-            Project Dashboard
-          </h3>
-          <div class="space-y-2 mb-4">
-            <div class="flex justify-between text-[13px]">
-              <span class="text-on-surface-variant dark:text-white/60">Active Apps</span>
-              <span class="font-bold dark:text-white">3</span>
-            </div>
-            <div class="flex justify-between text-[13px]">
-              <span class="text-on-surface-variant dark:text-white/60">Lorebook Entries</span>
-              <span class="font-bold dark:text-white">${this.lorebook.length}</span>
-            </div>
-            <div class="flex justify-between text-[13px]">
-              <span class="text-on-surface-variant dark:text-white/60">Plugins</span>
-              <span class="font-bold dark:text-white">${this.plugins.length}</span>
-            </div>
-          </div>
-          <button class="w-full py-2.5 bg-primary text-white rounded-xl font-semibold shadow-sm hover:opacity-90 transition-all" onclick="PWAManager.deployProject()">
-            Global Publish
-          </button>
-        </div>
+﻿import Router from './router.js';
+import { SettingsDB, initDB, GlobalForbiddenDB, ActivitySettingsDB } from './db.js';
+import { createElement, createIcon, createToast, createErrorModal } from './components.js';
+import LockScreen from './lockscreen.js';
+import { loadBirthdate, hasBirthdate, showAgeGate } from './core/age-gate.js';
+import { isHandheld } from './core/device.js';
+import HomeScreen from './homescreen.js';
+import { registerRoutes } from './apps/registry.js';
+import { MemorySystem, memorySettingsFrom } from './core/memory-system/index.js';
+import { initActivityAPI } from './activity-interceptor.js';
+import { ziweiLazyLoader } from './core/ziwei-lazy-loader.js';
+import { backupManager } from './core/backup-manager.js';
+import { initAssistiveTouch } from './core/assistive-touch.js';
+import { initMotion } from './core/motion.js';
+import { runPendingWipe } from './core/data-reset.js';
+import { initI18n } from './core/i18n.js';
 
-        <div>
-          <h2 class="font-semibold mb-4 dark:text-white">Home Screen Settings</h2>
-          <div class="space-y-6">
-            <div class="flex flex-col gap-3">
-              <label class="text-xs font-semibold text-on-surface-variant dark:text-white/40 uppercase tracking-wider">Background Style</label>
-              <div class="bg-surface-container dark:bg-white/5 p-3 rounded-xl flex items-center justify-between cursor-pointer hover:bg-surface-container-high dark:hover:bg-white/10 transition-colors">
-                <span class="dark:text-white/80">Gradients</span>
-                <span class="material-symbols-outlined text-on-surface-variant dark:text-white/40">chevron_right</span>
-              </div>
-            </div>
-            <div class="flex flex-col gap-3">
-              <label class="text-xs font-semibold text-on-surface-variant dark:text-white/40 uppercase tracking-wider">Project Name</label>
-              <input id="project-name" class="bg-surface-container dark:bg-white/10 dark:text-white border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary w-full" type="text" value="Personal Workspace">
-            </div>
-          </div>
-        </div>
+window.showError = function(errorInfo) {
+    const info = typeof errorInfo === 'string'
+        ? { message: errorInfo }
+        : errorInfo;
+    console.error('[App Error]', info);
+    createErrorModal({
+        title: info.title || '發生錯誤',
+        message: info.message || '未知錯誤',
+        details: info.details || '',
+        timestamp: info.timestamp || new Date().toISOString()
+    });
+};
 
-        <div>
-          <h2 class="font-semibold mb-4 dark:text-white">Branding</h2>
-          <div class="space-y-4">
-            <div class="flex items-center justify-between group cursor-pointer p-2 -mx-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg transition-all">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-[#60a5fa] shadow-inner"></div>
-                <div class="flex flex-col">
-                  <span class="font-medium dark:text-white/80">Primary Accent</span>
-                  <span class="text-[11px] text-on-surface-variant dark:text-white/40 font-mono">#60A5FA</span>
-                </div>
-              </div>
-              <span class="material-symbols-outlined text-on-surface-variant dark:text-white/40 group-hover:text-primary transition-colors">colorize</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  },
-  
-  getLorebookSidebar() {
-    return '';
-  },
-  
-  getLorebookFullPage() {
-    return `
-      <div class="p-8 max-w-4xl mx-auto">
-        <div class="mb-8">
-          <h2 class="text-3xl font-bold dark:text-white mb-2">Lorebook</h2>
-          <p class="text-on-surface-variant dark:text-white/60">世界書設定，定義 AI 角色的背景知識和世界觀。</p>
-        </div>
-        
-        <div class="grid grid-cols-2 gap-4 mb-6">
-          <button onclick="PWAManager.showImportLorebookModal()" class="py-4 bg-primary text-white rounded-2xl font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-lg">
-            <span class="material-symbols-outlined text-[24px]">upload_file</span>
-            從電腦導入世界書
-          </button>
-          
-          <button onclick="PWAManager.addLorebookEntry()" class="py-4 bg-surface-container dark:bg-white/10 text-on-surface dark:text-white rounded-2xl font-medium hover:bg-surface-container-high dark:hover:bg-white/20 transition-all flex items-center justify-center gap-2 border border-outline-variant dark:border-white/10">
-            <span class="material-symbols-outlined text-[24px]">add</span>
-            新增條目
-          </button>
-        </div>
-        
-        <div class="bg-surface-container-lowest dark:bg-white/5 rounded-2xl p-6 border border-outline-variant dark:border-white/10 mb-6">
-          <div class="flex justify-between items-center mb-4">
-            <h3 class="font-semibold dark:text-white">當前世界</h3>
-            <span class="text-sm text-on-surface-variant dark:text-white/60">${this.lorebook.length} 個條目</span>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-              <span class="material-symbols-outlined text-primary text-2xl">auto_stories</span>
-            </div>
-            <div>
-              <p class="font-semibold dark:text-white">已啟用條目: ${this.lorebook.filter(e => e.enabled !== false).length}</p>
-              <p class="text-sm text-on-surface-variant dark:text-white/60">這些條目將在對話中被自動注入</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="bg-surface-container-lowest dark:bg-white/5 rounded-2xl border border-outline-variant dark:border-white/10 overflow-hidden">
-          <div class="p-4 border-b border-outline-variant dark:border-white/10">
-            <h3 class="font-semibold dark:text-white">條目列表</h3>
-          </div>
-          
-          <div id="lorebook-entries-list">
-            ${this.lorebook.map((entry, index) => `
-              <div class="flex items-center justify-between p-4 border-b border-outline-variant dark:border-white/10 hover:bg-surface-container dark:hover:bg-white/5 transition-colors cursor-pointer group" onclick="PWAManager.editLorebookEntry(${index})">
-                <div class="flex-1">
-                  <div class="flex items-center gap-2 mb-1">
-                    <span class="font-semibold group-hover:text-primary transition-colors dark:text-white">${entry.keyword || entry.key || '未命名'}</span>
-                    <span class="bg-secondary-container px-2 py-0.5 rounded-full text-xs text-on-secondary-container">#${index + 1}</span>
-                    ${entry.enabled === false ? '<span class="bg-error-container/50 px-2 py-0.5 rounded-full text-xs text-error">已停用</span>' : ''}
-                  </div>
-                  <p class="text-sm text-on-surface-variant dark:text-white/60 line-clamp-1">${entry.content || entry.text || '無內容'}</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button onclick="event.stopPropagation(); PWAManager.toggleLorebookEntry(${index})" class="p-2 rounded-lg hover:bg-surface-container-high dark:hover:bg-white/10 text-on-surface-variant dark:text-white/60">
-                    <span class="material-symbols-outlined text-[20px]">${entry.enabled !== false ? 'visibility' : 'visibility_off'}</span>
-                  </button>
-                  <button onclick="event.stopPropagation(); PWAManager.removeLorebookEntry(${index})" class="p-2 rounded-lg hover:bg-error/10 text-error">
-                    <span class="material-symbols-outlined text-[20px]">delete</span>
-                  </button>
-                  <span class="material-symbols-outlined text-on-surface-variant dark:text-white/40">chevron_right</span>
-                </div>
-              </div>
-            `).join('')}
-            ${this.lorebook.length === 0 ? `
-              <div class="p-12 text-center">
-                <span class="material-symbols-outlined text-6xl text-on-surface-variant dark:text-white/30 mb-4">menu_book</span>
-                <p class="text-on-surface-variant dark:text-white/60 mb-4">尚無條目</p>
-                <p class="text-sm text-on-surface-variant dark:text-white/40">請從電腦導入或新增條目</p>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-        
-        ${this.lorebook.length > 0 ? `
-          <div class="mt-6 flex gap-4">
-            <button onclick="PWAManager.exportLorebook()" class="flex-1 py-3 bg-surface-container dark:bg-white/10 text-on-surface dark:text-white rounded-xl font-medium flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined">download</span>
-              匯出世界書
-            </button>
-          </div>
-        ` : ''}
-        
-        <div class="mt-8 bg-secondary-container/30 dark:bg-white/5 rounded-2xl p-4 flex gap-4 items-center">
-          <div class="w-12 h-12 rounded-full bg-surface-container-lowest dark:bg-white/10 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-primary">help_outline</span>
-          </div>
-          <div>
-            <h4 class="font-semibold dark:text-white mb-1">需要幫助？</h4>
-            <p class="text-sm text-on-surface-variant dark:text-white/60">世界書條目會根據關鍵字自動注入到對話上下文中，幫助 AI 更好地理解角色和世界觀。</p>
-          </div>
-        </div>
-      </div>
-    `;
-  },
-  
-  getPluginsSidebar() {
-    return '';
-  },
-  
-  getPluginsFullPage() {
-    const frontendPlugins = this.plugins.filter(p => p.target === 'frontend');
-    const memoryPlugins = this.plugins.filter(p => p.target === 'memory');
-    const otherPlugins = this.plugins.filter(p => p.target === 'other' || !p.target);
-    
-    return `
-      <div class="p-8 max-w-4xl mx-auto">
-        <div class="mb-8">
-          <h2 class="text-3xl font-bold dark:text-white mb-2">Plugins</h2>
-          <p class="text-on-surface-variant dark:text-white/60">管理外掛，選擇安裝位置和用途。</p>
-        </div>
-        
-        <button onclick="PWAManager.showInstallPluginModal()" class="w-full py-4 bg-primary text-white rounded-2xl font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-lg mb-8">
-          <span class="material-symbols-outlined text-[24px]">add_circle</span>
-          安裝新外掛
-        </button>
-        
-        <div class="grid grid-cols-3 gap-4 mb-8">
-          <div class="bg-blue-500/10 dark:bg-blue-500/20 rounded-2xl p-6 text-center border border-blue-500/20">
-            <span class="material-symbols-outlined text-4xl text-blue-500 mb-2">apps</span>
-            <p class="text-2xl font-bold dark:text-white">${frontendPlugins.length}</p>
-            <p class="text-sm text-on-surface-variant dark:text-white/60">前端應用程式</p>
-          </div>
-          <div class="bg-purple-500/10 dark:bg-purple-500/20 rounded-2xl p-6 text-center border border-purple-500/20">
-            <span class="material-symbols-outlined text-4xl text-purple-500 mb-2">psychology</span>
-            <p class="text-2xl font-bold dark:text-white">${memoryPlugins.length}</p>
-            <p class="text-sm text-on-surface-variant dark:text-white/60">後端記憶系統</p>
-          </div>
-          <div class="bg-emerald-500/10 dark:bg-emerald-500/20 rounded-2xl p-6 text-center border border-emerald-500/20">
-            <span class="material-symbols-outlined text-4xl text-emerald-500 mb-2">extension</span>
-            <p class="text-2xl font-bold dark:text-white">${otherPlugins.length}</p>
-            <p class="text-sm text-on-surface-variant dark:text-white/60">其他系統</p>
-          </div>
-        </div>
-        
-        <div class="space-y-6">
-          <div class="bg-surface-container-lowest dark:bg-white/5 rounded-2xl border border-outline-variant dark:border-white/10 overflow-hidden">
-            <div class="p-4 border-b border-outline-variant dark:border-white/10 flex items-center gap-2">
-              <span class="material-symbols-outlined text-blue-500">apps</span>
-              <h3 class="font-semibold dark:text-white">前端應用程式</h3>
-              <span class="text-sm text-on-surface-variant dark:text-white/60">作為 PWA 應用程式的一部分</span>
-            </div>
-            <div class="divide-y divide-outline-variant dark:divide-white/10">
-              ${frontendPlugins.map(plugin => `
-                <div class="p-4 flex items-center justify-between hover:bg-surface-container dark:hover:bg-white/5 transition-colors">
-                  <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                      <span class="material-symbols-outlined text-blue-500 text-2xl">${plugin.icon || 'apps'}</span>
-                    </div>
-                    <div>
-                      <p class="font-semibold dark:text-white">${plugin.name}</p>
-                      <p class="text-sm text-on-surface-variant dark:text-white/60">${plugin.version || 'v1.0.0'}</p>
-                    </div>
-                  </div>
-                  <div class="ios-toggle ${plugin.enabled ? 'active' : ''}" onclick="PWAManager.togglePlugin(${this.plugins.indexOf(plugin)})"></div>
-                </div>
-              `).join('')}
-              ${frontendPlugins.length === 0 ? '<p class="p-8 text-center text-on-surface-variant dark:text-white/40">尚無前端外掛</p>' : ''}
-            </div>
-          </div>
-          
-          <div class="bg-surface-container-lowest dark:bg-white/5 rounded-2xl border border-outline-variant dark:border-white/10 overflow-hidden">
-            <div class="p-4 border-b border-outline-variant dark:border-white/10 flex items-center gap-2">
-              <span class="material-symbols-outlined text-purple-500">psychology</span>
-              <h3 class="font-semibold dark:text-white">後端記憶系統</h3>
-              <span class="text-sm text-on-surface-variant dark:text-white/60">用於 AI 記憶和上下文管理</span>
-            </div>
-            <div class="divide-y divide-outline-variant dark:divide-white/10">
-              ${memoryPlugins.map(plugin => `
-                <div class="p-4 flex items-center justify-between hover:bg-surface-container dark:hover:bg-white/5 transition-colors">
-                  <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
-                      <span class="material-symbols-outlined text-purple-500 text-2xl">${plugin.icon || 'psychology'}</span>
-                    </div>
-                    <div>
-                      <p class="font-semibold dark:text-white">${plugin.name}</p>
-                      <p class="text-sm text-on-surface-variant dark:text-white/60">${plugin.version || 'v1.0.0'}</p>
-                    </div>
-                  </div>
-                  <div class="ios-toggle ${plugin.enabled ? 'active' : ''}" onclick="PWAManager.togglePlugin(${this.plugins.indexOf(plugin)})"></div>
-                </div>
-              `).join('')}
-              ${memoryPlugins.length === 0 ? '<p class="p-8 text-center text-on-surface-variant dark:text-white/40">尚無記憶系統外掛</p>' : ''}
-            </div>
-          </div>
-          
-          <div class="bg-surface-container-lowest dark:bg-white/5 rounded-2xl border border-outline-variant dark:border-white/10 overflow-hidden">
-            <div class="p-4 border-b border-outline-variant dark:border-white/10 flex items-center gap-2">
-              <span class="material-symbols-outlined text-emerald-500">extension</span>
-              <h3 class="font-semibold dark:text-white">其他系統</h3>
-              <span class="text-sm text-on-surface-variant dark:text-white/60">其他用途或自訂整合</span>
-            </div>
-            <div class="divide-y divide-outline-variant dark:divide-white/10">
-              ${otherPlugins.map(plugin => `
-                <div class="p-4 flex items-center justify-between hover:bg-surface-container dark:hover:bg-white/5 transition-colors">
-                  <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                      <span class="material-symbols-outlined text-emerald-500 text-2xl">${plugin.icon || 'extension'}</span>
-                    </div>
-                    <div>
-                      <p class="font-semibold dark:text-white">${plugin.name}</p>
-                      <p class="text-sm text-on-surface-variant dark:text-white/60">${plugin.version || 'v1.0.0'}</p>
-                    </div>
-                  </div>
-                  <div class="ios-toggle ${plugin.enabled ? 'active' : ''}" onclick="PWAManager.togglePlugin(${this.plugins.indexOf(plugin)})"></div>
-                </div>
-              `).join('')}
-              ${otherPlugins.length === 0 ? '<p class="p-8 text-center text-on-surface-variant dark:text-white/40">尚無其他系統外掛</p>' : ''}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  },
-  
-  bindPageEvents(page) {
-    setTimeout(() => {
-      if (page === 'lorebook') {
-        document.querySelectorAll('[data-entry-key]').forEach(input => {
-          input.addEventListener('change', (e) => {
-            const index = parseInt(e.target.getAttribute('data-entry-key'));
-            if (this.lorebook[index]) {
-              this.lorebook[index].keyword = e.target.value;
-              this.lorebook[index].key = e.target.value;
-              this.saveLorebook();
+// 全局錯誤處理
+window.addEventListener('error', (event) => {
+    // 版面連鎖變動時瀏覽器會丟出這個無害的通知（沒有 error 物件，Safari 也會）：不是程式錯誤，不跳錯誤視窗
+    if (/^ResizeObserver loop/.test(event.message || '')) return;
+    console.error('[全局錯誤]', event.error);
+    window.showError({
+        message: event.error?.message || '未知錯誤',
+        title: '應用程式錯誤',
+        details: event.error?.stack || JSON.stringify(event.error)
+    });
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+    console.error('[未處理的 Promise 拒絕]', event.reason);
+    // 背景的離線快取更新失敗（網路不穩）使用者不需要處理，下次會自動再試，不跳錯誤視窗
+    if (/ServiceWorker|service worker/i.test(String(event.reason?.message || event.reason))) { event.preventDefault(); return; }
+    window.showError({
+        message: event.reason?.message || String(event.reason),
+        title: '異步操作錯誤',
+        details: event.reason?.stack || ''
+    });
+});
+
+function isMobileDevice() {
+    return isHandheld({ ua: navigator.userAgent, width: window.innerWidth, coarse: !!window.matchMedia?.('(pointer: coarse)').matches });
+}
+
+const App = {
+    currentPage: null,
+    currentPageCleanup: null,
+    isMobile: false,
+    phoneFrame: null,
+    appContainer: null,
+    isLocked: true,
+    lockScreenEl: null,
+    homeScreenEl: null,
+
+    async init() {
+        try {
+            // 檢測 Safari PWA
+            const isSafariPWA = window.navigator.standalone === true;
+            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+            console.log('[App] 環境檢測:', {
+                isSafariPWA,
+                isSafari,
+                userAgent: navigator.userAgent,
+                timestamp: new Date().toISOString()
+            });
+
+            // 如果是 Safari PWA，添加特殊處理
+            if (isSafariPWA) {
+                console.log('[App] Safari PWA 模式，啟用兼容性處理');
             }
-          });
-        });
-      }
-    }, 100);
-  },
-  
-  updatePreview(page) {
-    const previewContent = document.getElementById('preview-content');
-    if (!previewContent) return;
-    
-    switch(page) {
-      case 'lorebook':
-        previewContent.innerHTML = this.getLorebookPreview();
-        break;
-      case 'plugins':
-        previewContent.innerHTML = this.getPluginsPreview();
-        break;
-      default:
-        previewContent.innerHTML = this.getHomePreview();
-    }
-  },
-  
-  getHomePreview() {
-    return `
-      <div class="grid grid-cols-2 gap-4 mb-8">
-        <div class="aspect-square bg-white/20 backdrop-blur-xl rounded-[28px] p-4 flex flex-col justify-between border border-white/30 text-white shadow-lg">
-          <span class="material-symbols-outlined text-[32px]">trending_up</span>
-          <div>
-            <p class="text-[12px] opacity-80">Total Users</p>
-            <p class="text-[20px] font-bold">12.4k</p>
-          </div>
-        </div>
-        <div class="aspect-square bg-white/20 backdrop-blur-xl rounded-[28px] p-4 flex flex-col justify-between border border-white/30 text-white shadow-lg">
-          <span class="material-symbols-outlined text-[32px]">cloud_done</span>
-          <div>
-            <p class="text-[12px] opacity-80">Status</p>
-            <p class="text-[20px] font-bold">Active</p>
-          </div>
-        </div>
-      </div>
-      <div class="grid grid-cols-4 gap-x-4 gap-y-6">
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-[60px] h-[60px] bg-blue-500 rounded-[14px] flex items-center justify-center text-white shadow-lg">
-            <span class="material-symbols-outlined text-[32px]">chat</span>
-          </div>
-          <span class="text-white text-[11px] font-medium">Messages</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-[60px] h-[60px] bg-emerald-500 rounded-[14px] flex items-center justify-center text-white shadow-lg">
-            <span class="material-symbols-outlined text-[32px]">grid_view</span>
-          </div>
-          <span class="text-white text-[11px] font-medium">Components</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-[60px] h-[60px] bg-orange-500 rounded-[14px] flex items-center justify-center text-white shadow-lg">
-            <span class="material-symbols-outlined text-[32px]">settings</span>
-          </div>
-          <span class="text-white text-[11px] font-medium">Settings</span>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-[60px] h-[60px] bg-purple-500 rounded-[14px] flex items-center justify-center text-white shadow-lg">
-            <span class="material-symbols-outlined text-[32px]">extension</span>
-          </div>
-          <span class="text-white text-[11px] font-medium">Plugins</span>
-        </div>
-      </div>
-    `;
-  },
-  
-  getLorebookPreview() {
-    return `
-      <div class="p-2">
-        <div class="bg-white/20 backdrop-blur-xl rounded-2xl p-4 mb-4">
-          <h3 class="text-white font-semibold mb-2">世界書預覽</h3>
-          <p class="text-white/80 text-sm">共 ${this.lorebook.length} 個條目</p>
-        </div>
-        <div class="space-y-2 max-h-[300px] overflow-y-auto">
-          ${this.lorebook.slice(0, 5).map(entry => `
-            <div class="bg-white/20 backdrop-blur rounded-xl p-3">
-              <p class="text-white font-medium text-sm">${entry.keyword || entry.key || '未命名'}</p>
-              <p class="text-white/60 text-xs truncate">${entry.content || entry.text || ''}</p>
-            </div>
-          `).join('')}
-          ${this.lorebook.length === 0 ? '<p class="text-center text-white/60 py-8 text-sm">尚無條目</p>' : ''}
-        </div>
-      </div>
-    `;
-  },
-  
-  getPluginsPreview() {
-    const frontendCount = this.plugins.filter(p => p.target === 'frontend').length;
-    const memoryCount = this.plugins.filter(p => p.target === 'memory').length;
-    const otherCount = this.plugins.filter(p => p.target === 'other' || !p.target).length;
-    
-    return `
-      <div class="p-2">
-        <div class="grid grid-cols-3 gap-2 mb-4">
-          <div class="bg-blue-500/30 backdrop-blur rounded-xl p-3 text-center">
-            <p class="text-white text-xl font-bold">${frontendCount}</p>
-            <p class="text-white/80 text-xs">前端</p>
-          </div>
-          <div class="bg-purple-500/30 backdrop-blur rounded-xl p-3 text-center">
-            <p class="text-white text-xl font-bold">${memoryCount}</p>
-            <p class="text-white/80 text-xs">記憶</p>
-          </div>
-          <div class="bg-emerald-500/30 backdrop-blur rounded-xl p-3 text-center">
-            <p class="text-white text-xl font-bold">${otherCount}</p>
-            <p class="text-white/80 text-xs">其他</p>
-          </div>
-        </div>
-        <div class="bg-white/20 backdrop-blur rounded-xl p-3">
-          <p class="text-white text-sm">已啟用: ${this.plugins.filter(p => p.enabled).length} / ${this.plugins.length}</p>
-        </div>
-      </div>
-    `;
-  },
-  
-  showImportLorebookModal() {
-    this.showModal(`
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold dark:text-white">導入世界書</h2>
-          <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        
-        <div class="border-2 border-dashed border-outline-variant dark:border-white/20 rounded-xl p-8 text-center mb-4 cursor-pointer hover:bg-surface-container dark:hover:bg-white/5 transition-colors" onclick="document.getElementById('lorebook-file-input').click()">
-          <span class="material-symbols-outlined text-4xl text-primary mb-2">upload_file</span>
-          <p class="font-medium dark:text-white">點擊選擇檔案</p>
-          <p class="text-sm text-on-surface-variant dark:text-white/60">支援 JSON、TXT 格式</p>
-          <input type="file" id="lorebook-file-input" class="hidden" accept=".json,.txt" onchange="PWAManager.handleLorebookFile(this)">
-        </div>
-        
-        <div class="bg-surface-container dark:bg-white/5 rounded-xl p-4">
-          <h4 class="font-semibold mb-2 dark:text-white">支援格式：</h4>
-          <ul class="text-sm text-on-surface-variant dark:text-white/60 space-y-1">
-            <li>• JSON 陣列格式：[{"keyword": "...", "content": "..."}]</li>
-            <li>• JSON 物件格式：{"entries": [...]}</li>
-            <li>• SillyTavern 格式</li>
-            <li>• TXT 每行一個條目</li>
-          </ul>
-        </div>
-      </div>
-    `);
-  },
-  
-  handleLorebookFile(input) {
-    const file = input.files[0];
-    if (!file) return;
-    
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        let data;
-        const content = e.target.result;
-        
-        if (file.name.endsWith('.json')) {
-          const parsed = JSON.parse(content);
-          if (Array.isArray(parsed)) {
-            data = parsed;
-          } else if (parsed.entries && Array.isArray(parsed.entries)) {
-            data = parsed.entries;
-          } else if (parsed.data && Array.isArray(parsed.data)) {
-            data = parsed.data;
-          } else {
-            data = [parsed];
-          }
-        } else {
-          const lines = content.split('\n').filter(l => l.trim());
-          data = lines.map(line => ({
-            keyword: line.substring(0, 30),
-            content: line,
-            enabled: true
-          }));
-        }
-        
-        data = data.map(entry => ({
-          keyword: entry.keyword || entry.key || entry.keys || entry.name || '',
-          content: entry.content || entry.text || entry.value || entry.comment || '',
-          enabled: entry.enabled !== false && entry.disable !== true,
-          key: entry.keyword || entry.key || entry.keys || entry.name || ''
-        }));
-        
-        this.lorebook = [...this.lorebook, ...data];
-        this.saveLorebook();
-        this.closeModal();
-        this.switchPage('lorebook');
-        this.showToast(`已導入 ${data.length} 個條目`);
-      } catch (err) {
-        console.error(err);
-        this.showToast('檔案格式錯誤');
-      }
-    };
-    reader.readAsText(file);
-  },
-  
-  addLorebookEntry() {
-    this.lorebook.push({
-      keyword: '',
-      content: '',
-      enabled: true
-    });
-    this.saveLorebook();
-    this.switchPage('lorebook');
-  },
-  
-  editLorebookEntry(index) {
-    const entry = this.lorebook[index];
-    this.showModal(`
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold dark:text-white">編輯條目</h2>
-          <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-2">關鍵字</label>
-            <input type="text" id="edit-keyword" value="${entry.keyword || entry.key || ''}"
-              class="w-full px-4 py-3 bg-surface-container dark:bg-white/5 rounded-xl border-none dark:text-white">
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-2">內容</label>
-            <textarea id="edit-content" rows="6"
-              class="w-full px-4 py-3 bg-surface-container dark:bg-white/5 rounded-xl border-none dark:text-white resize-none">${entry.content || entry.text || ''}</textarea>
-          </div>
-          
-          <div class="flex items-center justify-between">
-            <span class="dark:text-white">啟用此條目</span>
-            <div class="ios-toggle ${entry.enabled !== false ? 'active' : ''}" id="edit-enabled"></div>
-          </div>
-        </div>
-        
-        <div class="flex gap-3 mt-6">
-          <button onclick="PWAManager.closeModal()" class="flex-1 py-3 bg-surface-container dark:bg-white/10 rounded-xl font-medium dark:text-white">
-            取消
-          </button>
-          <button onclick="PWAManager.saveLorebookEdit(${index})" class="flex-1 py-3 bg-primary text-white rounded-xl font-semibold">
-            儲存
-          </button>
-        </div>
-      </div>
-    `);
-    
-    setTimeout(() => {
-      const toggle = document.getElementById('edit-enabled');
-      if (toggle) {
-        toggle.addEventListener('click', () => toggle.classList.toggle('active'));
-      }
-    }, 100);
-  },
-  
-  saveLorebookEdit(index) {
-    const keyword = document.getElementById('edit-keyword')?.value;
-    const content = document.getElementById('edit-content')?.value;
-    const enabled = document.getElementById('edit-enabled')?.classList.contains('active');
-    
-    this.lorebook[index] = {
-      keyword: keyword,
-      key: keyword,
-      content: content,
-      enabled: enabled
-    };
-    
-    this.saveLorebook();
-    this.closeModal();
-    this.switchPage('lorebook');
-  },
-  
-  toggleLorebookEntry(index) {
-    this.lorebook[index].enabled = !this.lorebook[index].enabled;
-    this.saveLorebook();
-    this.switchPage('lorebook');
-  },
-  
-  removeLorebookEntry(index) {
-    this.lorebook.splice(index, 1);
-    this.saveLorebook();
-    this.switchPage('lorebook');
-    this.showToast('已刪除條目');
-  },
-  
-  exportLorebook() {
-    const data = JSON.stringify(this.lorebook, null, 2);
-    const blob = new Blob([data], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'lorebook-export.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    this.showToast('已匯出世界書');
-  },
-  
-  showAddAppModal() {
-    this.showModal(`
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold dark:text-white">新增應用程式</h2>
-          <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        
-        <div class="space-y-6">
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-2">應用程式名稱</label>
-            <input type="text" id="new-app-name" placeholder="輸入名稱"
-              class="w-full px-4 py-3 bg-surface-container dark:bg-white/5 rounded-xl border-none dark:text-white focus:ring-2 focus:ring-primary">
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-3">選擇圖示</label>
-            <div class="grid grid-cols-6 gap-2 max-h-[200px] overflow-y-auto p-2 bg-surface-container dark:bg-white/5 rounded-xl" id="icon-picker">
-              ${this.getIconGrid()}
-            </div>
-            <input type="hidden" id="new-app-icon" value="star">
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-3">選擇顏色</label>
-            <div class="flex flex-wrap gap-2" id="color-picker">
-              ${this.getColorGrid()}
-            </div>
-            <input type="hidden" id="new-app-color" value="blue-500">
-          </div>
-          
-          <div class="bg-surface-container dark:bg-white/5 rounded-xl p-4">
-            <h4 class="text-sm font-medium text-on-surface-variant dark:text-white/60 mb-3">預覽</h4>
-            <div class="flex items-center justify-center">
-              <div class="flex flex-col items-center gap-2">
-                <div id="app-preview-icon" class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg">
-                  <span class="material-symbols-outlined text-white text-2xl">star</span>
-                </div>
-                <span id="app-preview-name" class="text-on-surface dark:text-white text-sm font-medium">新應用</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="flex gap-3 mt-6">
-          <button onclick="PWAManager.closeModal()" class="flex-1 py-3 bg-surface-container dark:bg-white/10 rounded-xl font-medium dark:text-white">
-            取消
-          </button>
-          <button onclick="PWAManager.createApp()" class="flex-1 py-3 bg-primary text-white rounded-xl font-semibold">
-            建立
-          </button>
-        </div>
-      </div>
-    `);
-    
-    this.bindIconPicker();
-    this.bindColorPicker();
-    this.bindAppNameInput();
-  },
-  
-  getIconGrid() {
-    const icons = [
-      'star', 'favorite', 'home', 'person', 'group', 'settings',
-      'chat', 'call', 'mail', 'calendar_today', 'schedule', 'alarm',
-      'photo_camera', 'image', 'video_library', 'music_note', 'headphones', 'mic',
-      'search', 'explore', 'map', 'location_on', 'flight', 'directions_car',
-      'shopping_bag', 'local_mall', 'restaurant', 'local_cafe', 'local_bar', 'local_pizza',
-      'book', 'menu_book', 'description', 'article', 'newspaper', 'school',
-      'work', 'business', 'store', 'account_balance', 'gavel', 'analytics',
-      'bar_chart', 'pie_chart', 'timeline', 'trending_up', 'savings', 'payments',
-      'credit_card', 'account_balance_wallet', 'attach_money', 'receipt', 'inventory', 'inventory_2',
-      'apps', 'extension', 'widgets', 'dashboard', 'view_carousel', 'grid_view',
-      'notifications', 'notifications_active', 'campaign', 'badge', 'verified', 'workspace_premium',
-      'lock', 'security', 'shield', 'vpn_key', 'fingerprint', 'admin_panel_settings',
-      'cloud', 'cloud_upload', 'cloud_download', 'storage', 'backup', 'sync',
-      'code', 'terminal', 'data_object', 'integration_instructions', 'api', 'developer_mode',
-      'sports_esports', 'sports_soccer', 'sports_basketball', 'sports_tennis', 'fitness_center', 'pool',
-      'palette', 'brush', 'draw', 'color_lens', 'light_mode', 'dark_mode',
-      'smart_toy', 'psychology', 'auto_awesome', 'auto_fix', 'auto_awesome', 'bolt',
-      'gamepad', 'sports_esports', 'casino', 'celebration', 'emoji_events', 'military_tech'
-    ];
-    
-    return icons.map(icon => `
-      <button type="button" onclick="PWAManager.selectIcon('${icon}')" 
-        class="icon-btn w-10 h-10 rounded-lg flex items-center justify-center hover:bg-primary/20 transition-colors ${icon === 'star' ? 'bg-primary/20 ring-2 ring-primary' : ''}"
-        data-icon="${icon}">
-        <span class="material-symbols-outlined text-on-surface-variant dark:text-white/60">${icon}</span>
-      </button>
-    `).join('');
-  },
-  
-  getColorGrid() {
-    const colors = [
-      { name: 'blue-500', bg: '#3b82f6' },
-      { name: 'red-500', bg: '#ef4444' },
-      { name: 'green-500', bg: '#22c55e' },
-      { name: 'amber-500', bg: '#f59e0b' },
-      { name: 'purple-500', bg: '#a855f7' },
-      { name: 'pink-500', bg: '#ec4899' },
-      { name: 'indigo-500', bg: '#6366f1' },
-      { name: 'teal-500', bg: '#14b8a6' },
-      { name: 'cyan-500', bg: '#06b6d4' },
-      { name: 'orange-500', bg: '#f97316' },
-      { name: 'emerald-500', bg: '#10b981' },
-      { name: 'violet-500', bg: '#8b5cf6' }
-    ];
-    
-    return colors.map(c => `
-      <button type="button" onclick="PWAManager.selectColor('${c.name}')"
-        class="color-btn w-10 h-10 rounded-full ring-2 ${c.name === 'blue-500' ? 'ring-primary ring-offset-2' : 'ring-transparent'} transition-all hover:scale-110"
-        style="background-color: ${c.bg}"
-        data-color="${c.name}">
-      </button>
-    `).join('');
-  },
-  
-  bindIconPicker() {
-    document.querySelectorAll('.icon-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.icon-btn').forEach(b => {
-          b.classList.remove('bg-primary/20', 'ring-2', 'ring-primary');
-        });
-        btn.classList.add('bg-primary/20', 'ring-2', 'ring-primary');
-      });
-    });
-  },
-  
-  bindColorPicker() {
-    document.querySelectorAll('.color-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.color-btn').forEach(b => {
-          b.classList.remove('ring-primary', 'ring-offset-2');
-          b.classList.add('ring-transparent');
-        });
-        btn.classList.remove('ring-transparent');
-        btn.classList.add('ring-primary', 'ring-offset-2');
-      });
-    });
-  },
-  
-  bindAppNameInput() {
-    const nameInput = document.getElementById('new-app-name');
-    if (nameInput) {
-      nameInput.addEventListener('input', (e) => {
-        const previewName = document.getElementById('app-preview-name');
-        if (previewName) {
-          previewName.textContent = e.target.value || '新應用';
-        }
-      });
-    }
-  },
-  
-  selectIcon(icon) {
-    document.getElementById('new-app-icon').value = icon;
-    const previewIcon = document.getElementById('app-preview-icon');
-    if (previewIcon) {
-      previewIcon.querySelector('.material-symbols-outlined').textContent = icon;
-    }
-  },
-  
-  selectColor(color) {
-    document.getElementById('new-app-color').value = color;
-    const previewIcon = document.getElementById('app-preview-icon');
-    if (previewIcon) {
-      previewIcon.className = `w-14 h-14 bg-${color} rounded-xl flex items-center justify-center shadow-lg`;
-    }
-  },
-  
-  createApp() {
-    const name = document.getElementById('new-app-name')?.value?.trim();
-    const icon = document.getElementById('new-app-icon')?.value || 'star';
-    const color = document.getElementById('new-app-color')?.value || 'blue-500';
-    
-    if (!name) {
-      this.showToast('請輸入應用程式名稱');
-      return;
-    }
-    
-    const id = 'app-' + Date.now();
-    
-    this.apps.push({
-      id: id,
-      name: name,
-      icon: icon,
-      color: color,
-      page: id
-    });
-    
-    this.closeModal();
-    this.updateSidebar();
-    this.renderHomePreview();
-    this.showToast(`已建立: ${name}`);
-  },
-  
-  updateSidebar() {
-    const sidebarApps = document.getElementById('sidebar-project-apps');
-    if (!sidebarApps) return;
-    
-    let html = '';
-    this.apps.forEach(app => {
-      html += `
-        <div class="flex items-center gap-3 p-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg cursor-pointer transition-all" onclick="PWAManager.openApp('${app.id}')">
-          <div class="w-8 h-8 rounded-lg bg-${app.color} flex items-center justify-center text-white">
-            <span class="material-symbols-outlined text-[18px]">${app.icon}</span>
-          </div>
-          <span class="text-sm flex-1 dark:text-white/90">${app.name}</span>
-          <span class="material-symbols-outlined text-on-surface-variant dark:text-white/40 text-[16px]">more_vert</span>
-        </div>
-      `;
-    });
-    
-    sidebarApps.innerHTML = html;
-  },
-  
-  showLibraryModal() {
-    if (typeof SxiphoneLibrary !== 'undefined') {
-      this.showModal(SxiphoneLibrary.renderLibraryModal());
-    } else {
-      this.showModal(`
-        <div class="p-6">
-          <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold dark:text-white">Library 功能模組</h2>
-            <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-              <span class="material-symbols-outlined">close</span>
-            </button>
-          </div>
-          
-          <p class="text-sm text-on-surface-variant dark:text-white/60 mb-6">從 sxiphone00 專案整合的功能模組，包含 50+ 個仿 iOS 介面應用程式。</p>
-          
-          <div class="bg-amber-500/10 dark:bg-amber-500/20 rounded-xl p-4 mb-6 border border-amber-500/20">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="material-symbols-outlined text-amber-500">info</span>
-              <h4 class="font-semibold dark:text-white">sxiphone00 功能庫</h4>
-            </div>
-            <p class="text-sm text-on-surface-variant dark:text-white/60">此 Library 整合自 GitHub 專案 Siixii00/sxiphone00，提供完整的仿 iOS 介面功能模組。</p>
-            <a href="https://github.com/Siixii00/sxiphone00" target="_blank" class="text-primary text-sm hover:underline mt-2 block">查看原始專案 →</a>
-          </div>
-          
-          <div class="space-y-3 max-h-[400px] overflow-y-auto">
-            ${this.availableFeatures.map(feature => {
-              const isAdded = this.libraryItems.some(item => item.id === feature.id);
-              return `
-                <div class="bg-surface-container dark:bg-white/5 rounded-xl p-4 border border-outline-variant dark:border-white/10 ${isAdded ? 'ring-2 ring-primary' : ''}">
-                  <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-${feature.color} flex items-center justify-center shrink-0">
-                      <span class="material-symbols-outlined text-white text-xl">${feature.icon}</span>
-                    </div>
-                    <div class="flex-1">
-                      <div class="flex items-center justify-between mb-1">
-                        <h3 class="font-semibold dark:text-white">${feature.name}</h3>
-                        <span class="text-xs text-on-surface-variant dark:text-white/60">${feature.category}</span>
-                      </div>
-                      <p class="text-sm text-on-surface-variant dark:text-white/60">${feature.description}</p>
-                    </div>
-                  </div>
-                  <div class="mt-3 flex justify-end">
-                    ${isAdded ? `
-                      <button onclick="PWAManager.removeLibraryItem('${feature.id}')" class="px-4 py-2 bg-error/10 text-error rounded-lg font-medium text-sm flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[18px]">remove</span>
-                        已加入
-                      </button>
-                    ` : `
-                      <button onclick="PWAManager.addLibraryItem('${feature.id}')" class="px-4 py-2 bg-primary text-white rounded-lg font-medium text-sm flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[18px]">add</span>
-                        加入
-                      </button>
-                    `}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-          
-          <div class="mt-6 p-4 bg-surface-container dark:bg-white/5 rounded-xl">
-            <h4 class="font-semibold dark:text-white mb-2">已加入的功能 (${this.libraryItems.length})</h4>
-            <p class="text-sm text-on-surface-variant dark:text-white/60">匯出 PWA 時會包含這些功能的代碼。</p>
-          </div>
-        </div>
-      `);
-    }
-  },
-  
-  addLibraryItem(featureId) {
-    const feature = this.availableFeatures.find(f => f.id === featureId);
-    if (!feature) return;
-    
-    if (!this.libraryItems.some(item => item.id === featureId)) {
-      this.libraryItems.push({
-        id: feature.id,
-        name: feature.name,
-        icon: feature.icon,
-        color: feature.color,
-        enabled: true,
-        order: this.libraryItems.length
-      });
-      this.saveLibraryItems();
-      this.showLibraryModal();
-      this.showToast(`已加入: ${feature.name}`);
-    }
-  },
-  
-  removeLibraryItem(featureId) {
-    this.libraryItems = this.libraryItems.filter(item => item.id !== featureId);
-    this.saveLibraryItems();
-    this.showLibraryModal();
-    this.showToast('已移除功能');
-  },
-  
-  updateLibrarySidebar() {
-    const container = document.getElementById('library-items');
-    if (!container) return;
-    
-    let html = '';
-    
-    if (typeof SxiphoneLibrary !== 'undefined' && SxiphoneLibrary.getEnabledFeatures().length > 0) {
-      const enabledFeatures = SxiphoneLibrary.getEnabledFeatures();
-      html += '<div class="mt-2 pt-2 border-t border-outline-variant dark:border-white/10">';
-      html += '<p class="text-xs text-on-surface-variant dark:text-white/40 mb-2">sxiphone00 功能</p>';
-      
-      enabledFeatures.slice(0, 8).forEach(feature => {
-        html += `
-          <div class="flex items-center gap-3 p-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg cursor-pointer transition-all" onclick="PWAManager.showLibraryModal()">
-            <div class="w-6 h-6 rounded flex items-center justify-center text-white text-[12px]" style="background: ${feature.gradient}">
-              <span class="material-symbols-outlined">${feature.icon}</span>
-            </div>
-            <span class="text-sm flex-1 dark:text-white/80">${feature.name}</span>
-            <div class="ios-toggle active scale-75" onclick="event.stopPropagation(); SxiphoneLibrary.toggleFeature('${feature.id}'); PWAManager.updateLibrarySidebar();"></div>
-          </div>
-        `;
-      });
-      
-      if (enabledFeatures.length > 8) {
-        html += `
-          <div class="flex items-center gap-3 p-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg cursor-pointer transition-all" onclick="PWAManager.showLibraryModal()">
-            <span class="material-symbols-outlined text-on-surface-variant dark:text-white/60 text-[18px]">more_horiz</span>
-            <span class="text-sm dark:text-white/80">+${enabledFeatures.length - 8} 更多...</span>
-          </div>
-        `;
-      }
-      html += '</div>';
-    } else if (this.libraryItems.length > 0) {
-      html += '<div class="mt-2 pt-2 border-t border-outline-variant dark:border-white/10">';
-      
-      this.libraryItems.forEach((item, index) => {
-        html += `
-          <div class="flex items-center gap-3 p-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg cursor-pointer transition-all group" draggable="true" data-index="${index}" ondragstart="PWAManager.dragStart(event)" ondragover="PWAManager.dragOver(event)" ondrop="PWAManager.drop(event)">
-            <span class="material-symbols-outlined text-on-surface-variant dark:text-white/40 text-[16px] cursor-grab">drag_indicator</span>
-            <div class="w-6 h-6 rounded bg-${item.color} flex items-center justify-center">
-              <span class="material-symbols-outlined text-white text-[14px]">${item.icon}</span>
-            </div>
-            <span class="text-sm flex-1 dark:text-white/80">${item.name}</span>
-            <button onclick="PWAManager.removeLibraryItem('${item.id}')" class="text-on-surface-variant dark:text-white/40 hover:text-error opacity-0 group-hover:opacity-100 transition-opacity">
-              <span class="material-symbols-outlined text-[16px]">close</span>
-            </button>
-          </div>
-        `;
-      });
-      
-      html += '</div>';
-    }
-    
-    container.innerHTML = html;
-  },
-  
-  dragStart(e) {
-    e.dataTransfer.setData('text/plain', e.target.getAttribute('data-index'));
-    e.target.classList.add('opacity-50');
-  },
-  
-  dragOver(e) {
-    e.preventDefault();
-    const target = e.target.closest('[data-index]');
-    if (target) {
-      target.classList.add('bg-primary/10');
-    }
-  },
-  
-  drop(e) {
-    e.preventDefault();
-    const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
-    const target = e.target.closest('[data-index]');
-    if (!target) return;
-    
-    const toIndex = parseInt(target.getAttribute('data-index'));
-    
-    if (fromIndex !== toIndex) {
-      const item = this.libraryItems[fromIndex];
-      this.libraryItems.splice(fromIndex, 1);
-      this.libraryItems.splice(toIndex, 0, item);
-      this.libraryItems.forEach((item, i) => item.order = i);
-      this.saveLibraryItems();
-    }
-    
-    document.querySelectorAll('[data-index]').forEach(el => {
-      el.classList.remove('opacity-50', 'bg-primary/10');
-    });
-  },
-  
-  showInstallPluginModal() {
-    this.showModal(`
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold dark:text-white">安裝外掛</h2>
-          <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-2">外掛名稱</label>
-            <input type="text" id="plugin-name" placeholder="輸入外掛名稱"
-              class="w-full px-4 py-3 bg-surface-container dark:bg-white/5 rounded-xl border-none dark:text-white">
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-2">來源 URL (選填)</label>
-            <input type="text" id="plugin-url" placeholder="https://github.com/..."
-              class="w-full px-4 py-3 bg-surface-container dark:bg-white/5 rounded-xl border-none dark:text-white">
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant dark:text-white/60 mb-3">安裝位置</label>
-            <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 bg-surface-container dark:bg-white/5 rounded-xl cursor-pointer hover:bg-surface-container-high dark:hover:bg-white/10">
-                <input type="radio" name="plugin-target" value="frontend" checked class="accent-primary">
-                <div class="flex-1">
-                  <p class="font-medium dark:text-white">前端應用程式</p>
-                  <p class="text-xs text-on-surface-variant dark:text-white/60">作為 PWA 應用程式的一部分</p>
-                </div>
-                <span class="material-symbols-outlined text-blue-500">apps</span>
-              </label>
-              
-              <label class="flex items-center gap-3 p-3 bg-surface-container dark:bg-white/5 rounded-xl cursor-pointer hover:bg-surface-container-high dark:hover:bg-white/10">
-                <input type="radio" name="plugin-target" value="memory" class="accent-primary">
-                <div class="flex-1">
-                  <p class="font-medium dark:text-white">後端記憶系統</p>
-                  <p class="text-xs text-on-surface-variant dark:text-white/60">用於 AI 記憶和上下文管理</p>
-                </div>
-                <span class="material-symbols-outlined text-purple-500">psychology</span>
-              </label>
-              
-              <label class="flex items-center gap-3 p-3 bg-surface-container dark:bg-white/5 rounded-xl cursor-pointer hover:bg-surface-container-high dark:hover:bg-white/10">
-                <input type="radio" name="plugin-target" value="other" class="accent-primary">
-                <div class="flex-1">
-                  <p class="font-medium dark:text-white">其他系統</p>
-                  <p class="text-xs text-on-surface-variant dark:text-white/60">其他用途或自訂整合</p>
-                </div>
-                <span class="material-symbols-outlined text-emerald-500">extension</span>
-              </label>
-            </div>
-          </div>
-        </div>
-        
-        <div class="flex gap-3 mt-6">
-          <button onclick="PWAManager.closeModal()" class="flex-1 py-3 bg-surface-container dark:bg-white/10 rounded-xl font-medium dark:text-white">
-            取消
-          </button>
-          <button onclick="PWAManager.installPlugin()" class="flex-1 py-3 bg-primary text-white rounded-xl font-semibold">
-            安裝
-          </button>
-        </div>
-      </div>
-    `);
-  },
-  
-  installPlugin() {
-    const name = document.getElementById('plugin-name')?.value;
-    const url = document.getElementById('plugin-url')?.value;
-    const target = document.querySelector('input[name="plugin-target"]:checked')?.value;
-    
-    if (!name) {
-      this.showToast('請輸入外掛名稱');
-      return;
-    }
-    
-    this.plugins.push({
-      name: name,
-      url: url || '',
-      target: target || 'other',
-      enabled: true,
-      version: 'v1.0.0',
-      icon: target === 'frontend' ? 'apps' : target === 'memory' ? 'psychology' : 'extension',
-      installedAt: new Date().toISOString()
-    });
-    
-    this.savePlugins();
-    this.closeModal();
-    this.switchPage('plugins');
-    this.showToast(`已安裝: ${name}`);
-  },
-  
-  togglePlugin(index) {
-    this.plugins[index].enabled = !this.plugins[index].enabled;
-    this.savePlugins();
-    this.switchPage('plugins');
-  },
-  
-  deployProject() {
-    this.showModal(`
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold dark:text-white">匯出與部署</h2>
-          <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        
-        <div class="bg-surface-container dark:bg-white/5 rounded-xl p-4 mb-4">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-              <span class="material-symbols-outlined text-primary text-2xl">folder_zip</span>
-            </div>
-            <div>
-              <h3 class="font-semibold dark:text-white">專案檔案</h3>
-              <p class="text-xs text-on-surface-variant dark:text-white/60">包含 HTML, CSS, JS 和設定</p>
-            </div>
-          </div>
-          <button onclick="PWAManager.downloadProject()" class="w-full py-3 bg-primary text-white rounded-xl font-semibold flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined">download</span>
-            下載 ZIP
-          </button>
-        </div>
-        
-        <div class="space-y-3">
-          <h4 class="font-semibold text-sm text-on-surface-variant dark:text-white/60">部署到 GitHub Pages</h4>
-          <div class="space-y-2 text-sm text-on-surface-variant dark:text-white/60">
-            <p>1. 下載 ZIP 檔案並解壓縮</p>
-            <p>2. 建立新的 GitHub repository</p>
-            <p>3. 上傳所有檔案到 main branch</p>
-            <p>4. 設定 Settings > Pages > main branch</p>
-          </div>
-        </div>
-      </div>
-    `);
-  },
-  
-  downloadProject() {
-    const booksAppHtml = this.generateBooksApp();
-    
-    const projectData = {
-      settings: this.settings,
-      lorebook: this.lorebook,
-      plugins: this.plugins,
-      booksAppHtml: booksAppHtml,
-      exportedAt: new Date().toISOString()
-    };
-    
-    const data = JSON.stringify(projectData, null, 2);
-    const blob = new Blob([data], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'pwa-project-data.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    
-    this.downloadFullPWA();
-  },
-  
-  generateBooksApp() {
-    const entries = this.lorebook.filter(e => e.enabled !== false);
-    
-    return `
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Books - World Lore</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            surface: "#faf9fe",
-            "surface-container": "#eeedf3",
-            "surface-container-low": "#f4f3f8",
-            "surface-container-lowest": "#ffffff",
-            primary: "#0058bc",
-            "on-primary": "#ffffff",
-            "on-surface": "#1a1b1f",
-            "on-surface-variant": "#414755",
-            outline: "#717786",
-            "outline-variant": "#c1c6d7",
-            secondary: "#5d5e60"
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-  </style>
-</head>
-<body class="bg-surface text-on-surface min-h-screen">
-  <header class="sticky top-0 bg-surface/80 backdrop-blur-xl border-b border-outline-variant h-14 flex items-center justify-between px-4 z-50">
-    <button onclick="history.back()" class="flex items-center text-primary gap-1">
-      <span class="material-symbols-outlined">chevron_left</span>
-      <span>Back</span>
-    </button>
-    <h1 class="font-semibold text-lg">Books</h1>
-    <div class="w-8"></div>
-  </header>
-  
-  <main class="p-4 pb-20">
-    <div class="mb-6">
-      <h2 class="text-2xl font-bold mb-2">World Lore</h2>
-      <p class="text-on-surface-variant">世界書條目</p>
-    </div>
-    
-    <div class="grid gap-4" id="lorebook-cards">
-      ${entries.map((entry, index) => `
-        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant shadow-sm" onclick="toggleCard(${index})">
-          <div class="flex items-start gap-3">
-            <div class="w-12 h-12 rounded-xl bg-amber-500 flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-white text-2xl">bookmark</span>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-semibold text-on-surface">${entry.keyword || entry.key || '未命名'}</h3>
-                <span class="material-symbols-outlined text-outline text-[20px] card-chevron-${index}">expand_more</span>
-              </div>
-              <p class="text-sm text-on-surface-variant line-clamp-2 card-preview-${index}">${entry.content || entry.text || ''}</p>
-              <div class="hidden card-content-${index} mt-3 pt-3 border-t border-outline-variant">
-                <p class="text-sm text-on-surface whitespace-pre-wrap">${entry.content || entry.text || ''}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join('')}
-      ${entries.length === 0 ? `
-        <div class="bg-surface-container rounded-2xl p-8 text-center">
-          <span class="material-symbols-outlined text-4xl text-outline mb-2">menu_book</span>
-          <p class="text-on-surface-variant">尚無條目</p>
-        </div>
-      ` : ''}
-    </div>
-  </main>
-  
-  <script>
-    function toggleCard(index) {
-      const content = document.querySelector('.card-content-' + index);
-      const preview = document.querySelector('.card-preview-' + index);
-      const chevron = document.querySelector('.card-chevron-' + index);
-      
-      if (content.classList.contains('hidden')) {
-        content.classList.remove('hidden');
-        preview.classList.add('hidden');
-        chevron.textContent = 'expand_less';
-      } else {
-        content.classList.add('hidden');
-        preview.classList.remove('hidden');
-        chevron.textContent = 'expand_more';
-      }
-    }
-  </script>
-</body>
-</html>`;
-  },
-  
-  generateLibraryCode() {
-    let code = '<script>\n';
-    
-    this.libraryItems.forEach(item => {
-      switch(item.id) {
-        case 'openai-api':
-          code += `
-    const OpenAIClient = {
-      endpoint: localStorage.getItem('openai-endpoint') || 'https://api.openai.com/v1',
-      apiKey: localStorage.getItem('openai-api-key') || '',
-      model: localStorage.getItem('openai-model') || 'gpt-4o',
-      
-      async chat(messages) {
-        const response = await fetch(this.endpoint + '/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.apiKey
-          },
-          body: JSON.stringify({ model: this.model, messages: messages })
-        });
-        return await response.json();
-      }
-    };
-`;
-          break;
-          
-        case 'github-backup':
-          code += `
-    const GitHubBackup = {
-      token: localStorage.getItem('github-token') || '',
-      repo: localStorage.getItem('github-repo') || '',
-      
-      async save(data, filename) {
-        const content = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-        await fetch('https://api.github.com/repos/' + this.repo + '/contents/' + filename, {
-          method: 'PUT',
-          headers: { 'Authorization': 'token ' + this.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: 'Auto backup ' + new Date().toISOString(), content: content })
-        });
-      }
-    };
-`;
-          break;
-          
-        case 'local-storage':
-          code += `
-    const Storage = {
-      save(key, data) { localStorage.setItem(key, JSON.stringify(data)); },
-      load(key) { const d = localStorage.getItem(key); return d ? JSON.parse(d) : null; },
-      remove(key) { localStorage.removeItem(key); }
-    };
-`;
-          break;
-          
-        case 'push-notifications':
-          code += `
-    const PushNotify = {
-      async init() { if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission(); },
-      show(title, body) { if (Notification.permission === 'granted') new Notification(title, { body: body }); }
-    };
-    PushNotify.init();
-`;
-          break;
-          
-        case 'dark-mode':
-          code += `
-    const DarkMode = {
-      isDark: localStorage.getItem('dark-mode') === 'true',
-      toggle() { this.isDark = !this.isDark; document.body.classList.toggle('dark', this.isDark); localStorage.setItem('dark-mode', this.isDark); },
-      init() { document.body.classList.toggle('dark', this.isDark); }
-    };
-    DarkMode.init();
-`;
-          break;
-          
-        case 'analytics':
-          code += `
-    const Analytics = {
-      events: [],
-      track(event, data) { this.events.push({ event: event, data: data, time: Date.now() }); localStorage.setItem('analytics', JSON.stringify(this.events)); },
-      getReport() { return this.events; }
-    };
-`;
-          break;
-          
-        case 'export-pdf':
-          code += `
-    const ExportPDF = {
-      async generate(content, title) {
-        const w = window.open('', '_blank');
-        w.document.write('<html><head><title>' + title + '</title></head><body>' + content + '</body></html>');
-        w.document.close();
-        w.print();
-      }
-    };
-`;
-          break;
-          
-        case 'voice-input':
-          code += `
-    const VoiceInput = {
-      recognition: null,
-      init(callback) {
-        if ('webkitSpeechRecognition' in window) {
-          this.recognition = new webkitSpeechRecognition();
-          this.recognition.continuous = false;
-          this.recognition.lang = 'zh-TW';
-          this.recognition.onresult = (e) => callback(e.results[0][0].transcript);
-        }
-      },
-      start() { if (this.recognition) this.recognition.start(); },
-      stop() { if (this.recognition) this.recognition.stop(); }
-    };
-`;
-          break;
-      }
-    });
-    
-    code += '\n  </script>';
-    return this.libraryItems.length > 0 ? code : '';
-  },
-  
-  downloadFullPWA() {
-    const entries = this.lorebook.filter(e => e.enabled !== false);
-    const libraryCode = this.generateLibraryCode();
-    
-    const mainHtml = `<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#60a5fa">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>PWA App</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400; }
-    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-  </style>
-</head>
-<body class="min-h-screen bg-gradient-to-b from-[#60a5fa] to-[#c084fc]">
-  <div class="h-11 flex justify-between items-end px-8 pb-1 text-white">
-    <span class="font-bold text-sm">9:41</span>
-    <div class="flex gap-1 items-center">
-      <span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
-      <span class="material-symbols-outlined text-[16px]">wifi</span>
-      <span class="material-symbols-outlined text-[20px]">battery_full</span>
-    </div>
-  </div>
-  
-  <main class="p-6 pt-8">
-    <div class="grid grid-cols-3 gap-4" id="app-grid">
-      ${this.apps.map(app => `
-        <a href="${app.id}.html" class="flex flex-col items-center gap-2 no-underline">
-          <div class="w-14 h-14 bg-${app.color} rounded-xl flex items-center justify-center shadow-lg">
-            <span class="material-symbols-outlined text-white text-2xl">${app.icon}</span>
-          </div>
-          <span class="text-white text-xs font-medium">${app.name}</span>
-        </a>
-      `).join('')}
-    </div>
-    
-    <div class="mt-8 grid grid-cols-2 gap-4">
-      <div class="bg-white/20 backdrop-blur rounded-2xl p-4 text-white">
-        <span class="material-symbols-outlined text-3xl">menu_book</span>
-        <p class="text-xs opacity-80 mt-2">Lore Entries</p>
-        <p class="text-xl font-bold">${entries.length}</p>
-      </div>
-      <div class="bg-white/20 backdrop-blur rounded-2xl p-4 text-white">
-        <span class="material-symbols-outlined text-3xl">extension</span>
-        <p class="text-xs opacity-80 mt-2">Features</p>
-        <p class="text-xl font-bold">${this.libraryItems.length}</p>
-      </div>
-    </div>
-  </main>
-  
-  <div class="fixed bottom-6 left-4 right-4 h-20 bg-white/20 backdrop-blur-xl rounded-3xl flex items-center justify-around px-4 shadow-xl" id="dock">
-    ${this.apps.slice(0, 4).map(app => `
-      <a href="${app.id}.html" class="flex items-center justify-center">
-        <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-lg">
-          <span class="material-symbols-outlined text-${app.color === 'blue-500' ? 'blue-600' : app.color === 'amber-500' ? 'amber-600' : 'orange-600'} text-2xl">${app.icon}</span>
-        </div>
-      </a>
-    `).join('')}
-  </div>
-  
-  <div class="fixed bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/40 rounded-full"></div>
-  
-  ${libraryCode}
-</body>
-</html>`;
 
-    const manifest = {
-      name: "PWA App",
-      short_name: "PWA",
-      description: "Progressive Web App with Lorebook",
-      start_url: "index.html",
-      display: "standalone",
-      background_color: "#60a5fa",
-      theme_color: "#60a5fa",
-      icons: [
-        { src: "icon.png", sizes: "192x192", type: "image/png" }
-      ]
-    };
+            this.isMobile = isMobileDevice();
+            console.log('[App] 設備類型:', this.isMobile ? '移動設備' : '桌面設備');
 
-    const files = {
-      'index.html': mainHtml,
-      'books.html': this.generateBooksApp(),
-      'manifest.json': JSON.stringify(manifest, null, 2),
-      'lorebook.json': JSON.stringify(this.lorebook, null, 2)
-    };
-
-    Object.keys(files).forEach(filename => {
-      const blob = new Blob([files[filename]], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    this.showToast('已下載 PWA 檔案（index.html, books.html, manifest.json, lorebook.json）');
-  },
-  
-  navigateTo(page) {
-    if (page === 'messages') {
-      this.openApp('chat');
-    } else if (page === 'books') {
-      this.openApp('books');
-    } else if (page === 'settings') {
-      this.openApp('settings');
-    } else {
-      this.switchPage(page);
-    }
-  },
-  
-  showModal(content) {
-    let modal = document.getElementById('app-modal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'app-modal';
-      modal.className = 'fixed inset-0 z-[200] hidden items-center justify-center p-4';
-      modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
-      modal.innerHTML = `
-        <div class="bg-surface dark:bg-[#1a1b1f] rounded-2xl shadow-2xl max-w-lg w-full max-h-[80vh] overflow-y-auto" onclick="event.stopPropagation()">
-          <div id="modal-body"></div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) this.closeModal();
-      });
-    }
-    document.getElementById('modal-body').innerHTML = content;
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-  },
-  
-  closeModal() {
-    const modal = document.getElementById('app-modal');
-    if (modal) {
-      modal.style.display = 'none';
-    }
-  },
-  
-  toggleTheme() {
-    this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
-    this.applyTheme(this.currentTheme);
-    localStorage.setItem('pwa-theme', this.currentTheme);
-  },
-  
-  applyTheme(theme) {
-    const html = document.documentElement;
-    html.classList.remove('light', 'dark');
-    html.classList.add(theme);
-  },
-  
-  showToast(message) {
-    const existing = document.querySelector('.toast-message');
-    if (existing) existing.remove();
-    
-    const toast = document.createElement('div');
-    toast.className = 'toast-message fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full ios-blur z-[300]';
-    toast.style.cssText = 'background-color: var(--inverse-surface); color: var(--inverse-on-surface);';
-    toast.textContent = message;
-    document.body.appendChild(toast);
-    
-    setTimeout(() => {
-      toast.style.opacity = '0';
-      setTimeout(() => toast.remove(), 300);
-    }, 2000);
-  },
-  
-  loadWidgets() {
-    const saved = localStorage.getItem('pwa-widgets');
-    if (saved) {
-      this.widgets = JSON.parse(saved);
-    }
-  },
-  
-  saveWidgets() {
-    localStorage.setItem('pwa-widgets', JSON.stringify(this.widgets));
-    this.updateWidgetSidebar();
-    this.renderHomePreview();
-  },
-  
-  showAddWidgetModal() {
-    const addedWidgetIds = this.widgets.map(w => w.id);
-    
-    this.showModal(`
-      <div class="p-6">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-xl font-bold dark:text-white">新增 Widget 小組件</h2>
-          <button onclick="PWAManager.closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        
-        <p class="text-sm text-on-surface-variant dark:text-white/60 mb-6">選擇要加入到主畫面的 Widget 小組件。</p>
-        
-        <div class="grid grid-cols-3 gap-3 max-h-[400px] overflow-y-auto">
-          ${this.availableWidgets.map(widget => {
-            const isAdded = addedWidgetIds.includes(widget.id);
-            return `
-              <div class="bg-surface-container dark:bg-white/5 rounded-xl p-4 border border-outline-variant dark:border-white/10 text-center cursor-pointer hover:bg-surface-container-high dark:hover:bg-white/10 transition-all ${isAdded ? 'ring-2 ring-primary' : ''}" onclick="PWAManager.addWidget('${widget.id}')">
-                <div class="w-12 h-12 mx-auto rounded-xl bg-${widget.color} flex items-center justify-center mb-2">
-                  <span class="material-symbols-outlined text-white text-2xl">${widget.icon}</span>
-                </div>
-                <p class="font-medium text-sm dark:text-white mb-1">${widget.name}</p>
-                <p class="text-xs text-on-surface-variant dark:text-white/50">${widget.size}</p>
-                ${isAdded ? '<span class="text-xs text-primary mt-2 block">已加入</span>' : ''}
-              </div>
-            `;
-          }).join('')}
-        </div>
-        
-        <div class="mt-6">
-          <h4 class="font-semibold dark:text-white mb-3">已加入的 Widgets (${this.widgets.length})</h4>
-          <div id="added-widgets-list" class="space-y-2">
-            ${this.widgets.length === 0 ? '<p class="text-sm text-on-surface-variant dark:text-white/50">尚未加入任何 Widget</p>' : 
-              this.widgets.map((widget, index) => `
-                <div class="flex items-center gap-3 p-3 bg-surface-container dark:bg-white/5 rounded-xl">
-                  <div class="w-8 h-8 rounded-lg bg-${widget.color} flex items-center justify-center">
-                    <span class="material-symbols-outlined text-white text-[18px]">${widget.icon}</span>
-                  </div>
-                  <span class="flex-1 dark:text-white">${widget.name}</span>
-                  <button onclick="PWAManager.removeWidget(${index})" class="text-on-surface-variant hover:text-error">
-                    <span class="material-symbols-outlined text-[20px]">close</span>
-                  </button>
-                </div>
-              `).join('')
+            if (!this.isMobile) {
+                this.createPhoneFrame();
             }
-          </div>
-        </div>
-      </div>
-    `);
-  },
-  
-  addWidget(widgetId) {
-    const widget = this.availableWidgets.find(w => w.id === widgetId);
-    if (!widget) return;
-    
-    if (!this.widgets.some(w => w.id === widgetId)) {
-      this.widgets.push({
-        ...widget,
-        order: this.widgets.length
-      });
-      this.saveWidgets();
-      this.showAddWidgetModal();
-      this.showToast(`已加入: ${widget.name}`);
+
+            // 使用者按了「清除所有資料」：要在資料庫還沒開起來之前刪（開著連線會擋住刪除）；刪完會自己重新載入，這次就不用往下初始化
+            if (await runPendingWipe()) return;
+
+            console.log('[App] 開始初始化數據庫...');
+            await initDB();
+            console.log('[App] 數據庫初始化成功');
+
+            // 一次性：舊版 bug 悄悄存成「詳細」的活動隱私等級改回「基本」（只跑一次，之後自己選的會保留）
+            try {
+                const { fixBuggyPrivacyLevel } = await import('./core/activity-privacy-fix.js');
+                if (await fixBuggyPrivacyLevel(SettingsDB, ActivitySettingsDB)) createToast('活動同步的隱私等級已重設為「基本」（修正舊版錯誤），要用「詳細」可到隱私設定重新選');
+            } catch (e) { console.warn('[App] 活動隱私等級遷移失敗（略過）：', e); }
+
+            // 外觀（深色模式、主題色、字體、介面大小）
+            import('./core/appearance-dom.js').then(m => m.initAppearance()).catch(e => console.warn('[App] 外觀初始化失敗：', e));
+
+            await loadBirthdate();
+            // 介面語言要在第一個畫面（年齡確認）之前準備好；中文介面這行什麼都不做
+            await initI18n({ newUser: !hasBirthdate() }).catch(e => console.warn('[App] 介面語言載入失敗（用中文）：', e));
+            if (!hasBirthdate()) await showAgeGate();
+
+            // 第一次使用：全新的使用者會看到一次可以略過的引導（形象、綁定、AI 服務）；舊使用者不受影響
+            try { await (await import('./core/onboarding.js')).runFirstTimeOnboarding(); }
+            catch (e) { console.warn('[App] 新手引導失敗（略過）：', e); }
+
+            console.log('[App] 檢查並注入默認禁止詞...');
+            const existingForbidden = await GlobalForbiddenDB.getAll();
+            const existingNames = new Set((existingForbidden || []).map(f => f.name));
+            const defaultForbidden = [
+                {
+                    name: '禁止將人物化',
+                    content: '嚴禁使用將人物化的詞彙來描述使用者或角色，例如：變量、實驗、數據、測試、樣本、參數、數值、計算、分析、處理、輸入、輸出、程式、演算法、模型等。這些詞彙會將人物視為非人物的對象，嚴重暴露AI身份。一旦偵測到此類詞彙，必須立即使用符合角色語境的同義詞替換。',
+                    priority: 'front',
+                    enabled: true
+                },
+                {
+                    name: '禁止實驗與數據詞彙',
+                    content: '嚴禁使用與實驗或數據性質相關的詞語來描述人物，例如：實驗對象、數據點、變量、測試組、控制組、樣本、參數、觀測值、測量、實驗組、對照組等。在角色扮演中，人物是活生生的人，不是實驗品或數據。',
+                    priority: 'front',
+                    enabled: true
+                },
+                {
+                    name: '禁止不健康體型詞彙',
+                    content: '預設嚴格禁止使用描述不健康體型的詞彙，包括：鎖骨、腰窩、膝彎、腰線、曲線、A4腰、漫畫腿、竹竿、紙片人、骨瘦如柴、瘦得皮包骨、皮包骨、肋骨、馬甲線、蝴蝶骨、骨感、纖瘦、苗條到不真實、過瘦、極瘦、超瘦、瘦削、纖細、盈盈一握、不堪一握、盈盈腰肢、纖腰、蜂腰、蛇腰、柳葉腰、水蛇腰、A4紙、iPhone腰、馬甲、蜜桃臀、鉛筆腿、筷子腿、火腿腸、樹枝、竹籤、竹竿腿、網紅腿、少女腿、小孩腿、蘿蔔腿、雞爪、骷髏、骷髏手、骷髏腿、瘦弱、瘦小、乾癟。這些是不符合正常健康人體的描述。例外：僅當使用者「主動、明確」表示希望使用過瘦體型描述時，才可使用上述詞彙。若使用者沒有主動開啟，則嚴格禁止。',
+                    priority: 'front',
+                    enabled: true
+                },
+                {
+                    name: '尊重真實體型',
+                    content: '角色必須嚴格閱讀並遵守使用者(user)的外觀描述和世界書中的身材設定。預設情況下，角色應描寫健康、正常的體型（有小腹、贅肉、自然曲線）。若使用者設定為較為圓潤、豐滿、健康體型，角色必須完全遵循該設定進行描述。僅當使用者「主動、明確」表示希望使用過瘦體型描述時，才可配合。每個人的身體都是獨特的，必須給予最大的尊重。',
+                    priority: 'front',
+                    enabled: true
+                }
+            ];
+            let addedCount = 0;
+            for (const entry of defaultForbidden) {
+                if (!existingNames.has(entry.name)) {
+                    await GlobalForbiddenDB.create(entry);
+                    addedCount++;
+                }
+            }
+            if (addedCount > 0) {
+                console.log(`[App] 已注入 ${addedCount} 條新的默認禁止詞`);
+            }
+
+            console.log('[App] 載入設定...');
+            const allSettings = await SettingsDB.getAll();
+            const defaults = SettingsDB.getDefaults();
+            const mergedSettings = { ...defaults, ...allSettings };
+            console.log('[App] 設定載入完成');
+
+            // 重要日子（生日、紀念日、節日）：建立「他想送你東西」的卡片，只建立卡片，不呼叫 AI；每天最多提醒一次
+            setTimeout(async () => {
+                try {
+                    const { refreshProposals } = await import('./core/shopping-store.js');
+                    const n = await refreshProposals();
+                    const today = new Date().toDateString();
+                    if (n > 0 && (await SettingsDB.get('shop_notified_day')) !== today) {
+                        await SettingsDB.set('shop_notified_day', today);
+                        createToast('💝 有人想送你東西，到「購物」看看');
+                    }
+                } catch (e) { console.warn('[App] 檢查重要日子失敗：', e); }
+            }, 12000);
+
+            // 角色每週存錢進共同基金（只有建立過基金的角色；很久沒開 App 最多補 4 週）
+            setTimeout(async () => {
+                try {
+                    const { tickCharContributions } = await import('./core/fund-store.js');
+                    const n = await tickCharContributions();
+                    if (n > 0) createToast('🐷 共同基金有新的存款');
+                } catch (e) { console.warn('[App] 共同基金更新失敗：', e); }
+            }, 14000);
+
+            // 角色月入：每個月第一次開 App，幫設了月入的角色請 AI 分配這個月怎麼花（沒設 API 就略過；一次最多 3 個角色）
+            setTimeout(async () => {
+                try {
+                    const { settleAll } = await import('./core/char-income-store.js');
+                    const n = await settleAll();
+                    if (n > 0) createToast('💰 角色這個月的收支安排好了，到「設定 → Char 設定」看看');
+                } catch (e) { console.warn('[App] 角色月入分配失敗：', e); }
+            }, 16000);
+
+            console.log('[App] 初始化記憶系統...');
+            const memorySystem = new MemorySystem(memorySettingsFrom(mergedSettings));
+            this.memorySystem = memorySystem;
+            if (mergedSettings.memory_enabled) {
+                console.log('[App] 啟動記憶系統...');
+                memorySystem.start();
+                // 遺忘／強化整理：手機 PWA 凌晨不會開著，所以啟動時補跑（24 小時內不重複）
+                memorySystem.onSleepCycleDone = ts => SettingsDB.set('memory_last_sleep', ts);
+                setTimeout(async () => {
+                    try { await memorySystem.runSleepCycleIfDue({ lastRun: await SettingsDB.get('memory_last_sleep') }); }
+                    catch (e) { console.warn('[App] 記憶整理失敗：', e); }
+                }, 20000);
+                // 記憶消化：有設定專用 API 才自動做（避免悄悄花掉聊天 API 的額度）；啟動後 30 秒一次，之後每 15 分鐘，只在畫面開著時
+                const digestTick = async () => {
+                    const ms = window.App?.memorySystem;
+                    if (document.hidden || !ms?.settings?.digest?.dedicated) return;
+                    try { await ms.digestPending(); } catch (e) { console.warn('[App] 記憶消化失敗：', e); }
+                };
+                setTimeout(digestTick, 30000);
+                setInterval(digestTick, 15 * 60 * 1000);
+            }
+            console.log('[App] 記憶系統初始化完成');
+            // 與 Discord 機器人的記憶同步（每 30 分鐘最多一次，沒設定 Worker 網址就略過），不阻塞啟動
+            setTimeout(() => import('./core/discord-memory-sync.js').then(m => m.autoSyncMemories()).catch(() => {}), 8000);
+            // 跨裝置活動紀錄：已啟用的話啟動後同步一次，並依設定定時同步（之前只有打開設定頁才會連線）
+            setTimeout(() => import('./core/cross-device/sync-manager.js').then(m => m.startBackgroundSync()).catch(() => {}), 6000);
+            // 遊戲偵測（設定 → Discord 整合，預設關閉）：啟動後、每 5 分鐘、回到前景時拉一次；沒開啟就什麼都不做，3 分鐘內不重複
+            const pullPresence = () => import('./core/discord-presence.js').then(m => m.pullDiscordPresence()).catch(() => {});
+            setTimeout(pullPresence, 9000);
+            setInterval(pullPresence, 5 * 60 * 1000);
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullPresence(); });
+            // 角色主動找你（Char 設定，預設關閉）：啟動後、回到前景時檢查一次；沒有角色開啟就不會呼叫 AI，10 分鐘內不重複
+            const pingTick = () => import('./core/char-ping-live.js').then(m => m.pingTick()).catch(() => {});
+            setTimeout(pingTick, 18000);
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pingTick(); });
+            // 推播（設定 → 推播通知，預設關閉）：沒開就什麼都不做
+            const pushTick = () => import('./core/char-ping-live.js').then(m => m.pushTick()).catch(() => {});
+            pushTick(); // 一開就先把時間到的訊息放進聊天室，趕在使用者回話之前
+            setInterval(pushTick, 30000);
+            document.addEventListener('visibilitychange', pushTick);
+
+            console.log('[App] 註冊路由...');
+            await registerRoutes();
+            console.log('[App] 路由註冊完成');
+
+            // 訂製版（my.html）：套上訂製機裡挑的外觀和功能
+            if (window.SIIOS_BUILD === 'my') {
+                try { await (await import('../maker/my-boot.js')).applyMakerDesign(); }
+                catch (e) { console.warn('[App] 套用訂製機設定失敗（用預設的）：', e); }
+            }
+
+            initMotion(this.getAppContainer());
+            this.showLockScreen();
+
+            Router.on('/', async () => {
+                Router.navigate('/home');
+            });
+
+            Router.on('/home', async () => {
+                if (!this.isLocked) {
+                    const app = this.getAppContainer();
+                    app.innerHTML = '';
+                    const seq = Router.seq;
+                    try {
+                        this.homeScreenEl = await HomeScreen.create();
+                        if (this.homeScreenEl && seq === Router.seq) {
+                            app.appendChild(this.homeScreenEl);
+                        }
+                    } catch (err) {
+                        console.error('Failed to create home screen:', err);
+                        window.showError({
+                            message: '無法創建主畫面: ' + err.message,
+                            title: '主畫面錯誤',
+                            details: err.stack
+                        });
+                    }
+                }
+            });
+
+            Router.start(true);
+
+            initAssistiveTouch().catch(e => console.warn('[App] 輔助觸控初始化失敗:', e));
+
+            console.log('[App] 初始化活動 API...');
+            initActivityAPI();
+
+            console.log('[App] 啟動紫微斗數懶加載器...');
+            ziweiLazyLoader.startDayChangeDetection();
+
+            console.log('[App] 檢查自動備份...');
+            backupManager.checkAndAutoBackup().catch(e => {
+                console.warn('[App] 自動備份檢查失敗:', e);
+            });
+
+            this.registerServiceWorker();
+            this.setupInstallPrompt();
+
+            console.log('[App] 應用初始化完成');
+        } catch (error) {
+            console.error('[App] 初始化失敗:', error);
+            window.showError({
+                message: '應用初始化失敗: ' + error.message,
+                title: '初始化錯誤',
+                details: error.stack
+            });
+        }
+    },
+
+    getAppContainer() {
+        return this.appContainer || document.getElementById('app');
+    },
+
+    showLockScreen() {
+        const app = this.getAppContainer();
+        app.innerHTML = '';
+
+        this.lockScreenEl = LockScreen.create({
+            onUnlock: () => this.unlock()
+        });
+        app.appendChild(this.lockScreenEl);
+        this.isLocked = true;
+    },
+
+    async unlock() {
+        if (this.lockScreenEl) {
+            LockScreen.destroy();
+        }
+
+        this.isLocked = false;
+
+        const app = this.getAppContainer();
+        app.innerHTML = '';
+
+        try {
+            this.homeScreenEl = await HomeScreen.create();
+            if (this.homeScreenEl) {
+                app.appendChild(this.homeScreenEl);
+            }
+        } catch (err) {
+            console.error('Failed to create home screen:', err);
+        }
+
+        // 從外部網站（例如 Google 登入）回來時，解鎖後回到原本要去的頁面，不是一律回主畫面
+        window.location.hash = this.returnTo || '/home';
+        this.returnTo = null;
+    },
+
+    lock() {
+        if (this.currentPageCleanup) {
+            this.currentPageCleanup();
+            this.currentPageCleanup = null;
+        }
+
+        Router.navigate('/home');
+        this.showLockScreen();
+    },
+
+    createPhoneFrame() {
+        document.body.classList.add('desktop-mode');
+
+        const frame = createElement('div', 'phone-frame');
+
+        const notch = createElement('div', 'phone-notch');
+        notch.appendChild(createElement('div', 'phone-notch-speaker'));
+        notch.appendChild(createElement('div', 'phone-notch-camera'));
+        frame.appendChild(notch);
+
+        const screen = createElement('div', 'phone-screen');
+        // App 的 100vh 是視窗高度，不是手機外框的高度：把外框內的實際高度存成 --app-h 讓各 App 的 CSS 使用
+        // #app 可能被外觀設定的「文字大小」放大或縮小（zoom），裡面的高度要換算成同一個尺度才剛好填滿外框
+        const syncHeight = () => {
+            const zoom = parseFloat(getComputedStyle(appContainer).zoom) || 1;
+            screen.style.setProperty('--app-h', screen.clientHeight / zoom + 'px');
+        };
+        if (typeof ResizeObserver === 'function') new ResizeObserver(syncHeight).observe(screen);
+        window.addEventListener('resize', syncHeight);
+
+        const appContainer = createElement('div', '');
+        appContainer.id = 'app';
+        screen.appendChild(appContainer);
+
+        frame.appendChild(screen);
+
+        const homeIndicator = createElement('div', 'phone-home-indicator');
+        frame.appendChild(homeIndicator);
+
+        document.body.appendChild(frame);
+
+        const existingApp = document.getElementById('app');
+        if (existingApp && existingApp !== appContainer) {
+            existingApp.removeAttribute('id');
+            existingApp.remove();
+        }
+
+        this.appContainer = appContainer;
+        this.phoneFrame = frame;
+    },
+
+    async registerServiceWorker() {
+        if ('serviceWorker' in navigator) {
+            // 第一次安裝（還沒有 SW 控制這個頁面）：頁面已經是最新的檔案，SW 接管時不用重新載入，否則第一次使用時畫面會突然重載、打到一半的字就不見
+            let controlled = !!navigator.serviceWorker.controller; // 第一次安裝時載入的頁面還沒有人控制：第一次接管（clients.claim）記下來就好，之後換新版才重新載入
+            try {
+                const registration = await navigator.serviceWorker.register('/osmaker/sw.js', {
+                    updateViaCache: 'none'
+                });
+                console.log('ServiceWorker registered:', registration.scope);
+
+                // 主動檢查 SW 更新（iOS 不會自動檢查）
+                // 更新檢查失敗（沒網路、行動網路不穩、GitHub 暫時連不上）很常見，不該跳出錯誤視窗：下次再檢查就好
+                let lastCheck = 0;
+                const checkUpdate = () => { lastCheck = Date.now(); return registration.update().catch(e => console.warn('[SW] 更新檢查失敗（稍後會再試）：', e?.message || e)); };
+                checkUpdate();
+                setInterval(checkUpdate, 1000 * 60 * 30);
+                // iOS 的計時器在 App 退到背景時會停住，所以從背景切回來時也檢查一次（1 分鐘內不重複）
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible' && Date.now() - lastCheck > 60 * 1000) checkUpdate();
+                });
+
+                // 當新 SW 安裝完成等待時，通知它接管
+                if (registration.waiting) {
+                    registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                }
+
+                registration.addEventListener('updatefound', () => {
+                    const newWorker = registration.installing;
+                    newWorker.addEventListener('statechange', () => {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            console.log('[SW] New version available, activating');
+                            newWorker.postMessage({ type: 'SKIP_WAITING' });
+                        }
+                    });
+                });
+            } catch (error) {
+                console.warn('ServiceWorker registration failed:', error);
+            }
+
+            // 當新 SW 接管後重新載入頁面，確保取得最新資源
+            let reloadPending = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!controlled) { controlled = true; return; }
+                if (reloadPending) return;
+                reloadPending = true;
+                console.log('[SW] New controller activated, reloading');
+                // 正在輸入框裡打字時先不重新載入（打到一半的字會不見），每 3 秒再看一次；App 在背景或沒在打字就直接換新版
+                const reloadWhenSafe = () => {
+                    const el = document.activeElement;
+                    const typing = el && (/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.isContentEditable) && String(el.value ?? el.textContent ?? '') !== '';
+                    if (typing && document.visibilityState === 'visible') return setTimeout(reloadWhenSafe, 3000);
+                    window.location.reload();
+                };
+                reloadWhenSafe();
+            });
+        }
+    },
+
+    setupInstallPrompt() {
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+
+            const installBtn = document.createElement('button');
+            installBtn.className = 'ios-btn ios-btn-primary fixed bottom-24 left-1/2 -translate-x-1/2 z-50 shadow-lg';
+            installBtn.innerHTML = '<span class="material-symbols-outlined mr-1">install_mobile</span> 安裝 App';
+            installBtn.onclick = async () => {
+                installBtn.remove();
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log('Install prompt:', outcome);
+                deferredPrompt = null;
+            };
+            document.body.appendChild(installBtn);
+        });
+    },
+
+    async handleRoute() {
+        await Router.handleRoute();
+    },
+
+    navigate(path) {
+        Router.navigate(path);
+    },
+
+    back() {
+        Router.back();
     }
-  },
-  
-  removeWidget(index) {
-    this.widgets.splice(index, 1);
-    this.saveWidgets();
-    this.showAddWidgetModal();
-    this.showToast('已移除 Widget');
-  },
-  
-  updateWidgetSidebar() {
-    const container = document.getElementById('widget-items');
-    if (!container) return;
-    
-    if (this.widgets.length === 0) {
-      container.innerHTML = '';
-      return;
-    }
-    
-    let html = '';
-    this.widgets.slice(0, 5).forEach((widget, index) => {
-      html += `
-        <div class="flex items-center gap-3 p-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg cursor-pointer transition-all group">
-          <div class="w-6 h-6 rounded flex items-center justify-center text-white text-[12px] bg-${widget.color}">
-            <span class="material-symbols-outlined text-[14px]">${widget.icon}</span>
-          </div>
-          <span class="text-sm flex-1 dark:text-white/80">${widget.name}</span>
-          <button onclick="PWAManager.removeWidget(${index})" class="text-on-surface-variant dark:text-white/40 hover:text-error opacity-0 group-hover:opacity-100 transition-opacity">
-            <span class="material-symbols-outlined text-[16px]">close</span>
-          </button>
-        </div>
-      `;
-    });
-    
-    if (this.widgets.length > 5) {
-      html += `
-        <div class="flex items-center gap-3 p-2 hover:bg-surface-container dark:hover:bg-white/5 rounded-lg cursor-pointer transition-all" onclick="PWAManager.showAddWidgetModal()">
-          <span class="material-symbols-outlined text-on-surface-variant dark:text-white/60 text-[18px]">more_horiz</span>
-          <span class="text-sm dark:text-white/80">+${this.widgets.length - 5} 更多...</span>
-        </div>
-      `;
-    }
-    
-    container.innerHTML = html;
-  }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  PWAManager.init();
+    App.init();
 });
+
+window.App = App;

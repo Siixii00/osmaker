@@ -1,0 +1,44 @@
+﻿.memory-app {
+  font-family: var(--font-claude);
+  background-color: var(--claude-secondary);
+  color: var(--claude-text);
+}
+
+.memory-app .ios-header {
+  background: var(--claude-nav-bg);
+  border-bottom-color: var(--claude-border);
+}
+
+.memory-app .ios-nav-bar {
+  background: var(--claude-nav-bg);
+}
+
+.memory-app .ios-back-btn {
+  color: var(--claude-primary) !important;
+}
+
+.memory-app .decay-badge-fresh { background: var(--claude-primary); color: white; }
+.memory-app .decay-badge-fading { background: var(--claude-success); color: white; }
+.memory-app .decay-badge-decaying { background: var(--claude-warning); color: white; }
+.memory-app .decay-badge-weak { background: var(--claude-danger); color: white; }
+
+.memory-app .decay-dot-fresh { background: var(--claude-primary); }
+.memory-app .decay-dot-fading { background: var(--claude-success); }
+.memory-app .decay-dot-decaying { background: var(--claude-warning); }
+.memory-app .decay-dot-weak { background: var(--claude-danger); }
+
+.memory-app .cursor-pointer {
+  cursor: pointer;
+}
+
+.memory-app .transition-all {
+  transition: all 0.2s ease;
+}
+
+.memory-app .transition-shadow {
+  transition: box-shadow 0.2s ease;
+}
+
+.memory-app .hover\:shadow-md:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

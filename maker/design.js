@@ -1,0 +1,233 @@
+// 訂製機的設定資料與換算（純函式，可在 node 測試）。
+// 畫面上每一塊（圖示、按鈕、Dock）都是同一種「方塊」：填色、外型、邊框、陰影；使用者用按的改，不用寫 CSS。
+import { APPS, BASE_APPS, DEFAULT_APPS } from './apps.js';
+import { normalizeIcons } from '../js/core/app-icons.js';
+
+export const FILLS = [{ id: 'solid', name: '單色' }, { id: 'gradient', name: '漸層' }, { id: 'glass', name: '霧面' }, { id: 'none', name: '透明' }];
+export const SHAPES = [{ id: 'square', name: '直角', r: '4px' }, { id: 'round', name: '圓角', r: '14px' }, { id: 'soft', name: '大圓角', r: '22px' }, { id: 'circle', name: '圓／膠囊', r: '50%', pill: '999px' }];
+export const BORDERS = [{ id: 0, name: '無' }, { id: 1, name: '細' }, { id: 3, name: '粗' }];
+export const SHADOWS = [{ id: 'none', name: '無' }, { id: 'soft', name: '柔和' }, { id: 'hard', name: '硬陰影' }, { id: 'bevel', name: '立體' }, { id: 'glow', name: '發光' }];
+
+// Google Fonts 上有的幾款（也可以自己貼別的名字）
+export const GOOGLE_FONTS = [['Noto Sans TC', '黑體'], ['Noto Serif TC', '宋體'], ['LXGW WenKai TC', '文楷'], ['Iansui', '手寫'], ['Huninn', '粉圓'], ['Chiron GoRound TC', '圓體'], ['Chocolate Classical Sans', '古典黑'], ['Cactus Classical Serif', '古典明'], ['Zen Maru Gothic', '日系圓'], ['Press Start 2P', '像素英數'], ['Pacifico', '英文花體'], ['Caveat', '英文塗鴉']];
+export const BOOTS = [{ id: 'none', name: '不要' }, { id: 'fade', name: '淡入' }, { id: 'slide', name: '滑入' }, { id: 'typing', name: '打字' }, { id: 'heart', name: '愛心' }, { id: 'pixel', name: '像素開機' }, { id: 'file', name: '我的圖／GIF' }];
+export const UNLOCKS = [{ id: 'up', name: '上滑' }, { id: 'right', name: '往右滑' }, { id: 'tap', name: '點一下' }, { id: 'none', name: '直接進桌面' }];
+export const UI_STYLES = [{ id: 'ios', name: 'iPhone 風' }, { id: 'android', name: 'Android 風' }];
+export const COLUMNS = [{ id: 3, name: '3 個' }, { id: 4, name: '4 個' }, { id: 5, name: '5 個' }];
+export const ICON_SIZES = [{ id: 'small', name: '小', px: 50 }, { id: 'medium', name: '中', px: 60 }, { id: 'large', name: '大', px: 70 }];
+export const DOCKS = [{ id: 0, name: '不要' }, { id: 3, name: '3 個' }, { id: 4, name: '4 個' }];
+export const FILE_KEYS = ['font-file', 'boot-file']; // 匯入的字型、開機圖（檔案大，和設定分開存）
+
+const FILE_RULES = {
+    'font-file': /^data:[\w/+.-]*;base64,[A-Za-z0-9+/]+=*$/,
+    'boot-file': /^data:image\/(gif|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/
+};
+export const pickFiles = raw => Object.fromEntries(FILE_KEYS
+    .filter(k => typeof raw?.[k] === 'string' && FILE_RULES[k].test(raw[k]) && (k === 'boot-file' || !raw[k].startsWith('data:text')))
+    .map(k => [k, raw[k]]));
+
+const box = (fill, c1, ink, shape, border, line, shadow, c2 = c1, angle = 160) => ({ fill, c1, c2, angle, ink, shape, border, line, shadow });
+const wall = (c1, c2 = c1, angle = 180) => ({ fill: c1 === c2 ? 'solid' : 'gradient', c1, c2, angle });
+const look = (id, name, w, icon, button, dock, label) => ({ id, name, wall: w, icon, button, dock, label });
+
+export const LOOKS = [
+    look('glass', '玻璃', wall('#1a1a2e', '#0f3460'),
+        box('glass', '#ffffff', '#ffffff', 'round', 1, '#8a90a8', 'soft'), box('solid', '#f5f5f7', '#141413', 'round', 0, '#ffffff', 'none'), box('glass', '#ffffff', '#ffffff', 'soft', 0, '#ffffff', 'none'), '#ffffff'),
+    look('girl', '少女', wall('#ffe0ec', '#e9d5ff', 160),
+        box('gradient', '#ffffff', '#e8649b', 'soft', 3, '#ffffff', 'soft', '#ffd1e3'), box('gradient', '#ff8fb8', '#ffffff', 'circle', 3, '#ffffff', 'soft', '#c9a0ff', 90), box('solid', '#fff5fa', '#e8649b', 'soft', 0, '#ffffff', 'soft'), '#8a3b62'),
+    look('minimal', '簡約', wall('#f4f2ee'),
+        box('solid', '#ffffff', '#1f1f1f', 'round', 1, '#d9d5cd', 'none'), box('solid', '#1f1f1f', '#ffffff', 'round', 0, '#1f1f1f', 'none'), box('solid', '#ebe8e2', '#1f1f1f', 'soft', 0, '#d9d5cd', 'none'), '#3a3a3a'),
+    look('jirai', '地雷', wall('#0d0b10', '#3a1130', 170),
+        box('solid', '#17131a', '#ff8fc7', 'soft', 3, '#ff8fc7', 'glow'), box('solid', '#17131a', '#ffd6ea', 'circle', 3, '#ff8fc7', 'glow'), box('solid', '#1f1723', '#ff8fc7', 'soft', 1, '#5a2b4a', 'none'), '#ffd6ea'),
+    look('frost', '霧面', wall('#3a7bd5', '#f08a5d', 150),
+        box('glass', '#ffffff', '#ffffff', 'soft', 1, '#dbe6f7', 'soft'), box('glass', '#ffffff', '#ffffff', 'soft', 1, '#dbe6f7', 'soft'), box('glass', '#ffffff', '#ffffff', 'soft', 1, '#dbe6f7', 'none'), '#ffffff'),
+    look('android', '安卓', wall('#23423a', '#4f7a6a'),
+        box('solid', '#cfe9d9', '#0b3b2a', 'circle', 0, '#0b3b2a', 'none'), box('solid', '#a8e0c2', '#0b3b2a', 'circle', 0, '#0b3b2a', 'none'), box('none', '#35594e', '#ffffff', 'soft', 0, '#ffffff', 'none'), '#ffffff'),
+    look('famicom', '紅白機', wall('#8f1d2c'),
+        box('solid', '#f3ead6', '#8f1d2c', 'square', 3, '#2b1a14', 'hard'), box('solid', '#d9a84b', '#2b1a14', 'circle', 3, '#2b1a14', 'hard'), box('solid', '#e8dcc0', '#8f1d2c', 'square', 3, '#2b1a14', 'none'), '#fff1d6'),
+    look('handheld', '掌機', wall('#b9bbb5'),
+        box('solid', '#9bbc0f', '#0f380f', 'square', 3, '#306230', 'hard'), box('solid', '#8b2252', '#ffffff', 'circle', 0, '#306230', 'bevel'), box('solid', '#8b956d', '#0f380f', 'square', 3, '#306230', 'none'), '#1d2b1d'),
+    look('joycon', '紅藍手把', wall('#00b4d8', '#ff4554', 90),
+        box('solid', '#2d2d2d', '#ffffff', 'circle', 0, '#ffffff', 'soft'), box('solid', '#2d2d2d', '#ffffff', 'circle', 0, '#ffffff', 'soft'), box('solid', '#2d2d2d', '#ffffff', 'soft', 0, '#ffffff', 'none'), '#ffffff'),
+    look('chrome', '金屬', wall('#9fbee7', '#7a8aba'),
+        box('gradient', '#f0f0f0', '#21242e', 'square', 1, '#3d4f97', 'bevel', '#acace7', 180), box('solid', '#f68d1f', '#21242e', 'square', 1, '#3d4f97', 'bevel'), box('solid', '#8ba1d4', '#21242e', 'square', 1, '#3d4f97', 'bevel'), '#21242e'),
+    look('outline', '外框', wall('#1a1a2e', '#0f3460'),
+        box('none', '#000000', '#ffffff', 'round', 3, '#ffffff', 'none'), box('none', '#000000', '#ffffff', 'round', 3, '#ffffff', 'none'), box('none', '#000000', '#ffffff', 'soft', 1, '#ffffff', 'none'), '#ffffff'),
+    look('pill', '膠囊', wall('#1a1a2e', '#0f3460'),
+        box('solid', '#ffffff', '#1a2a4a', 'circle', 0, '#ffffff', 'soft'), box('solid', '#ffffff', '#1a2a4a', 'circle', 0, '#ffffff', 'soft'), box('glass', '#ffffff', '#ffffff', 'circle', 0, '#ffffff', 'none'), '#ffffff'),
+    look('paper', '手帳', wall('#e8e0cc'),
+        box('solid', '#f6f0e2', '#222222', 'round', 3, '#222222', 'hard'), box('solid', '#f6f0e2', '#222222', 'round', 3, '#222222', 'hard'), box('solid', '#fffaf0', '#222222', 'round', 3, '#222222', 'hard'), '#222222')
+];
+
+const HEX = /^#[0-9a-f]{6}$/i;
+const has = (list, id) => list.some(x => x.id === id);
+const color = (v, fallback) => (typeof v === 'string' && HEX.test(v) ? v.toLowerCase() : fallback);
+const angle = (v, fallback) => (Number.isFinite(v) ? Math.min(360, Math.max(0, Math.round(v))) : fallback);
+const obj = v => (v && typeof v === 'object' ? v : {});
+const oneOf = (list, v, fallback) => (has(list, v) ? v : fallback);
+
+function normalizeFont(raw) {
+    const { source, family } = obj(raw);
+    const rule = { google: /^[A-Za-z0-9 ]{1,60}$/, file: /^[^"\\<>/]{1,100}\.(ttf|otf|woff2?)$/i }[source];
+    return rule && typeof family === 'string' && rule.test(family) ? { source, family } : { source: 'default', family: '' };
+}
+
+function normalizeExtras(r) {
+    const page = obj(r.page), boot = obj(r.boot), layout = obj(r.layout);
+    return {
+        font: normalizeFont(r.font),
+        page: { bg: color(page.bg, ''), ink: color(page.ink, '') }, // App 裡面的背景和字色，空的＝原本
+        dark: r.dark === true,
+        boot: { style: oneOf(BOOTS, boot.style, 'none'), text: typeof boot.text === 'string' ? boot.text.slice(0, 30) : '' },
+        unlock: oneOf(UNLOCKS, r.unlock, 'up'),
+        layout: {
+            ui: oneOf(UI_STYLES, layout.ui, 'ios'),
+            columns: oneOf(COLUMNS, layout.columns, 4),
+            icon: oneOf(ICON_SIZES, layout.icon, 'medium'),
+            labels: layout.labels !== false,
+            dock: oneOf(DOCKS, layout.dock, 3)
+        }
+    };
+}
+
+function normalizeBox(raw, base) {
+    const r = obj(raw);
+    return {
+        fill: has(FILLS, r.fill) ? r.fill : base.fill,
+        c1: color(r.c1, base.c1),
+        c2: color(r.c2, base.c2),
+        angle: angle(r.angle, base.angle),
+        ink: color(r.ink, base.ink),
+        shape: has(SHAPES, r.shape) ? r.shape : base.shape,
+        border: has(BORDERS, r.border) ? r.border : base.border,
+        line: color(r.line, base.line),
+        shadow: has(SHADOWS, r.shadow) ? r.shadow : base.shadow
+    };
+}
+
+function normalizeWall(raw, base) {
+    const r = obj(raw);
+    return { fill: r.fill === 'solid' || r.fill === 'gradient' ? r.fill : base.fill, c1: color(r.c1, base.c1), c2: color(r.c2, base.c2), angle: angle(r.angle, base.angle) };
+}
+
+// 讀進來的東西（瀏覽器存的、之後匯入的檔案）只收認得的值
+export function normalizeDesign(raw) {
+    const r = obj(raw);
+    const base = LOOKS.find(l => l.id === r.look) || LOOKS[0];
+    const known = new Set(APPS.map(a => a.path));
+    const picked = Array.isArray(r.apps) ? r.apps.filter(p => known.has(p)) : DEFAULT_APPS;
+    const icon = normalizeBox(r.icon, base.icon);
+    const overrides = {};
+    for (const [path, value] of Object.entries(obj(r.overrides))) if (known.has(path)) overrides[path] = normalizeBox(value, icon);
+    // 換掉的圖示：Google 圖示名稱，或自己上傳的圖片（和小手機的自訂圖示用同一套檢查）
+    const pictures = {};
+    for (const [path, v] of Object.entries(normalizeIcons({ apps: obj(r.pictures) }).apps)) {
+        if (known.has(path) && (v.icon || v.image)) pictures[path] = v.image ? { image: v.image } : { icon: v.icon };
+    }
+    return {
+        ...normalizeExtras(r),
+        pictures,
+        look: base.id,
+        wall: normalizeWall(r.wall, base.wall),
+        icon,
+        button: normalizeBox(r.button, base.button),
+        dock: normalizeBox(r.dock, base.dock),
+        label: color(r.label, base.label),
+        overrides,
+        apps: [...new Set([...BASE_APPS.filter(p => !picked.includes(p)), ...picked])]
+    };
+}
+
+export function applyLook(design, id) {
+    const l = LOOKS.find(x => x.id === id) || LOOKS[0];
+    return { ...design, look: l.id, wall: { ...l.wall }, icon: { ...l.icon }, button: { ...l.button }, dock: { ...l.dock }, label: l.label, overrides: {} };
+}
+
+export const iconStyle = (design, path) => design.overrides[path] || design.icon;
+
+export function fillCss({ fill, c1, c2, angle: a }) {
+    if (fill === 'gradient') return `linear-gradient(${a}deg, ${c1}, ${c2})`;
+    if (fill === 'glass') return `rgba(${[1, 3, 5].map(i => parseInt(c1.slice(i, i + 2), 16)).join(', ')}, 0.2)`;
+    if (fill === 'none') return 'transparent';
+    return c1;
+}
+
+// pill：按鈕和 Dock 是長條的，「圓」在它們身上是膠囊形
+export function boxCss(b, { pill = false } = {}) {
+    const shape = SHAPES.find(s => s.id === b.shape) || SHAPES[1];
+    const shadow = {
+        none: 'none',
+        soft: '0 4px 14px rgba(0, 0, 0, 0.28)',
+        hard: '4px 4px 0 rgba(0, 0, 0, 0.85)',
+        bevel: 'inset 2px 2px 0 rgba(255, 255, 255, 0.65), inset -2px -2px 0 rgba(0, 0, 0, 0.35)',
+        glow: `0 0 14px ${b.line}`
+    }[b.shadow];
+    const glass = b.fill === 'glass' ? ' backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%);' : '';
+    return `background: ${fillCss(b)}; color: ${b.ink}; border-radius: ${pill && shape.pill ? shape.pill : shape.r}; border: ${b.border ? `${b.border}px solid ${b.line}` : 'none'}; box-shadow: ${shadow};${glass}`;
+}
+
+// ───── 色輪 ─────
+// h：0～360，s、v：0～1
+export function hsvToHex(h, s, v) {
+    const f = n => {
+        const k = (n + h / 60) % 6;
+        return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, '0');
+    };
+    return '#' + f(5) + f(3) + f(1);
+}
+
+export function hexToHsv(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const v = Math.max(r, g, b), d = v - Math.min(r, g, b);
+    let h = 0;
+    if (d) h = v === r ? ((g - b) / d + 6) % 6 : v === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return { h: h * 60, s: v ? d / v : 0, v };
+}
+
+// ───── 套到訂製版手機 ─────
+// 不用 !important：使用者之後在手機裡選的桌布、按鈕樣式、圖示顏色照樣優先
+export function designCss(d) {
+    const HOME = '.home-screen.home-screen';
+    const { columns, icon: size, labels, dock } = d.layout;
+    const px = ICON_SIZES.find(z => z.id === size).px;
+    const extra = [
+        // 和小手機「外觀」的字型規則同一個範圍；不加 !important，之後在手機裡另外選字型時照那邊的
+        d.font.source === 'google' && `html[data-maker-font] #app :where(*:not(i):not(.material-icons):not(.material-symbols-outlined):not([class^="fa"]):not([class*=" fa-"])) { font-family: "${d.font.family}", "Noto Sans TC", sans-serif !important; }`,
+        columns !== 4 && `${HOME} .home-content .home-app-grid { grid-template-columns: repeat(${columns}, 1fr); }`,
+        size !== 'medium' && `${HOME} .home-content .home-app-icon-bg { width: min(${px}px, 17vw); height: min(${px}px, 17vw); }`,
+        !labels && `${HOME} .home-content .home-app-label { display: none; }`,
+        dock === 0 && `${HOME} .home-content .home-dock { display: none; }`
+    ].filter(Boolean);
+    const tile = (scope, box) => [`${scope} { ${boxCss(box)} }`, `${scope} .text-white { color: ${box.ink}; }`];
+    return [
+        `${HOME} .home-wallpaper, .lock-screen.lock-screen .lock-wallpaper { background: ${fillCss(d.wall)}; }`,
+        ...tile(`${HOME} .home-content :is(.home-app-icon-bg, .home-dock-icon-bg)`, d.icon),
+        ...Object.entries(d.overrides).flatMap(([path, box]) => tile(`${HOME} .home-content [data-path="${path}"] > :is(.home-app-icon-bg, .home-dock-icon-bg)`, box)),
+        `.lock-screen.lock-screen :is(.lock-time, .lock-date, .lock-unlock-hint, .lock-unlock-hint span) { color: ${d.label}; text-shadow: none; }`,
+        `${HOME} .home-content .home-dock { ${boxCss(d.dock, { pill: true })} }`,
+        `${HOME} .home-content :is(.home-app-label, .home-glance-date) { color: ${d.label}; text-shadow: none; }`,
+        `html body .ios-btn-primary.ios-btn-primary { ${boxCss(d.button, { pill: true })} }`,
+        ...extra
+    ].join('\n');
+}
+
+// navPaths：小手機裡所有 App 的路徑。沒選到的收起來（資料不刪）
+export function phoneSettings(d, navPaths) {
+    return {
+        layout: { order: [...d.apps], hidden: navPaths.filter(p => !d.apps.includes(p)), dock: d.apps.slice(0, d.layout.dock) },
+        icons: { all: {}, apps: d.pictures }
+    };
+}
+
+export const googleFontHref = family => `https://fonts.googleapis.com/css2?family=${family.trim().replace(/ +/g, '+')}&display=swap`;
+
+// 寫進小手機「外觀」設定的部分
+export const appearancePatch = d => ({ ui: d.layout.ui, mode: d.dark ? 'dark' : 'light', bg: d.page.bg, ink: d.page.ink, font: d.font.source === 'file' ? 'user' : 'system' });
+
+// 下載的設定檔：{ ...設定, files: { 'font-file', 'boot-file' } }
+export function parseDesignFile(text) {
+    try {
+        const raw = JSON.parse(text);
+        return raw && LOOKS.some(l => l.id === raw.look) ? { design: normalizeDesign(raw), files: pickFiles(raw.files) } : null;
+    } catch { return null; }
+}

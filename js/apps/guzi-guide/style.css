@@ -1,0 +1,168 @@
+.guzi-app, .gz-focus-layer { --guzi-bg: #fff3e0; --guzi-card: #fff; --guzi-text: #e65100; --guzi-muted: #bf360c; --guzi-accent: #ff6d00; }
+:where(body[data-app="guzi-guide"]) .guzi-app .page { background: var(--guzi-bg); min-height: calc(var(--app-h, 100vh) - 96px); padding: 16px; }
+.stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+.stat-card { background: var(--guzi-card); padding: 12px 8px; border-radius: 8px; text-align: center; }
+:where(body[data-app="guzi-guide"]) .stat-label { display: block; font-size: 11px; color: var(--guzi-muted); margin-bottom: 4px; }
+:where(body[data-app="guzi-guide"]) .stat-value { font-size: 18px; font-weight: 700; color: var(--guzi-text); }
+.total-count { background: var(--guzi-card); padding: 16px; border-radius: 12px; display: flex; justify-content: space-between; margin-bottom: 16px; font-weight: 600; }
+.total { font-size: 20px; color: var(--guzi-text); }
+.item-list { background: var(--guzi-card); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.item-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #ffe0b2; }
+:where(body[data-app="guzi-guide"]) .item-name { color: var(--guzi-text); }
+.item-cat { font-size: 12px; color: var(--guzi-muted); }
+.empty-items { text-align: center; color: var(--guzi-muted); padding: 20px; }
+:where(body[data-app="guzi-guide"]) .add-btn { width: 100%; padding: 14px; background: var(--guzi-accent); color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.stat-card { border: 2px solid transparent; cursor: pointer; }
+.stat-card.active { border-color: var(--guzi-accent); }
+.item-row { align-items: center; gap: 10px; }
+:where(body[data-app="guzi-guide"]) .item-row .item-name { flex: 1; }
+.item-del { background: none; border: none; color: #d33; font-size: 12px; cursor: pointer; }
+.empty-items { text-align: center; color: var(--guzi-muted); padding: 16px; }
+
+/* ───── 谷子店與抽賞（gz- 開頭）───── */
+.guzi-app, .gz-focus-layer { --gz-ink: #3a2f28; --gz-muted: #8a7a6e; --gz-line: rgba(0, 0, 0, 0.08); }
+.gz-tabs { display: flex; background: var(--guzi-card); border-bottom: 1px solid var(--gz-line); }
+.gz-tabs button { flex: 1; padding: 12px 0; background: none; border: none; border-bottom: 2px solid transparent; font-size: 14px; color: var(--gz-muted); cursor: pointer; }
+.gz-tabs button.active { color: var(--guzi-accent); border-bottom-color: var(--guzi-accent); font-weight: 600; }
+.gz-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 12px; }
+.gz-chip { flex: none; padding: 6px 14px; border-radius: 16px; border: 1px solid var(--gz-line); background: var(--guzi-card); color: var(--gz-ink); font-size: 13px; cursor: pointer; }
+.gz-chip.on { background: var(--guzi-accent); border-color: var(--guzi-accent); color: #fff; }
+.gz-card { background: var(--guzi-card); border-radius: 12px; padding: 14px; margin-bottom: 12px; color: var(--gz-ink); }
+.gz-muted { color: var(--gz-muted); font-size: 12px; }
+.gz-char-head { display: flex; align-items: center; gap: 10px; }
+.gz-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.gz-avatar-text { display: inline-flex; align-items: center; justify-content: center; background: #f1e6da; color: var(--gz-muted); font-weight: 600; }
+.gz-char-info { display: flex; flex-direction: column; min-width: 0; }
+.gz-char-info small { color: var(--gz-muted); font-size: 12px; }
+.gz-fav { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--gz-line); align-items: flex-start; }
+.gz-fav > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gz-fav small { color: var(--gz-muted); font-size: 12px; }
+.gz-star { color: #d9a441; font-size: 18px; line-height: 1.2; }
+.gz-rar { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #fff; vertical-align: middle; background: #a39689; }
+.gz-rar-rare { background: #3d7f8c; }
+.gz-rar-limited { background: #7a5a8c; }
+.gz-rar-hidden { background: #b5532f; }
+.gz-btn { padding: 10px 14px; border: none; border-radius: 10px; background: var(--guzi-accent); color: #fff; font-size: 14px; cursor: pointer; }
+.gz-btn:disabled { opacity: 0.6; cursor: default; }
+.gz-big { width: 100%; padding: 13px; font-weight: 600; margin-bottom: 12px; }
+.gz-visit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.gz-visit-head small { color: var(--gz-muted); font-size: 12px; }
+.gz-story { margin: 8px 0; line-height: 1.6; font-size: 14px; }
+.gz-line { font-size: 13px; line-height: 1.7; margin-top: 4px; }
+.gz-line small { display: block; color: var(--gz-muted); }
+.gz-section { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 2px 8px; }
+.gz-section h2 { margin: 0; font-size: 15px; color: var(--gz-ink); }
+.gz-section small { color: var(--gz-muted); font-size: 12px; }
+.gz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+.gz-tile { background: var(--guzi-card); border-radius: 12px; padding: 10px; color: var(--gz-ink); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gz-art { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+.gz-tile-name { font-size: 13px; line-height: 1.4; word-break: break-all; }
+.gz-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.gz-tags .gz-rar { margin-left: 0; }
+.gz-tag { font-size: 11px; color: var(--gz-muted); }
+.gz-tile-foot { display: flex; justify-content: space-between; align-items: baseline; }
+.gz-tile-foot small { color: var(--gz-muted); font-size: 11px; }
+.gz-hint { text-align: center; color: var(--gz-muted); font-size: 12px; margin: 4px 0 16px; line-height: 1.6; }
+.gz-fav .gz-rar { align-self: flex-start; margin-left: 0; }
+
+/* ───── 設計編輯器 ───── */
+.gz-tabs button { padding-left: 0; padding-right: 0; }
+.gz-thumb { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: repeating-conic-gradient(#f3ece4 0 25%, #fff 0 50%) 0 0 / 10px 10px; flex: none; }
+.gz-banner { border: 1px solid var(--guzi-accent); }
+.gz-versions { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.gz-ver { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border-radius: 10px; border: 2px solid var(--gz-line); background: var(--guzi-card); color: var(--gz-ink); cursor: pointer; font-size: 12px; }
+.gz-ver.on { border-color: var(--guzi-accent); }
+.gz-ver canvas { height: 64px; width: auto; max-width: 80px; }
+.gz-ver span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gz-ver small { color: var(--gz-muted); font-size: 11px; }
+.gz-banner .gz-actions { margin-top: 10px; }
+.gz-editor { display: flex; flex-direction: column; gap: 4px; }
+.gz-editor .gz-chips { padding-bottom: 8px; flex-wrap: wrap; overflow: visible; }
+.gz-stage { display: flex; justify-content: center; align-items: center; padding: 14px; margin-bottom: 8px; border-radius: 12px; background: repeating-conic-gradient(#f3ece4 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+.gz-canvas { display: block; touch-action: none; }
+.gz-desc { display: flex; gap: 8px; align-items: center; }
+.gz-desc .gz-name { flex: 1; min-width: 0; }
+.gz-desc .gz-btn { white-space: nowrap; margin: 0; }
+.gz-btn[hidden] { display: none; }
+.gz-note { color: #b5532f; font-size: 12px; line-height: 1.6; margin: 4px 2px 10px; }
+.gz-note:empty { display: none; }
+.gz-tile-foot .gz-warn { color: #b5532f; }
+.gz-stage3d { height: 300px; margin-bottom: 8px; border-radius: 12px; overflow: hidden; background: repeating-conic-gradient(#f3ece4 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+.gz-stage[hidden], .gz-stage3d[hidden] { display: none; }
+.gz-stage3d.gz-big { height: min(72vh, 560px); }
+.gz-studio .gz-chips { flex-wrap: wrap; overflow: visible; padding-bottom: 6px; }
+.gz-studio-more { margin-bottom: 8px; }
+.gz-studio-more summary { cursor: pointer; font-size: 13px; color: var(--gz-muted); padding: 2px 2px 6px; }
+.gz-studio-more .gz-slider { margin-bottom: 6px; }
+.gz-studio-more .gz-slider span { width: 64px; }
+.gz-label { font-size: 12px; color: var(--gz-muted); margin: 4px 2px 6px; }
+.gz-label small { margin-left: 4px; }
+.gz-swatches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.gz-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--gz-line); cursor: pointer; padding: 0; }
+.gz-swatch.on { border-color: var(--guzi-accent); box-shadow: 0 0 0 2px #fff inset; }
+.gz-colorpick { width: 32px; height: 28px; padding: 0; border: 1px solid var(--gz-line); border-radius: 6px; background: none; cursor: pointer; }
+.gz-panel { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.gz-props { display: flex; flex-direction: column; gap: 10px; }
+.gz-slider { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.gz-slider span { width: 44px; flex: none; color: var(--gz-muted); }
+.gz-slider input[type=range] { flex: 1; min-width: 0; accent-color: var(--guzi-accent); }
+.gz-slider output { width: 48px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.gz-name { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--gz-line); border-radius: 10px; font-size: 15px; background: var(--guzi-card); color: var(--gz-ink); }
+.gz-select { width: 100%; padding: 10px; border: 1px solid var(--gz-line); border-radius: 10px; font-size: 15px; background: var(--guzi-card); color: var(--gz-ink); }
+.gz-emojis { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.gz-emoji { padding: 4px 0; font-size: 20px; background: none; border: 1px solid var(--gz-line); border-radius: 8px; cursor: pointer; }
+.gz-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.gz-actions .gz-btn { flex: 1; padding: 10px 6px; white-space: nowrap; }
+.gz-ghost { background: var(--guzi-card); color: var(--gz-ink); border: 1px solid var(--gz-line); }
+.gz-more { width: 100%; margin-top: 12px; }
+.gz-pickbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-shadow: 0 -12px 0 var(--guzi-bg); } /* 黏住時，頁面內距的空隙用底色蓋住，才不會露出捲動中的列 */
+.gz-pickbar .gz-btn { flex: 1; min-width: 0; padding: 8px 6px; font-size: 13px; white-space: nowrap; }
+.gz-pickcount { flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; }
+.gz-pickcount small { color: var(--gz-muted); font-size: 12px; }
+.gz-check { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--guzi-accent); pointer-events: none; }
+.item-row.gz-picked { box-shadow: inset 3px 0 0 var(--guzi-accent); }
+.gz-layers { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; }
+.gz-layer { text-align: left; padding: 9px 12px; border: 1px solid var(--gz-line); border-radius: 10px; background: var(--guzi-card); color: var(--gz-ink); font-size: 13px; cursor: pointer; }
+.gz-layer.on { border-color: var(--guzi-accent); background: #fff6ee; }
+.gz-editor > .gz-actions { margin: 8px 0 24px; }
+.gz-slider input[type=range] { color-scheme: light; }
+.gz-tile .gz-btn { padding: 8px; font-size: 13px; margin-top: 2px; }
+.gz-art-thumb { background: #f6f1e8; display: flex; align-items: center; justify-content: center; }
+.gz-art-thumb img { width: 100%; height: 100%; object-fit: contain; }
+/* ───── 店面：營業時間與看店的人 ───── */
+.gz-shopcfg summary { cursor: pointer; display: flex; flex-direction: column; gap: 2px; list-style: none; }
+.gz-shopcfg summary::-webkit-details-marker { display: none; }
+.gz-shopcfg summary small { color: var(--gz-muted); font-size: 12px; }
+.gz-shopcfg[open] summary { margin-bottom: 8px; }
+.gz-shopcfg .gz-chips { flex-wrap: wrap; overflow: visible; padding-bottom: 6px; }
+.gz-shopcfg .gz-btn { margin-top: 6px; width: 100%; }
+.gz-times { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.gz-times .gz-name { flex: 1; min-width: 0; }
+.gz-stars { color: #d9a441; letter-spacing: 1px; font-weight: 400; }
+.gz-pre { color: #b5532f; }
+.gz-serial { display: block; font-size: 11px; color: var(--gz-muted); font-weight: 400; }
+
+/* ───── 圖鑑：搜尋與整理、統計、詳情頁 ───── */
+.gz-ctl .gz-chips { flex-wrap: wrap; overflow: visible; padding-bottom: 6px; }
+.gz-ctl .gz-name { margin-bottom: 6px; }
+.gz-stats summary { cursor: pointer; display: flex; flex-direction: column; gap: 2px; list-style: none; }
+.gz-stats summary::-webkit-details-marker { display: none; }
+.gz-stats summary small { color: var(--gz-muted); font-size: 12px; }
+.gz-stats[open] summary { margin-bottom: 6px; }
+.item-row.gz-clickable { cursor: pointer; }
+.gz-detail { padding: 16px; display: flex; flex-direction: column; gap: 10px; color: var(--gz-ink); }
+.gz-detail-flat { display: flex; align-items: center; justify-content: center; min-height: 160px; max-height: 300px; border-radius: 12px; overflow: hidden; background: repeating-conic-gradient(#f3ece4 0 25%, #fff 0 50%) 0 0 / 16px 16px; font-size: 64px; }
+.gz-detail-flat img, .gz-detail-flat canvas { max-width: 100%; max-height: 300px; object-fit: contain; }
+.gz-detail-flat[hidden] { display: none; }
+.gz-detail-head { display: flex; align-items: center; gap: 6px; font-size: 16px; }
+.gz-detail-head .gz-rar { margin-left: 0; }
+.gz-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--gz-line); font-size: 13px; }
+.gz-rows span { color: var(--gz-muted); flex: none; }
+.gz-rows b { font-weight: 500; text-align: right; word-break: break-all; }
+.gz-size { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; font-size: 13px; }
+.gz-size label { display: flex; align-items: center; gap: 6px; color: var(--gz-muted); }
+.gz-size input { width: 72px; padding: 6px 8px; border: 1px solid var(--gz-line); border-radius: 8px; background: var(--guzi-card); color: var(--gz-ink); font-size: 14px; }
+.gz-focus-layer { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); background: var(--guzi-bg); }
+.gz-focus-layer .gz-stage3d { flex: 1; min-height: 0; height: auto; margin: 0; border-radius: 0; }
+.gz-focus-layer .gz-studio { flex: none; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--guzi-bg); }
+.gz-focus-layer .gz-studio-more { display: none; }

@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Noto Sans TC", sans-serif; background: #e9e9ec; color: #1d1d1f; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; height: 53px; padding: 0 14px; background: #fff; border-bottom: 1px solid #ddd; }
+header h1 { margin: 0 auto 0 0; font-size: 18px; white-space: nowrap; }
+header button { border: 1px solid #ccc; background: #fff; border-radius: 8px; padding: 5px 10px; font-size: 12px; }
+header button:disabled { opacity: 0.45; }
+
+main { display: grid; grid-template-columns: 290px 1fr 300px; align-items: start; }
+.mk-side { position: sticky; top: 53px; height: calc(100vh - 53px); overflow: auto; padding: 12px; background: #fff; }
+.mk-side details { border-bottom: 1px solid #eee; padding: 4px 0 10px; }
+.mk-side summary { cursor: pointer; padding: 6px 0; font-size: 14px; font-weight: 700; }
+.mk-side input[type="text"] { width: 100%; margin: 8px 0 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+.mk-stage { display: flex; flex-direction: column; align-items: center; padding: 18px 8px; }
+.mk-hint { color: #666; font-size: 12px; }
+
+.phone { position: relative; width: 316px; height: 616px; display: flex; flex-direction: column; padding: 16px 12px 10px; border: 8px solid #111; border-radius: 42px; overflow: hidden; cursor: pointer; }
+.mk-date { align-self: flex-start; margin: 4px 4px 12px; font-size: 16px; }
+.mk-grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 12px 4px; align-content: start; padding: 5px; }
+.mk-app { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.mk-icon { flex: none; width: var(--icon, 50px); height: var(--icon, 50px); display: flex; align-items: center; justify-content: center; }
+.mk-icon .material-symbols-outlined { font-size: 28px; pointer-events: none; }
+.mk-label { max-width: 64px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; }
+.mk-page { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 8px 6px; padding: 10px; border-radius: 14px; font-size: 13px; text-align: center; }
+.mk-button { padding: 8px; font-weight: 600; }
+.mk-dock { flex: none; display: flex; justify-content: space-around; padding: 8px; }
+.mk-sel { outline: 2px solid #0a84ff; outline-offset: 2px; }
+.phone.mk-sel { outline-offset: 3px; }
+
+.mk-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mk-look { padding: 3px; border: 2px solid transparent; border-radius: 12px; background: none; font-size: 12px; }
+.mk-look.on { border-color: #0a84ff; }
+.mk-mini { height: 62px; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; align-content: center; gap: 7px 0; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; overflow: hidden; }
+.mk-mini i { width: 46px; height: 46px; zoom: 0.5; }
+.mk-mini b { grid-column: 1 / -1; width: 100px; height: 22px; zoom: 0.5; }
+
+.mk-apps { display: flex; flex-wrap: wrap; gap: 6px; }
+.mk-pick { display: flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid #ccc; border-radius: 999px; background: #fff; font-size: 12px; }
+.mk-pick .material-symbols-outlined { font-size: 16px; }
+.mk-pick.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+.mk-pick:disabled { opacity: 0.6; }
+
+.mk-head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.mk-done { border: 0; border-radius: 8px; padding: 5px 14px; background: #0a84ff; color: #fff; }
+.mk-row { margin: 10px 0; }
+.mk-name { display: block; margin-bottom: 4px; color: #666; font-size: 12px; }
+.mk-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.mk-seg button { padding: 5px 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; font-size: 12px; }
+.mk-seg button.on { border-color: #0a84ff; box-shadow: 0 0 0 1px #0a84ff; }
+.mk-seg button > i { display: block; width: 28px; height: 28px; margin: 2px auto; background: #555; }
+.mk-chip { display: flex; align-items: center; gap: 6px; }
+.mk-chip i { width: 18px; height: 18px; border: 1px solid rgba(0, 0, 0, 0.3); border-radius: 50%; }
+.mk-color { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 12px 0; }
+.mk-wheel { position: relative; width: 168px; height: 168px; border-radius: 50%; touch-action: none; cursor: crosshair; background: radial-gradient(circle closest-side, #fff, rgba(255, 255, 255, 0)), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.mk-knob { position: absolute; width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 4px rgba(0, 0, 0, 0.7); transform: translate(-50%, -50%); pointer-events: none; }
+input[type="range"] { width: 100%; }
+.mk-bright { -webkit-appearance: none; appearance: none; height: 16px; border-radius: 8px; }
+.mk-bright::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border: 3px solid #fff; border-radius: 50%; background: transparent; box-shadow: 0 0 4px rgba(0, 0, 0, 0.7); }
+.mk-reset { width: 100%; margin-top: 8px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; background: #f6f6f7; font-size: 12px; }
+
+dialog { width: min(440px, 92vw); max-height: 80vh; padding: 14px; border: 0; border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+dialog input[type="text"] { width: 100%; margin: 10px 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+dialog li { margin: 12px 0; }
+.mk-go { display: block; width: 100%; margin-top: 6px; padding: 9px; border: 1px solid #1d1d1f; border-radius: 8px; background: #1d1d1f; color: #fff; font: inherit; text-align: center; text-decoration: none; }
+.mk-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin: 10px 0; }
+.mk-icons button { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0; overflow: hidden; border: 1px solid #ddd; border-radius: 10px; background: #fff; }
+
+/* 手機：畫面放最上面，屬性面板變成抽屜 */
+@media (max-width: 860px) {
+    header h1 { font-size: 16px; }
+    header button { padding: 4px 8px; font-size: 11px; }
+    main { display: flex; flex-direction: column; align-items: stretch; }
+    .mk-stage { order: -1; }
+    .mk-side { position: static; height: auto; }
+    #panel { display: none; }
+    #panel.open { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 48vh; overflow: auto; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.3); }
+    #panel.open.top { top: 0; bottom: auto; border-radius: 0 0 16px 16px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>訂製機｜SIIOS</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/icon.svg">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="maker.css">
+</head>
+<body>
+  <header>
+    <h1>訂製機</h1>
+    <button type="button" id="undo">上一步</button>
+    <button type="button" id="restart">全部重來</button>
+    <button type="button" id="download">下載安裝版</button>
+  </header>
+  <main>
+    <aside class="mk-side">
+      <details open><summary>風格</summary><div class="mk-looks" id="looks"></div></details>
+      <details><summary>字型</summary><div id="font"></div></details>
+      <details><summary>開機與解鎖</summary><div id="boot"></div></details>
+      <details><summary>排版</summary><div id="layout"></div></details>
+      <details><summary>要裝哪些功能</summary><div class="mk-apps" id="apps"></div></details>
+    </aside>
+    <section class="mk-stage">
+      <div class="phone" id="phone" data-kind="wall"></div>
+      <p class="mk-hint">點手機上的桌布、圖示、按鈕、Dock、文字、卡片，就能直接改</p>
+    </section>
+    <aside class="mk-side" id="panel"></aside>
+  </main>
+  <dialog id="dialog"></dialog>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <script type="module" src="maker.js"></script>
+</body>
+</html>

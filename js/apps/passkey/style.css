@@ -1,0 +1,17 @@
+.passkey-app { --pass-bg: #e3f2fd; --pass-card: #fff; --pass-text: #0d47a1; --pass-muted: #1565c0; --pass-accent: #1976d2; }
+:where(body[data-app="passkey"]) .passkey-app .page { background: var(--pass-bg); min-height: calc(var(--app-h, 100vh) - 96px); padding: 16px; }
+.info-card { background: var(--pass-card); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 16px; }
+.info-card i { font-size: 48px; color: var(--pass-accent); margin-bottom: 16px; }
+.info-card p { color: var(--pass-muted); font-size: 14px; line-height: 1.5; }
+.create-btn { width: 100%; padding: 14px; background: var(--pass-accent); color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 16px; }
+.key-list { background: var(--pass-card); border-radius: 12px; padding: 16px; }
+.key-list h3 { font-size: 14px; color: var(--pass-muted); margin-bottom: 12px; }
+.key-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #bbdefb; }
+.key-name { color: var(--pass-text); font-weight: 500; }
+.key-date { font-size: 12px; color: var(--pass-muted); }
+.empty-keys { text-align: center; color: var(--pass-muted); padding: 20px; }
+.key-item { align-items: center; gap: 10px; }
+.key-item > div:first-child { flex: 1; }
+.key-actions { display: flex; gap: 6px; }
+.key-btn { background: none; border: 1px solid #90caf9; border-radius: 6px; padding: 4px 8px; font-size: 12px; color: var(--pass-text); cursor: pointer; }
+.key-btn.danger { color: #d33; border-color: #e5b5b5; }
