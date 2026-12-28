@@ -16,17 +16,27 @@
     <button type="button" id="download">下載安裝版</button>
   </header>
   <main>
-    <aside class="mk-side">
-      <details open><summary>風格</summary><div class="mk-looks" id="looks"></div></details>
-      <details><summary>字型</summary><div id="font"></div></details>
-      <details><summary>開機與解鎖</summary><div id="boot"></div></details>
-      <details><summary>排版</summary><div id="layout"></div></details>
-      <details><summary>外框（電腦／平板）</summary><div id="frame"></div></details>
-      <details><summary>要裝哪些功能</summary><div class="mk-apps" id="apps"></div></details>
+    <aside class="mk-side mk-left">
+      <nav class="mk-nav">
+        <span class="mk-name">1. 選畫面</span>
+        <div class="mk-list" id="screens"></div>
+        <span class="mk-name">2. 選要改的零件</span>
+        <div class="mk-list" id="parts"></div>
+      </nav>
+      <div class="mk-more">
+        <details open data-screen="home"><summary>排版</summary><div id="layout"></div></details>
+        <details data-screen="home"><summary>要裝哪些功能</summary><div class="mk-apps" id="apps"></div></details>
+        <details open data-screen="lock"><summary>開機與解鎖</summary><div id="boot"></div></details>
+        <details open data-screen="chat"><summary>貼圖</summary><div id="stickers"></div></details>
+        <h2>整支手機</h2>
+        <details open><summary>風格</summary><div class="mk-looks" id="looks"></div></details>
+        <details><summary>字型</summary><div id="font"></div></details>
+        <details><summary>我的圖庫</summary><div id="gallery"></div></details>
+      </div>
     </aside>
     <section class="mk-stage">
       <div class="mk-shell" id="shell" data-kind="shell"><div class="phone" id="phone" data-kind="wall"></div></div>
-      <p class="mk-hint">點手機上的桌布、圖示、按鈕、Dock、文字、卡片、外框，就能直接改</p>
+      <p class="mk-hint">點畫面上的零件就能改</p>
     </section>
     <aside class="mk-side" id="panel"></aside>
   </main>

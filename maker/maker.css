@@ -28,16 +28,41 @@ main { display: grid; grid-template-columns: 290px 1fr 300px; align-items: start
 .mk-home { bottom: 12px; width: 46px; height: 46px; box-sizing: border-box; border: 3px solid rgba(128, 128, 128, 0.7); border-radius: 50%; }
 .phone { position: relative; box-sizing: border-box; width: 300px; max-width: 100%; height: 600px; display: flex; flex-direction: column; padding: 16px 12px 10px; overflow: hidden; cursor: pointer; }
 .mk-date { align-self: flex-start; margin: 4px 4px 12px; font-size: 16px; }
-.mk-grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 12px 4px; align-content: start; padding: 5px; }
+.mk-grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 12px 4px; align-content: start; padding: 5px; }
 .mk-app { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
-.mk-icon { flex: none; width: var(--icon, 50px); height: var(--icon, 50px); display: flex; align-items: center; justify-content: center; }
+.mk-icon { flex: none; width: min(var(--icon, 50px), 100%); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
 .mk-icon .material-symbols-outlined { font-size: 28px; pointer-events: none; }
 .mk-label { max-width: 64px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; }
-.mk-page { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 8px 6px; padding: 10px; border-radius: 14px; font-size: 13px; text-align: center; }
+.mk-title { flex: none; margin-bottom: 10px; font-size: 16px; font-weight: 700; text-align: center; }
+.mk-card { flex: none; display: flex; flex-direction: column; border-radius: 12px; background: rgba(127, 127, 127, 0.14); }
+.mk-card span { padding: 10px 12px; font-size: 13px; }
+.mk-card span + span { border-top: 1px solid rgba(127, 127, 127, 0.25); }
+.phone p { margin: 14px 4px; font-size: 13px; text-align: center; }
+.mk-lock { display: flex; flex-direction: column; align-items: center; margin-top: 40px; font-size: 15px; }
+.mk-lock b { font-size: 68px; line-height: 1.1; }
+.mk-unlock { margin-top: auto; padding-bottom: 14px; font-size: 13px; text-align: center; }
+.mk-sticker { align-self: flex-start; max-width: 110px; max-height: 110px; margin-top: 8px; }
+.mk-input { margin-top: auto; padding: 9px 14px; border-radius: 999px; background: #f0f0f0; color: #888; font-size: 12px; }
 .mk-button { padding: 8px; font-weight: 600; }
 .mk-dock { flex: none; display: flex; justify-content: space-around; padding: 8px; }
+.mk-bubble { max-width: 80%; margin-top: 8px; padding: 8px 12px; font-size: 13px; text-align: left; }
+.mk-bubble.them { align-self: flex-start; }
+.mk-bubble.me { align-self: flex-end; }
+.mk-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mk-thumb-wrap { position: relative; }
+.mk-thumb { display: block; width: 56px; height: 56px; border: 2px solid #ddd; border-radius: 10px; background: #eee center / cover no-repeat; }
+.mk-thumb.on { border-color: #0a84ff; }
+.mk-x { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 11px; }
 .mk-sel { outline: 2px solid #0a84ff; outline-offset: 2px; }
 .phone.mk-sel { outline-offset: 3px; }
+
+/* 左邊：先選畫面、再選零件（像 Figma 的頁面和圖層） */
+.mk-nav { padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+.mk-nav .mk-name { margin-top: 6px; }
+.mk-list { display: flex; flex-direction: column; gap: 2px; }
+.mk-list button { padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: none; font-size: 13px; text-align: left; }
+.mk-list button.on { border-color: #0a84ff; background: #e8f2ff; color: #0a64d0; font-weight: 700; }
+.mk-more h2 { margin: 18px 0 2px; color: #666; font-size: 12px; }
 
 .mk-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .mk-look { padding: 3px; border: 2px solid transparent; border-radius: 12px; background: none; font-size: 12px; }
@@ -75,6 +100,9 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
 dialog input[type="text"] { width: 100%; margin: 10px 0; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
 dialog li { margin: 12px 0; }
 .mk-go { display: block; width: 100%; margin-top: 6px; padding: 9px; border: 1px solid #1d1d1f; border-radius: 8px; background: #1d1d1f; color: #fff; font: inherit; text-align: center; text-decoration: none; }
+.mk-check { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.mk-check input { flex: none; width: 18px; height: 18px; }
+dialog > strong { display: block; margin-top: 12px; }
 .mk-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin: 10px 0; }
 .mk-icons button { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0; overflow: hidden; border: 1px solid #ddd; border-radius: 10px; background: #fff; }
 
@@ -85,7 +113,15 @@ dialog li { margin: 12px 0; }
     main { display: flex; flex-direction: column; align-items: stretch; }
     .mk-stage { order: -1; }
     .mk-side { position: static; height: auto; }
+    /* 畫面和零件兩排按鈕放在預覽上面，其他設定在預覽下面 */
+    .mk-left { display: contents; }
+    .mk-nav { order: -2; position: sticky; top: 53px; z-index: 4; padding: 4px 10px 8px; background: #fff; }
+    .mk-nav .mk-name { margin: 2px 0; }
+    .mk-list { flex-direction: row; gap: 6px; overflow-x: auto; }
+    .mk-list button { flex: none; padding: 4px 12px; border-color: #ccc; border-radius: 999px; font-size: 12px; }
+    .mk-more { padding: 12px; background: #fff; }
+    .phone { height: clamp(420px, calc(100vh - 230px), 600px); }
     #panel { display: none; }
-    #panel.open { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 48vh; overflow: auto; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.3); }
+    #panel.open { display: block; position: fixed; z-index: 10; left: 0; right: 0; top: auto; bottom: 0; max-height: 48vh; overflow: auto; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.3); }
     #panel.open.top { top: 0; bottom: auto; border-radius: 0 0 16px 16px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); }
 }
