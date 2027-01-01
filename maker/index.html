@@ -42,6 +42,18 @@
   </main>
   <dialog id="dialog"></dialog>
   <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <dialog id="cover" aria-label="訂製機">
+    <h2 class="cv-title">訂製機</h2>
+    <p class="cv-lead">不用寫 CSS，點哪裡改哪裡。</p>
+    <div class="cv-sway">
+      <button type="button" class="cv-tilt" aria-label="換下一種風格">
+        <span class="cv-phone"><i class="cv-sheen"></i><i class="cv-foil"></i></span>
+      </button>
+    </div>
+    <p class="cv-name" aria-hidden="true"></p>
+    <button type="button" class="cv-go">開始訂製</button>
+  </dialog>
+  <script type="module" src="cover.js"></script>
   <script type="module" src="maker.js"></script>
 </body>
 </html>
