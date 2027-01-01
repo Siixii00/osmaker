@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my:sxios-v202612290317';
+const CACHE_NAME = 'my:sxios-v202701010406';
 
 // 啟動所需的東西（Tailwind 建置好的 CSS、idb、圖示與字型、three.js、JSZip）都已自架，安裝時就一起快取，第一次安裝完就能離線；不再連任何外部程式庫網站。
 
@@ -61,6 +61,7 @@ const APP_ASSETS = [
   '/osmaker/js/apps/chats/studio.js',
   '/osmaker/js/apps/chats/style.css',
   '/osmaker/js/apps/chats/voice-call.js',
+  '/osmaker/js/apps/chats/world-ui.js',
   '/osmaker/js/apps/chrome/index.js',
   '/osmaker/js/apps/chrome/style.css',
   '/osmaker/js/apps/community/index.js',
@@ -120,6 +121,7 @@ const APP_ASSETS = [
   '/osmaker/js/apps/guzi-guide/data.js',
   '/osmaker/js/apps/guzi-guide/design-run.js',
   '/osmaker/js/apps/guzi-guide/design.js',
+  '/osmaker/js/apps/guzi-guide/diecut.js',
   '/osmaker/js/apps/guzi-guide/disc-core.js',
   '/osmaker/js/apps/guzi-guide/form3d.js',
   '/osmaker/js/apps/guzi-guide/hdr.js',
@@ -175,6 +177,7 @@ const APP_ASSETS = [
   '/osmaker/js/apps/legal/index.js',
   '/osmaker/js/apps/lofter/feed.js',
   '/osmaker/js/apps/lofter/index.js',
+  '/osmaker/js/apps/lofter/story.js',
   '/osmaker/js/apps/lofter/style.css',
   '/osmaker/js/apps/match-3/engine.js',
   '/osmaker/js/apps/match-3/index.js',
@@ -370,6 +373,7 @@ const APP_ASSETS = [
   '/osmaker/js/core/force-update.js',
   '/osmaker/js/core/fund-store.js',
   '/osmaker/js/core/fund.js',
+  '/osmaker/js/core/gif.js',
   '/osmaker/js/core/gift-ideas.js',
   '/osmaker/js/core/gift-log.js',
   '/osmaker/js/core/gifts.js',
@@ -447,6 +451,7 @@ const APP_ASSETS = [
   '/osmaker/js/core/widget-layout.js',
   '/osmaker/js/core/widgets.js',
   '/osmaker/js/core/world-info-loader.js',
+  '/osmaker/js/core/world-vars.js',
   '/osmaker/js/core/worldbook-ai.js',
   '/osmaker/js/core/worldbook-installer.js',
   '/osmaker/js/core/worldbook-parser.js',
